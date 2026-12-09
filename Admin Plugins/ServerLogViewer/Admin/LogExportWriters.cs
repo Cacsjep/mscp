@@ -106,7 +106,7 @@ tr.warn td{background:#fff3cd}
         public void WriteRow(LogRow row)
         {
             var sev = row[LogFields.Severity];
-            var denied = string.Equals(row["Access granted"], "Denied", StringComparison.OrdinalIgnoreCase);
+            var denied = FieldNames.IsDenied(row["Access granted"]);
             var cls = sev.StartsWith("Err", StringComparison.OrdinalIgnoreCase) || sev.StartsWith("Fatal", StringComparison.OrdinalIgnoreCase) || denied
                 ? " class=\"err\""
                 : sev.StartsWith("Warn", StringComparison.OrdinalIgnoreCase) ? " class=\"warn\"" : "";

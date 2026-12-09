@@ -391,7 +391,7 @@ namespace ServerLogViewer.Admin
                 return;
             }
 
-            _query = LogsQl.SearchQuery(_txtSearch.Text, LogFields.SearchFields);
+            _query = LogsQl.SearchQuery(_txtSearch.Text, LogFields.SearchFieldNames());
             _extraFilters = LogsQl.ExtraFiltersJson(_selected.ToDictionary(kv => kv.Key, kv => kv.Value.ToList()));
             var ct = NewToken();
 
@@ -458,7 +458,7 @@ namespace ServerLogViewer.Admin
 
         private void AppendRows(List<Dictionary<string, string>> page)
         {
-            var rows = page.Select(f => new LogRow { Fields = f, TimeUtc = LogFields.ParseTime(VictoriaLogsClient.Get(f, LogFields.Time)) });
+            var rows = page.Select(f => new LogRow { Fields = LogFields.Normalize(f), TimeUtc = LogFields.ParseTime(VictoriaLogsClient.Get(f, LogFields.Time)) });
             rows = _serverOldestFirst ? rows.OrderBy(r => r.TimeUtc) : rows.OrderByDescending(r => r.TimeUtc);
             _rows.AddRange(rows.ToList());
         }
@@ -628,7 +628,7 @@ namespace ServerLogViewer.Admin
         {
             if (e.RowIndex < 0 || e.RowIndex >= _rows.Count) return;
             var sev = _rows[e.RowIndex][LogFields.Severity];
-            var denied = string.Equals(_rows[e.RowIndex]["Access granted"], "Denied", StringComparison.OrdinalIgnoreCase);
+            var denied = FieldNames.IsDenied(_rows[e.RowIndex]["Access granted"]);
             if (sev.StartsWith("Err", StringComparison.OrdinalIgnoreCase) || sev.StartsWith("Fatal", StringComparison.OrdinalIgnoreCase) || denied)
                 e.CellStyle.BackColor = Color.FromArgb(253, 226, 226);
             else if (sev.StartsWith("Warn", StringComparison.OrdinalIgnoreCase))
@@ -776,7 +776,7 @@ namespace ServerLogViewer.Admin
                         {
                             await _client.StreamAllAsync(_kind, query, start, end, extra, fields =>
                             {
-                                w.WriteRow(new LogRow { Fields = fields, TimeUtc = LogFields.ParseTime(VictoriaLogsClient.Get(fields, LogFields.Time)) });
+                                w.WriteRow(new LogRow { Fields = LogFields.Normalize(fields), TimeUtc = LogFields.ParseTime(VictoriaLogsClient.Get(fields, LogFields.Time)) });
                                 var n = Interlocked.Increment(ref written);
                                 if (n % 2000 == 0)
                                     BeginInvoke((Action)(() => SetStatus($"Exporting... {n:N0} entries", false)));

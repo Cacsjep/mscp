@@ -78,6 +78,7 @@ Clicking the **Server Log Viewer** node under **MIP Plug-ins** shows the current
 
 - **Every read is audited.** The API Gateway records each log query in the audit log as "User accessed logs". The viewer only queries when you refresh, search, change a filter, load more or export, and never polls.
 - **Times** are shown in the Management Client's local time zone.
+- **Server language:** XProtect stores the log field names in the server's language. The viewer maps them to English using the Management Client's own Milestone translations, so it works the same on a German, French, Japanese or any other supported installation. Column headers and the rest of the viewer stay in English.
 - **Older versions:** on XProtect 2025 R2 and earlier the logs are still in the old Log Server and the built-in Server Logs node is the right tool; this plugin shows a "route not found" message there.
 
 </div>

@@ -9,6 +9,10 @@ namespace ServerLogViewer.Admin
     // (2026 R2: field names are display-style and may contain spaces). Anything
     // not listed here is still shown in the details window, so new fields from
     // future releases are never lost, they just don't get a grid column.
+    //
+    // All names here are English. The server writes them in its own language;
+    // rows are normalized to English when loaded (Normalize), and field names
+    // from the server (filters) go through FieldNames.English before lookups.
     internal static class LogFields
     {
         public const string Time = "_time";
@@ -55,18 +59,44 @@ namespace ServerLogViewer.Admin
             ["service.name"] = "Component",
         };
 
-        public static string Label(string field) => Labels.TryGetValue(field, out var l) ? l : field;
+        // Display label for a field name in any language: friendly label if there
+        // is one, otherwise the English field name.
+        public static string Label(string field)
+        {
+            var en = FieldNames.English(field);
+            return en != null && Labels.TryGetValue(en, out var l) ? l : en;
+        }
 
         public static bool IsFacetVisible(string field)
             => !string.IsNullOrEmpty(field)
                && !field.StartsWith("_", StringComparison.Ordinal)
                && !field.StartsWith("telemetry.", StringComparison.Ordinal)
-               && !HiddenFacets.Contains(field);
+               && !HiddenFacets.Contains(FieldNames.English(field));
 
         public static int FacetRank(string field)
         {
-            var i = Array.IndexOf(FacetOrder, field);
+            var i = Array.IndexOf(FacetOrder, FieldNames.English(field));
             return i < 0 ? int.MaxValue : i;
+        }
+
+        // The search fields under every known name, so search works whatever
+        // language the server writes in. Missing fields cost the server nothing.
+        public static IEnumerable<string> SearchFieldNames()
+            => SearchFields.SelectMany(FieldNames.AllNames).Distinct(StringComparer.Ordinal);
+
+        // Rename localized field names to English, so columns, details, sorting and
+        // export only deal with one set of names.
+        public static Dictionary<string, string> Normalize(Dictionary<string, string> fields)
+        {
+            if (fields == null || fields.Keys.All(k => FieldNames.English(k) == k)) return fields;
+            var result = new Dictionary<string, string>(fields.Count, StringComparer.Ordinal);
+            foreach (var kv in fields)
+            {
+                var en = FieldNames.English(kv.Key);
+                if (!result.TryGetValue(en, out var existing) || string.IsNullOrEmpty(existing))
+                    result[en] = kv.Value;
+            }
+            return result;
         }
 
         public static DateTime ParseTime(string value)

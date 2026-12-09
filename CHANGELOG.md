@@ -1,5 +1,8 @@
 # Changelog
 
+## [3.7.1] - 2026-12-09
+- Fix Server Log Viewer: On XProtect servers in a language other than English, only the Time and Level columns showed and search found nothing, because the server stores the log field names in its own language (for example "Beschreibung" instead of "Description"). The viewer now reads the field names for all languages from the Management Client's own Milestone resources, so columns, search, filters and export work the same in every language.
+
 ## [3.7.0] - 2026-12-09
 - Add Server Log Viewer: A new Management Client plugin for the XProtect 2026 R1+ server logs. Since 2026 R1 the logs live in VictoriaLogs and the Management Client only offers a button that opens the VictoriaLogs web UI, where finding anything means writing LogsQL. Server Log Viewer adds **System Logs**, **Audit Logs** and **Rule-triggered Logs** nodes to the Management Client's own Server Logs section, each with a time range (presets or custom), a text search and a row of filter dropdowns with value counts and a search box per field, so no query language is needed.
 - Add Server Log Viewer: Results are newest first, 500 per page with an exact total, double-click shows every field of an entry, and column headers sort (time on the server, so it is always exact). Export writes every matching entry, not only the loaded pages, as CSV or as a self-contained HTML report with the active filters in its header.
