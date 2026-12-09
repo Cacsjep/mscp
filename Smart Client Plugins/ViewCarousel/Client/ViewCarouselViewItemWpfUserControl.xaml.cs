@@ -313,6 +313,10 @@ namespace ViewCarousel.Client
         private static readonly Guid LegacyImageBuiltInId = new Guid("3a8a7345-1d80-43eb-b556-8982bd3fc64e");
         private static readonly Guid LegacyTextBuiltInId = new Guid("769457d3-1f67-4c61-8529-5a428689a7cf");
 
+        // ViewAndLayoutItem.ImageTextBuiltInId only exists from MIP SDK 2025 R2, so match
+        // its value by literal guid to keep the plugin loading on older versions.
+        private static readonly Guid ImageTextBuiltInId = new Guid("8de0025a-d92e-4c18-b670-9ae0625f8be1");
+
         private static string BuiltInName(Guid viewItemId)
         {
             if (viewItemId == ViewAndLayoutItem.HotspotBuiltinId) return "Hotspot";
@@ -322,7 +326,7 @@ namespace ViewCarousel.Client
             if (viewItemId == ViewAndLayoutItem.MapBuiltinId) return "Map";
             if (viewItemId == ViewAndLayoutItem.GisMapBuiltinId) return "Smart Map";
             if (viewItemId == ViewAndLayoutItem.SystemMonitorBuiltinId) return "System monitor";
-            if (viewItemId == ViewAndLayoutItem.ImageTextBuiltInId) return "Image and text";
+            if (viewItemId == ImageTextBuiltInId) return "Image and text";
             if (viewItemId == LegacyImageBuiltInId) return "Image";
             if (viewItemId == LegacyTextBuiltInId) return "Text";
             return "Unknown view item";

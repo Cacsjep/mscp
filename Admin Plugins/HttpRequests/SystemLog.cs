@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Reflection;
 using CommunitySDK;
 using VideoOS.Platform;
 using VideoOS.Platform.Admin;
@@ -10,7 +11,20 @@ namespace HttpRequests
     {
         public SystemLog(PluginLog log) : base("HttpRequests", log) { }
 
-        protected override Dictionary<string, LogMessage> BuildMessages() => new Dictionary<string, LogMessage>
+        // LogMessage.CategoryName only exists from MIP SDK 2025 R3. Set it through
+        // reflection so the plugin still loads on older XProtect versions (same as Auditor).
+        private static readonly PropertyInfo _categoryNameProp =
+            typeof(LogMessage).GetProperty("CategoryName");
+
+        protected override Dictionary<string, LogMessage> BuildMessages()
+        {
+            var messages = CreateMessages();
+            foreach (var msg in messages.Values)
+                _categoryNameProp?.SetValue(msg, "HTTP Requests");
+            return messages;
+        }
+
+        private static Dictionary<string, LogMessage> CreateMessages() => new Dictionary<string, LogMessage>
         {
             ["RequestExecuted"] = new LogMessage
             {
@@ -20,7 +34,6 @@ namespace HttpRequests
                 Status = Status.Success,
                 RelatedObjectKind = Kind.Server,
                 Category = Category.Text.ToString(),
-                CategoryName = "HTTP Requests",
                 Message = "HTTP {p1} to '{p2}' returned {p3} in {p4}ms"
             },
             ["RequestFailed"] = new LogMessage
@@ -31,7 +44,6 @@ namespace HttpRequests
                 Status = Status.Failure,
                 RelatedObjectKind = Kind.Server,
                 Category = Category.Text.ToString(),
-                CategoryName = "HTTP Requests",
                 Message = "HTTP {p1} to '{p2}' failed: {p3}"
             },
         };

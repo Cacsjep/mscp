@@ -5,6 +5,9 @@
 - Add Server Log Viewer: Results are newest first, 500 per page with an exact total, double-click shows every field of an entry, and column headers sort (time on the server, so it is always exact). Export writes every matching entry, not only the loaded pages, as CSV or as a self-contained HTML report with the active filters in its header.
 - Add Server Log Viewer: Works from any Management Client, not only on the management server. The VictoriaLogs services only listen on 127.0.0.1, so the plugin reads the logs through the API Gateway route `/API/logs/v1/` with the user's own login, and Milestone's permissions apply. Every log read is recorded in the audit log by XProtect itself, so the viewer only queries on user actions and never polls.
 - Add Server Log Viewer: The plugin node under MIP Plug-ins shows the current server log settings (retention per log type, log level, audit options) read-only.
+- Fix Barcode Reader, Certificate Watchdog, HTTP Requests, RTMP Streamer: The system log category name is now set only on XProtect versions that support it (2025 R3 and newer). Before, these plugins were built against an SDK newer than many supported XProtect versions and could fail to load there.
+- Fix View Carousel: The "Image and text" view item is recognized without needing the 2025 R2 SDK, so the plugin no longer requires XProtect 2025 R2.
+- Fix Project: The Barcode Reader and RTMP Streamer helper processes are pinned to the XProtect 2023 R3 SDK. They used whatever SDK version was newest, and SDK 26.2.1 broke the build.
 
 ## [3.6.2] - 2026-11-25
 - Improve Metadata Viewer: The channel picker now lists only enabled metadata channels. Disabled channels were shown alongside the enabled ones, which made the right channel harder to find on sites with many of them. The group tree is unchanged. GH Issue: #218

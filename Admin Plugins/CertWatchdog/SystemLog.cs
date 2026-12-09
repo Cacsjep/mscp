@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Reflection;
 using CommunitySDK;
 using VideoOS.Platform;
 using VideoOS.Platform.Admin;
@@ -10,7 +11,20 @@ namespace CertWatchdog
     {
         public SystemLog(PluginLog log) : base("CertWatchdog", log) { }
 
-        protected override Dictionary<string, LogMessage> BuildMessages() => new Dictionary<string, LogMessage>
+        // LogMessage.CategoryName only exists from MIP SDK 2025 R3. Set it through
+        // reflection so the plugin still loads on older XProtect versions (same as Auditor).
+        private static readonly PropertyInfo _categoryNameProp =
+            typeof(LogMessage).GetProperty("CategoryName");
+
+        protected override Dictionary<string, LogMessage> BuildMessages()
+        {
+            var messages = CreateMessages();
+            foreach (var msg in messages.Values)
+                _categoryNameProp?.SetValue(msg, "Certificate Monitoring");
+            return messages;
+        }
+
+        private static Dictionary<string, LogMessage> CreateMessages() => new Dictionary<string, LogMessage>
         {
             ["CertExpiring"] = new LogMessage
             {
@@ -20,7 +34,6 @@ namespace CertWatchdog
                 Status = Status.Failure,
                 RelatedObjectKind = Kind.Server,
                 Category = Category.VideoOut.ToString(),
-                CategoryName = "Certificate Monitoring",
                 Message = "Certificate for '{p1}' expires in {p2} days"
             },
             ["CertCheckComplete"] = new LogMessage
@@ -31,7 +44,6 @@ namespace CertWatchdog
                 Status = Status.Success,
                 RelatedObjectKind = Kind.Server,
                 Category = Category.VideoOut.ToString(),
-                CategoryName = "Certificate Monitoring",
                 Message = "Certificate check complete: {p1} endpoints checked, {p2} expiring"
             },
             ["CertCheckError"] = new LogMessage
@@ -42,7 +54,6 @@ namespace CertWatchdog
                 Status = Status.Failure,
                 RelatedObjectKind = Kind.Server,
                 Category = Category.VideoOut.ToString(),
-                CategoryName = "Certificate Monitoring",
                 Message = "Certificate check failed for '{p1}': {p2}"
             }
         };

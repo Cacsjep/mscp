@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Reflection;
 using CommunitySDK;
 using VideoOS.Platform;
 using VideoOS.Platform.Admin;
@@ -10,7 +11,20 @@ namespace BarcodeReader
     {
         public SystemLog(PluginLog log) : base("BarcodeReader", log) { }
 
-        protected override Dictionary<string, LogMessage> BuildMessages() => new Dictionary<string, LogMessage>
+        // LogMessage.CategoryName only exists from MIP SDK 2025 R3. Set it through
+        // reflection so the plugin still loads on older XProtect versions (same as Auditor).
+        private static readonly PropertyInfo _categoryNameProp =
+            typeof(LogMessage).GetProperty("CategoryName");
+
+        protected override Dictionary<string, LogMessage> BuildMessages()
+        {
+            var messages = CreateMessages();
+            foreach (var msg in messages.Values)
+                _categoryNameProp?.SetValue(msg, "Barcode Reader");
+            return messages;
+        }
+
+        private static Dictionary<string, LogMessage> CreateMessages() => new Dictionary<string, LogMessage>
         {
             ["ChannelStarted"] = new LogMessage
             {
@@ -20,7 +34,6 @@ namespace BarcodeReader
                 Status = Status.Success,
                 RelatedObjectKind = Kind.Server,
                 Category = Category.Server.ToString(),
-                CategoryName = "Barcode Reader",
                 Message = "Barcode channel '{p1}' started on camera {p2}"
             },
             ["ChannelError"] = new LogMessage
@@ -31,7 +44,6 @@ namespace BarcodeReader
                 Status = Status.Failure,
                 RelatedObjectKind = Kind.Server,
                 Category = Category.Server.ToString(),
-                CategoryName = "Barcode Reader",
                 Message = "Barcode channel '{p1}': {p2}"
             },
             ["ChannelStopped"] = new LogMessage
@@ -42,7 +54,6 @@ namespace BarcodeReader
                 Status = Status.StatusQuo,
                 RelatedObjectKind = Kind.Server,
                 Category = Category.Server.ToString(),
-                CategoryName = "Barcode Reader",
                 Message = "Barcode channel '{p1}' stopped"
             },
             ["HelperCrashed"] = new LogMessage
@@ -53,7 +64,6 @@ namespace BarcodeReader
                 Status = Status.Failure,
                 RelatedObjectKind = Kind.Server,
                 Category = Category.Server.ToString(),
-                CategoryName = "Barcode Reader",
                 Message = "Barcode channel '{p1}' process crashed, restart #{p2}"
             },
         };
