@@ -45,13 +45,13 @@ hide:
     <h3>Installer <span class="rec">Recommended</span></h3>
     <small>Single installer with component selection.</small>
     <a id="installer-download" href="https://github.com/Cacsjep/mscp/releases/latest" class="md-button md-button--primary" style="width:100%;text-align:center;font-weight:400">Download MSCPlugins-Setup.msi</a>
-    <small>Minimum Version: Milestone XProtect 2023 R3</small>
+    <small>Minimum Version: Milestone XProtect 2023 R3. Smart Client plugins, and the Smart Client parts of Certificate Watchdog and Colored Timeline, need 2024 R1.</small>
   </div>
   <div class="download-card">
     <h3>Plugins ZIPs</h3>
     <small>A la carte plugin downloads, please read below Manual Installation info.</small>
     <a href="https://github.com/Cacsjep/mscp/releases/latest" class="md-button" style="width:100%;text-align:center;font-weight:400">Browse Releases</a>
-    <small>Minimum Version: Milestone XProtect 2023 R3</small>
+    <small>Minimum Version: Milestone XProtect 2023 R3. Smart Client plugins, and the Smart Client parts of Certificate Watchdog and Colored Timeline, need 2024 R1.</small>
   </div>
 </div>
 
