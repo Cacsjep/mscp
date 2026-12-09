@@ -47,6 +47,7 @@ nav:
         - Metadata Viewer: plugins/admin/metadata-viewer.md
         - PKI: plugins/admin/pki.md
         - RTMP Streamer: plugins/admin/rtmp-streamer.md
+        - Server Log Viewer: plugins/admin/server-log-viewer.md
       - Smart Client:
         - Flex Viewer: plugins/smart-client/flexview.md
         - Live Exporter: plugins/smart-client/live-exporter.md

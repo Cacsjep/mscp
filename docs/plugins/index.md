@@ -184,6 +184,10 @@ hide:
     <div class="pi ap"><i class="mdi mdi-broadcast"></i></div>
     <div class="pt"><span class="pn">RTMP Streamer</span><span class="pd">Stream cameras to RTMP destinations (YouTube, Twitch, Facebook)</span></div>
   </a>
+  <a class="pr" href="admin/server-log-viewer/">
+    <div class="pi ap"><i class="mdi mdi-text-box-search-outline"></i></div>
+    <div class="pt"><span class="pn">Server Log Viewer</span><span class="pd">Browse the 2026 R1+ System, Audit and Rule logs with time ranges, filter lists and search instead of LogsQL</span></div>
+  </a>
 </div>
 
 ### Standalone Applications

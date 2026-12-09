@@ -51,7 +51,9 @@ them is opt-in and goes only to a destination **you** configure.
 
 **All other plugins** (Flex View, Smart Bar, Snapshot Report, Metadata Display,
 Timelapse, Auditor, PKI, System Status, and the rest) operate entirely within
-your Milestone system and make **no outbound connections**.
+your Milestone system and make **no outbound connections**. Server Log Viewer
+only talks to your own management server, reading the server logs through its
+XProtect API Gateway with the logged-in Management Client user.
 
 !!! note "About this website"
     The trust badges above and the "latest version" shown on the

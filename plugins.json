@@ -145,6 +145,13 @@
     "description": "Subscribe to a metadata channel in the Management Client and view the live XML stream"
   },
   {
+    "name": "ServerLogViewer",
+    "displayName": "Server Log Viewer Plugin",
+    "path": "Admin Plugins/ServerLogViewer",
+    "category": "AdminPlugin",
+    "description": "Browse the XProtect 2026 R1+ server logs (System, Audit, Rule) with filters and search instead of LogsQL"
+  },
+  {
     "name": "ColoredTimeline",
     "displayName": "Colored Timeline Plugin",
     "path": "Admin Plugins/ColoredTimeline",

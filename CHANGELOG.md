@@ -1,5 +1,11 @@
 # Changelog
 
+## [3.7.0] - 2026-12-09
+- Add Server Log Viewer: A new Management Client plugin for the XProtect 2026 R1+ server logs. Since 2026 R1 the logs live in VictoriaLogs and the Management Client only offers a button that opens the VictoriaLogs web UI, where finding anything means writing LogsQL. Server Log Viewer adds **System Logs**, **Audit Logs** and **Rule-triggered Logs** nodes to the Management Client's own Server Logs section, each with a time range (presets or custom), a text search and a row of filter dropdowns with value counts and a search box per field, so no query language is needed.
+- Add Server Log Viewer: Results are newest first, 500 per page with an exact total, double-click shows every field of an entry, and column headers sort (time on the server, so it is always exact). Export writes every matching entry, not only the loaded pages, as CSV or as a self-contained HTML report with the active filters in its header.
+- Add Server Log Viewer: Works from any Management Client, not only on the management server. The VictoriaLogs services only listen on 127.0.0.1, so the plugin reads the logs through the API Gateway route `/API/logs/v1/` with the user's own login, and Milestone's permissions apply. Every log read is recorded in the audit log by XProtect itself, so the viewer only queries on user actions and never polls.
+- Add Server Log Viewer: The plugin node under MIP Plug-ins shows the current server log settings (retention per log type, log level, audit options) read-only.
+
 ## [3.6.2] - 2026-11-25
 - Improve Metadata Viewer: The channel picker now lists only enabled metadata channels. Disabled channels were shown alongside the enabled ones, which made the right channel harder to find on sites with many of them. The group tree is unchanged. GH Issue: #218
 
