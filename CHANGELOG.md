@@ -1,5 +1,10 @@
 # Changelog
 
+## [3.7.3] - 2026-12-10
+- Fix Timelapse, Monitor RTMP Streamer: Video encoding could fail on newer Smart Clients, in Timelapse with "Failed to initialize FFmpeg encoder". These Smart Clients load their own FFmpeg with the same DLL names as ours but from a different build, and Windows mixed the two. Both plugins now ship FFmpeg under their own DLL names, so they no longer depend on the FFmpeg version in XProtect. GH Issue: #224
+- Improve Timelapse: The actual encoder error is shown and written to the MIP log.
+- Improve Timelapse, Monitor RTMP Streamer: Smaller downloads, two unused FFmpeg DLLs are no longer included.
+
 ## [3.7.2] - 2026-12-10
 - Improve Server Log Viewer: The HTML report now shows who exported it, from which management server and on which computer. The suggested file name for HTML and CSV contains the server and user.
 - Improve Server Log Viewer: Exported times include the UTC offset (for example `2026-12-09 08:42:01.164 +01:00`), so they are clear in every time zone and around the daylight saving change. The column is now called "Time" instead of "Time (local)". Excel treats these values as text.

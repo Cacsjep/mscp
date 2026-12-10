@@ -251,13 +251,24 @@ namespace MonitorRTMPStreamer.Background
             }
         }
 
+        // Same value as FFmpegPrivateId in MonitorRTMPStreamer.csproj
+        private const int FfmpegPrivateId = 1;
+
+        /// <summary>
+        /// Points FFmpeg.AutoGen at our renamed DLLs in x64\. They have private names because
+        /// Smart Client may have its own FFmpeg loaded, see PrivateFFmpeg.targets.
+        /// </summary>
         private static void SetupFfmpegPath()
         {
-            // FFmpeg.GPL NuGet copies DLLs to x64\ subfolder in output
             var asmDir = Path.GetDirectoryName(typeof(RtmpStreamer).Assembly.Location);
-            var x64Dir = Path.Combine(asmDir, "x64");
-            if (Directory.Exists(x64Dir))
-                ffmpeg.RootPath = x64Dir;
+            ffmpeg.RootPath = Path.Combine(asmDir, "x64");
+
+            var versions = ffmpeg.LibraryVersionMap;
+            versions["avcodec"] = 90 + FfmpegPrivateId;
+            versions["avformat"] = 90 + FfmpegPrivateId;
+            versions["avutil"] = 90 + FfmpegPrivateId;
+            versions["swresample"] = FfmpegPrivateId;
+            versions["swscale"] = FfmpegPrivateId;
         }
 
         private static string FfmpegError(int error)

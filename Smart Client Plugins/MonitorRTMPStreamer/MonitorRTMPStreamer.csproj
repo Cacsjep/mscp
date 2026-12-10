@@ -8,6 +8,8 @@
     <AssemblyName>MonitorRTMPStreamer</AssemblyName>
     <LangVersion>latest</LangVersion>
     <PluginName>MonitorRTMPStreamer</PluginName>
+    <!-- Unique per plugin, see PrivateFFmpeg.targets. Same value as FfmpegPrivateId in RtmpStreamer.cs -->
+    <FFmpegPrivateId>1</FFmpegPrivateId>
     <StopSmartClient>true</StopSmartClient>
     <LaunchSmartClient>false</LaunchSmartClient>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
@@ -15,7 +17,7 @@
 
   <ItemGroup>
     <PackageReference Include="FFmpeg.AutoGen" Version="8.0.0.1" />
-    <PackageReference Include="FFmpeg.GPL" Version="20260312.1.0" />
+    <PackageReference Include="FFmpeg.GPL" Version="20260312.1.0" ExcludeAssets="all" GeneratePathProperty="true" />
     <PackageReference Include="SharpDX" Version="4.2.0" />
     <PackageReference Include="SharpDX.Direct3D11" Version="4.2.0" />
     <PackageReference Include="SharpDX.DXGI" Version="4.2.0" />
@@ -37,5 +39,7 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
+
+  <Import Project="..\..\PrivateFFmpeg.targets" />
 
 </Project>

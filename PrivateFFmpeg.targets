@@ -1,0 +1,138 @@
+<Project>
+
+  <!--
+    Ships FFmpeg under private DLL names. Import this from a plugin that runs FFmpeg
+    inside a Milestone process, and set FFmpegPrivateId (one digit, unique per plugin).
+
+    Windows resolves a DLL's imports by base name against the modules that are already
+    loaded. Newer XProtect versions load their own avutil-60.dll / avcodec-62.dll, so
+    our avcodec-62.dll got bound to Milestone's avutil-60.dll and failed to load
+    (GH issue #224). With names nobody else uses, both builds load side by side.
+
+    FFmpegPrivateId=0 gives avcodec-90, avformat-90, avutil-90, swresample-0, swscale-0.
+    The new names have the same length as the old ones, so the names inside the DLLs
+    can be replaced in place. The plugin must set the same numbers in
+    ffmpeg.LibraryVersionMap.
+
+    FFmpeg.AutoGen is merged into the plugin because LibraryVersionMap and RootPath are
+    static: a shared copy would change them for every other plugin in the process.
+
+    The package must be referenced with ExcludeAssets="all" GeneratePathProperty="true",
+    otherwise it also copies the DLLs under their original names.
+  -->
+
+  <PropertyGroup>
+    <FFmpegPrivateDir>$(MSBuildProjectDirectory)\$(BaseIntermediateOutputPath)ffmpeg\</FFmpegPrivateDir>
+  </PropertyGroup>
+
+  <UsingTask TaskName="RenameFFmpegDlls" TaskFactory="RoslynCodeTaskFactory"
+             AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <SourceDir ParameterType="System.String" Required="true" />
+      <OutputDir ParameterType="System.String" Required="true" />
+      <PrivateId ParameterType="System.String" Required="true" />
+      <Files ParameterType="Microsoft.Build.Framework.ITaskItem[]" Output="true" />
+    </ParameterGroup>
+    <Task>
+      <Using Namespace="System.Collections.Generic" />
+      <Using Namespace="System.IO" />
+      <Using Namespace="System.Linq" />
+      <Using Namespace="System.Text" />
+      <Using Namespace="System.Text.RegularExpressions" />
+      <Code Type="Fragment" Language="cs"><![CDATA[
+if (!Regex.IsMatch(PrivateId, "^[0-9]$"))
+{
+    Log.LogError("FFmpegPrivateId must be a single digit, but is '" + PrivateId + "'.");
+    return false;
+}
+
+// Library -> the FFmpeg libraries it imports. Checked below, so a package update that
+// changes names or dependencies fails the build instead of failing in Smart Client.
+var imports = new Dictionary<string, string[]>
+{
+    { "avutil",     new string[0] },
+    { "swresample", new[] { "avutil" } },
+    { "swscale",    new[] { "avutil" } },
+    { "avcodec",    new[] { "avutil", "swresample" } },
+    { "avformat",   new[] { "avutil", "avcodec" } },
+};
+
+var sources = new Dictionary<string, string>();
+var newNames = new Dictionary<string, string>();
+foreach (var lib in imports.Keys)
+{
+    var found = Directory.Exists(SourceDir) ? Directory.GetFiles(SourceDir, lib + "-*.dll") : new string[0];
+    if (found.Length != 1)
+    {
+        Log.LogError("Expected one " + lib + "-*.dll in '" + SourceDir + "', found " + found.Length + ".");
+        return false;
+    }
+    var oldName = Path.GetFileName(found[0]);
+    var digits = oldName.Length - lib.Length - "-.dll".Length;
+    if (digits != 1 && digits != 2)
+    {
+        Log.LogError("Unexpected FFmpeg file name '" + oldName + "'.");
+        return false;
+    }
+    sources[lib] = found[0];
+    newNames[lib] = lib + "-" + (digits == 2 ? "9" : "") + PrivateId + ".dll";
+}
+
+Directory.CreateDirectory(OutputDir);
+var result = new List<ITaskItem>();
+foreach (var lib in imports.Keys)
+{
+    var target = Path.Combine(OutputDir, newNames[lib]);
+    result.Add(new TaskItem(target));
+
+    var data = File.ReadAllBytes(sources[lib]);
+    foreach (var other in imports.Keys)
+    {
+        var from = Encoding.ASCII.GetBytes(Path.GetFileName(sources[other]) + "\0");
+        var to = Encoding.ASCII.GetBytes(newNames[other] + "\0");
+        var count = 0;
+        for (var i = Array.IndexOf(data, from[0]); i >= 0 && i <= data.Length - from.Length; i = Array.IndexOf(data, from[0], i + 1))
+        {
+            var match = true;
+            for (var k = 1; k < from.Length; k++)
+                if (data[i + k] != from[k]) { match = false; break; }
+            if (!match) continue;
+            Buffer.BlockCopy(to, 0, data, i, to.Length);
+            count++;
+        }
+
+        var expected = other == lib || imports[lib].Contains(other);
+        if (expected != (count > 0))
+        {
+            Log.LogError(Path.GetFileName(sources[lib]) + (expected ? " does not contain " : " unexpectedly contains ")
+                + "the name " + Path.GetFileName(sources[other]) + ". Check the imports in PrivateFFmpeg.targets.");
+            return false;
+        }
+    }
+    File.WriteAllBytes(target, data);
+}
+Files = result.ToArray();
+]]></Code>
+    </Task>
+  </UsingTask>
+
+  <Target Name="AddPrivateFFmpeg" BeforeTargets="AssignTargetPaths" Condition="'$(DesignTimeBuild)' != 'true'">
+    <RenameFFmpegDlls SourceDir="$(PkgFFmpeg_GPL)\runtimes\win-x64\native"
+                      OutputDir="$(FFmpegPrivateDir)" PrivateId="$(FFmpegPrivateId)">
+      <Output TaskParameter="Files" ItemName="_PrivateFFmpegDll" />
+    </RenameFFmpegDlls>
+    <ItemGroup>
+      <Content Include="@(_PrivateFFmpegDll)">
+        <Link>x64\%(Filename)%(Extension)</Link>
+        <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      </Content>
+    </ItemGroup>
+  </Target>
+
+  <Target Name="MergeFFmpegAutoGen" AfterTargets="MergeCommunitySDK" BeforeTargets="MIPDeploy"
+          Condition="Exists('$(TargetDir)FFmpeg.AutoGen.dll')">
+    <Exec Command="&quot;$(PkgILRepack)\tools\ILRepack.exe&quot; /internalize /lib:&quot;$(TargetDir).&quot; /out:&quot;$(TargetPath)&quot; &quot;$(TargetPath)&quot; &quot;$(TargetDir)FFmpeg.AutoGen.dll&quot;" />
+    <Delete Files="$(TargetDir)FFmpeg.AutoGen.dll;$(TargetDir)FFmpeg.AutoGen.pdb;$(TargetDir)FFmpeg.AutoGen.xml" />
+  </Target>
+
+</Project>

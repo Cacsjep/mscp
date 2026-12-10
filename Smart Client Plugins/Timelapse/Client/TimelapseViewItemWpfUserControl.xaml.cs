@@ -792,11 +792,18 @@ namespace Timelapse.Client
 
                 await Task.Run(() =>
                 {
+                    string encoderError = null;
                     using (var encoder = new TimelapseEncoder(totalWidth, totalHeight, fps, tempPath,
-                        msg => Debug.WriteLine($"[Timelapse] {msg}")))
+                        msg =>
+                        {
+                            // A failing encoder reports the same error for every frame, log it once
+                            if (msg == encoderError) return;
+                            encoderError = msg;
+                            Log.Error($"Encoder: {msg}");
+                        }))
                     {
                         if (!encoder.Start())
-                            throw new Exception("Failed to initialize FFmpeg encoder");
+                            throw new Exception($"Failed to initialize FFmpeg encoder: {encoderError}");
 
                         for (int batchStart = 0; batchStart < totalFrames; batchStart += batchSize)
                         {

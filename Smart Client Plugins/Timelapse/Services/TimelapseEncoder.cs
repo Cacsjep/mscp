@@ -257,12 +257,24 @@ namespace Timelapse.Services
             }
         }
 
+        // Same value as FFmpegPrivateId in Timelapse.csproj
+        private const int FfmpegPrivateId = 0;
+
+        /// <summary>
+        /// Points FFmpeg.AutoGen at our renamed DLLs in x64\. They have private names because
+        /// Smart Client may have its own FFmpeg loaded, see PrivateFFmpeg.targets.
+        /// </summary>
         private static void SetupFfmpegPath()
         {
             var asmDir = Path.GetDirectoryName(typeof(TimelapseEncoder).Assembly.Location);
-            var x64Dir = Path.Combine(asmDir, "x64");
-            if (Directory.Exists(x64Dir))
-                ffmpeg.RootPath = x64Dir;
+            ffmpeg.RootPath = Path.Combine(asmDir, "x64");
+
+            var versions = ffmpeg.LibraryVersionMap;
+            versions["avcodec"] = 90 + FfmpegPrivateId;
+            versions["avformat"] = 90 + FfmpegPrivateId;
+            versions["avutil"] = 90 + FfmpegPrivateId;
+            versions["swresample"] = FfmpegPrivateId;
+            versions["swscale"] = FfmpegPrivateId;
         }
 
         private static string FfmpegError(int error)

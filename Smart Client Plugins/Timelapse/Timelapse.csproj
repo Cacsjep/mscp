@@ -8,13 +8,15 @@
     <LangVersion>latest</LangVersion>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <PluginName>Timelapse</PluginName>
+    <!-- Unique per plugin, see PrivateFFmpeg.targets. Same value as FfmpegPrivateId in TimelapseEncoder.cs -->
+    <FFmpegPrivateId>0</FFmpegPrivateId>
     <StopSmartClient>true</StopSmartClient>
     <LaunchSmartClient>true</LaunchSmartClient>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="FFmpeg.AutoGen" Version="8.0.0.1" />
-    <PackageReference Include="FFmpeg.GPL" Version="20260312.1.0" />
+    <PackageReference Include="FFmpeg.GPL" Version="20260312.1.0" ExcludeAssets="all" GeneratePathProperty="true" />
     <PackageReference Include="FontAwesome5" Version="2.1.11" />
     <PackageReference Include="MilestoneSystems.VideoOS.Platform" Version="*-*" />
   </ItemGroup>
@@ -33,4 +35,6 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
+
+  <Import Project="..\..\PrivateFFmpeg.targets" />
 </Project>
