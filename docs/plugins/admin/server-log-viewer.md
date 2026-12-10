@@ -66,7 +66,15 @@ Double-click an entry (or press Enter) to open **Log details** with every field 
 **Export...** writes every entry that matches the current time range, search and filters (not just the loaded pages) with the visible columns. Pick the format in the save dialog:
 
 - **CSV file**: values are always quoted, so commas and line breaks in messages stay in their cell. Opens in Excel.
-- **HTML report**: a single self-contained file with a summary (log type, time range, search, active filters, export time) and the entries as a table. Errors and warnings are highlighted, and clicking a column header sorts it. It needs no internet connection, so it can be mailed or archived as is.
+- **HTML report**: a single self-contained file with a summary (log type, time range, search, active filters, export time, and which user exported it from which management server and computer) and the entries as a table. Errors and warnings are highlighted, and clicking a column header sorts it. It needs no internet connection, so it can be mailed or archived as is.
+
+Times are local time with the UTC offset, for example `2026-12-09 08:42:01.164 +01:00`, so they stay clear in other time zones and around the daylight saving change. Excel treats such values as text, not as dates.
+
+Entries are in the same time order as the grid (newest or oldest first). Above 500,000 entries they are written unsorted, because the server would have to sort them in memory.
+
+The suggested file name contains the log type, management server, user and export time, for example `audit-logs-mgmt-server-ACS-admin-20261210-091500`.
+
+**Save as PDF:** open the HTML report in Edge or Chrome and choose **Print**, then **Save as PDF**. The report is laid out for A4 landscape, with the column headers on every page. If the red and yellow highlighting is missing, turn on **Background graphics** in the print dialog.
 
 Large exports ask for confirmation and can be cancelled. A cancelled HTML report says that it is incomplete.
 

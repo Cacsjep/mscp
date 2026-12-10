@@ -98,6 +98,31 @@ namespace ServerLogViewer.Victoria
         private static LoginSettings GetLoginSettings()
             => LoginSettingsCache.GetLoginSettings(EnvironmentManager.Instance.MasterSite);
 
+        // Logged-in user as DOMAIN\user (or the basic user name); null if not available.
+        public static string CurrentUser()
+        {
+            try
+            {
+                var ls = GetLoginSettings();
+                return !string.IsNullOrWhiteSpace(ls?.FullyQualifiedUserName) ? ls.FullyQualifiedUserName
+                    : !string.IsNullOrWhiteSpace(ls?.UserName) ? ls.UserName : null;
+            }
+            catch { return null; }
+        }
+
+        // Management server as "Name (https://host)"; null if not available.
+        public static string CurrentServer()
+        {
+            try
+            {
+                var ls = GetLoginSettings();
+                var address = ls?.Uri?.GetLeftPart(UriPartial.Authority);
+                if (string.IsNullOrWhiteSpace(ls?.Name)) return address;
+                return address == null ? ls.Name : $"{ls.Name} ({address})";
+            }
+            catch { return null; }
+        }
+
         private static string GetToken()
         {
             var ls = GetLoginSettings();
@@ -136,10 +161,13 @@ namespace ServerLogViewer.Victoria
             return rows;
         }
 
-        // Streams every matching row (no limit) to the callback, for export.
+        // Streams every matching row (no limit) to the callback, for export. Rows only
+        // come in time order with a sort pipe, which the server has to do in memory:
+        // sorted = false skips it for very large results.
         public Task StreamAllAsync(LogKind kind, string query, DateTime startUtc, DateTime endUtc,
-            string extraFilters, Action<Dictionary<string, string>> onRow, CancellationToken ct)
+            string extraFilters, bool sorted, bool oldestFirst, Action<Dictionary<string, string>> onRow, CancellationToken ct)
         {
+            if (sorted) query += oldestFirst ? " | sort by (_time)" : " | sort by (_time desc)";
             var args = TimeArgs(query, startUtc, endUtc, extraFilters);
             return StreamLinesAsync(kind, "select/logsql/query", args, line => onRow(ParseRow(line)), ct);
         }

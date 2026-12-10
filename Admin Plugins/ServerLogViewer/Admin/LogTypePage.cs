@@ -23,6 +23,7 @@ namespace ServerLogViewer.Admin
     {
         private const int PageSize = 500;
         private const int ExportConfirmThreshold = 100000;
+        private const int ExportSortLimit = 500000; // above this the server streams unsorted
 
         private static readonly (string Label, TimeSpan Span)[] Presets =
         {
@@ -732,12 +733,13 @@ namespace ServerLogViewer.Admin
                     MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
                 return;
 
+            var user = VictoriaLogsClient.CurrentUser();
             string path;
             using (var dlg = new SaveFileDialog
             {
                 // The chosen file type decides the format (see LogExportWriters.Create).
                 Filter = "CSV file (*.csv)|*.csv|HTML report (*.html)|*.html",
-                FileName = $"{VictoriaLogsClient.PathFor(_kind)}-logs-{DateTime.Now:yyyyMMdd-HHmmss}",
+                FileName = LogExportWriters.FileName(VictoriaLogsClient.PathFor(_kind), _client.ApiUri.Host, user, DateTime.Now),
                 AddExtension = true,
                 DefaultExt = "csv",
             })
@@ -755,7 +757,13 @@ namespace ServerLogViewer.Admin
                 Search = _txtSearch.Text,
                 Filters = _selected.ToDictionary(kv => kv.Key, kv => new HashSet<string>(kv.Value)),
                 Columns = _columnFields.ToList(),
+                User = user,
+                Server = VictoriaLogsClient.CurrentServer(),
+                Computer = Environment.MachineName,
             };
+            // Same time order as the grid, unless the result is too large to sort on the server.
+            var sorted = _total <= ExportSortLimit;
+            var oldestFirst = _serverOldestFirst;
             var start = _startUtc;
             var end = _endUtc;
             var query = _query;
@@ -774,7 +782,7 @@ namespace ServerLogViewer.Admin
                     {
                         try
                         {
-                            await _client.StreamAllAsync(_kind, query, start, end, extra, fields =>
+                            await _client.StreamAllAsync(_kind, query, start, end, extra, sorted, oldestFirst, fields =>
                             {
                                 w.WriteRow(new LogRow { Fields = LogFields.Normalize(fields), TimeUtc = LogFields.ParseTime(VictoriaLogsClient.Get(fields, LogFields.Time)) });
                                 var n = Interlocked.Increment(ref written);

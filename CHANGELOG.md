@@ -1,5 +1,11 @@
 # Changelog
 
+## [3.7.2] - 2026-12-10
+- Improve Server Log Viewer: The HTML report now shows who exported it, from which management server and on which computer. The suggested file name for HTML and CSV contains the server and user.
+- Improve Server Log Viewer: Exported times include the UTC offset (for example `2026-12-09 08:42:01.164 +01:00`), so they are clear in every time zone and around the daylight saving change. The column is now called "Time" instead of "Time (local)". Excel treats these values as text.
+- Improve Server Log Viewer: The HTML report prints cleanly on A4 landscape with the column headers on every page, so it can be saved as PDF from the browser.
+- Fix Server Log Viewer: Exported entries were not in time order. They now follow the order of the grid, up to 500,000 entries.
+
 ## [3.7.1] - 2026-12-09
 - Fix Server Log Viewer: On XProtect servers in a language other than English, only the Time and Level columns showed and search found nothing, because the server stores the log field names in its own language (for example "Beschreibung" instead of "Description"). The viewer now reads the field names for all languages from the Management Client's own Milestone resources, so columns, search, filters and export work the same in every language.
 
