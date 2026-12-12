@@ -62,11 +62,11 @@ export default defineConfig({
 			// The navigation of the MkDocs site, in the same order.
 			sidebar: [
 				{ label: 'Home', link: '/' },
-				{ label: 'Catalog', slug: 'plugins' },
 				{ label: 'Download', slug: 'getting-started/installation' },
 				{
 					label: 'Plugins',
 					items: [
+						{ label: 'All plugins', slug: 'plugins' },
 						{
 							label: 'Admin Plugins',
 							collapsed: true,

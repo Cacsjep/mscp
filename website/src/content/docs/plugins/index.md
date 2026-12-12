@@ -1,9 +1,9 @@
 ---
-title: "Catalog"
+title: "Plugins"
 description: "Browse all free Milestone XProtect add-ons: Smart Client extensions, admin tools, device drivers, and standalone applications for video surveillance."
 head:
   - tag: title
-    content: "Catalog - All Milestone XProtect Plugins, Drivers & Apps"
+    content: "Plugins - All Milestone XProtect Plugins, Drivers & Apps"
 template: splash
 tableOfContents: false
 ---
