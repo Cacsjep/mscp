@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.8.0] - 2026-12-12
+- Improve Project: MS Community Plugins is made with the support of Blickholm GmbH. The installer's license page names it, and support plans with an SLA are available from Blickholm GmbH.
+- Improve Remote Manager, Web Viewer: Updated WebView2 to 1.0.4370.26.
+- Improve Project: New documentation site with search, in the look of the other community projects. The addresses of the pages stay the same.
+- Improve Project: Questions go to GitHub issues; GitHub Discussions and sponsoring are no longer offered.
+- Improve Project: OpenSSF Scorecard is no longer run.
+
 ## [3.7.3] - 2026-12-10
 - Fix Timelapse, Monitor RTMP Streamer: Video encoding could fail on newer Smart Clients, in Timelapse with "Failed to initialize FFmpeg encoder". These Smart Clients load their own FFmpeg with the same DLL names as ours but from a different build, and Windows mixed the two. Both plugins now ship FFmpeg under their own DLL names, so they no longer depend on the FFmpeg version in XProtect. GH Issue: #224
 - Improve Timelapse: The actual encoder error is shown and written to the MIP log.
