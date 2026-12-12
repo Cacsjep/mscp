@@ -17,6 +17,8 @@ export default defineConfig({
 	vite: { server: { fs: { allow: ['..'] } } },
 	integrations: [
 		starlight({
+			// No Previous / Next cards under the pages.
+			pagination: false,
 			title: 'MS Community Plugins',
 			description,
 			customCss: ['./src/community/community.css', './src/styles/mscp.css'],

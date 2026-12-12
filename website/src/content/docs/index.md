@@ -6,8 +6,6 @@ head:
     content: "Free Open-Source Plugins for Milestone XProtect"
 template: splash
 editUrl: false
-prev: false
-next: false
 hero:
   title: Community Plugins for<br>Milestone <span>XProtect™</span>
   tagline: A collection of open-source plugins and drivers for Milestone XProtect™.
