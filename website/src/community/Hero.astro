@@ -2,7 +2,7 @@
 // Community look for Starlight (copied by ax-library's design/sync.mjs; do not edit here): the head of the start page
 // (Starlight's Hero). The dotted grid, the page's hero title and tagline as a bold title and a grey lead, the one row
 // of buttons and a line of numbers from GitHub, each with its value first, bold: release downloads over every release, the latest version, stars,
-// the day of the last successful security scan on main (site.scan: the path of its workflow, linked to that run) and
+// the day of the last successful security scan on main (site.scan: the path of its workflow, linked to its runs) and
 // the licence. The numbers of src/community.config.mjs ("stats") show first; the browser reads GitHub's and keeps them
 // for an hour.
 import Actions from './Actions.astro';
@@ -12,6 +12,12 @@ const data = Astro.locals.starlightRoute.entry.data;
 const title = data.hero?.title ?? data.title;
 const tagline = data.hero?.tagline;
 const stats = site.stats ?? { total: 0, version: '', stars: 0 };
+// The scan's workflow page on GitHub, its runs on main: the page is titled with the workflow (CodeQL), not with a commit.
+// ".github/workflows/codeql.yml" -> actions/workflows/codeql.yml; GitHub's default setup "dynamic/github-code-scanning/codeql"
+// -> actions/workflows/github-code-scanning/codeql.
+const scanPage = site.scan
+	? `https://github.com/${site.repo}/actions/workflows/${site.scan.replace(/^\.github\/workflows\//, '').replace(/^dynamic\//, '')}?query=branch%3Amain`
+	: '';
 // The scan is only known once the browser read GitHub's runs: hidden until then.
 const fmt = (n) => n.toLocaleString('en-US');
 const plus = (n) => (n >= 1000 ? `${fmt(Math.floor(n / 100) * 100)}+` : fmt(n));
@@ -29,7 +35,7 @@ const plus = (n) => (n >= 1000 ? `${fmt(Math.floor(n / 100) * 100)}+` : fmt(n));
 			<span><b data-stat="version">{stats.version}</b> release</span>
 			<span class="sep"></span>
 			<span><b data-stat="stars">{fmt(stats.stars)}</b> stars</span>
-			{site.scan && <span class="cl-scan" data-cl-scan={site.scan} hidden><span class="sep"></span><a data-scan-link href={`https://github.com/${site.repo}/security`}><b data-scan-day></b> security scan</a></span>}
+			{site.scan && <span class="cl-scan" data-cl-scan={site.scan} hidden><span class="sep"></span><a href={scanPage}><b data-scan-day></b> security scan</a></span>}
 			{site.license && <span class="sep"></span><span><b>{site.license}</b> licence</span>}
 		</p>
 	</div>
@@ -40,7 +46,7 @@ const plus = (n) => (n >= 1000 ? `${fmt(Math.floor(n / 100) * 100)}+` : fmt(n));
 	const head = document.querySelector<HTMLElement>('[data-cl-repo]');
 
 	// Numbers: every release's asset downloads, the latest release (not a pre-release), stars. Cached for an hour.
-	type Stats = { total: number; version: string; stars: number; scan?: { day: string; url: string } | null; t?: number };
+	type Stats = { total: number; version: string; stars: number; scan?: { day: string } | null; t?: number };
 	const fmt = (n: number) => n.toLocaleString('en-US');
 	const plus = (n: number) => (n >= 1000 ? `${fmt(Math.floor(n / 100) * 100)}+` : fmt(n));
 	// "12 Dec", with the year when it is not this year.
@@ -54,7 +60,6 @@ const plus = (n) => (n >= 1000 ? `${fmt(Math.floor(n / 100) * 100)}+` : fmt(n));
 		const scan = document.querySelector<HTMLElement>('[data-cl-scan]');
 		if (scan && s.scan) {
 			scan.querySelector<HTMLElement>('[data-scan-day]')!.textContent = day(s.scan.day);
-			scan.querySelector<HTMLAnchorElement>('[data-scan-link]')!.href = s.scan.url;
 			scan.hidden = false;
 		}
 		document.querySelectorAll<HTMLElement>('[data-stat]').forEach((el) => {
@@ -101,13 +106,13 @@ const plus = (n) => (n >= 1000 ? `${fmt(Math.floor(n / 100) * 100)}+` : fmt(n));
 					if (list.length === 100 && n < 10) return page(n + 1);
 				});
 			// The last successful run of the scan's workflow on main, among the latest 100 successful runs there.
-			type Run = { path: string; created_at: string; html_url: string };
+			type Run = { path: string; created_at: string };
 			const lastScan = (): Promise<Stats['scan']> =>
 				scanPath
 					? get(`https://api.github.com/repos/${repo}/actions/runs?branch=main&status=success&per_page=100`)
 							.then((r: { workflow_runs: Run[] }) => {
 								const run = r.workflow_runs.find((w) => w.path === scanPath || w.path.startsWith(`${scanPath}@`));
-								return run ? { day: run.created_at, url: run.html_url } : null;
+								return run ? { day: run.created_at } : null;
 							})
 							.catch(() => null)
 					: Promise.resolve(null);
