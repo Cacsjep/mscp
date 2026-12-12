@@ -25,6 +25,7 @@ jobs:
     # The last step pushes the built site to the gh-pages branch.
     permissions:
       contents: write
+      actions: read # the start page dates the last security scan and dependency check at build
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
 
@@ -40,6 +41,8 @@ jobs:
         working-directory: website
       - run: npm run build
         working-directory: website
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Publish to gh-pages
         working-directory: website/dist

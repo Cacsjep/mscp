@@ -20,11 +20,36 @@ const built = Date.now();
 // -> actions/workflows/github-code-scanning/codeql.
 const runsPage = (path) =>
 	`https://github.com/${site.repo}/actions/workflows/${path.replace(/^\.github\/workflows\//, '').replace(/^dynamic\//, '')}?query=branch%3Amain`;
-// Each check is only known once the browser read GitHub's runs: hidden until then.
+// A check without a date (neither the build nor the browser could read GitHub's runs) stays hidden.
 const checks = [
 	{ key: 'scan', path: site.scan, label: 'security scan' },
 	{ key: 'deps', path: site.deps, label: 'dependency check' },
 ].filter((c) => c.path);
+// The checks' dates as of the build (GITHUB_TOKEN when the build has one): shown even when the visitor's browser
+// cannot ask GitHub (60 calls an hour per address); the browser updates them when it can.
+const builtChecks: Record<string, string> = {};
+if (checks.length) {
+	try {
+		const token = process.env.GITHUB_TOKEN;
+		const res = await fetch(`https://api.github.com/repos/${site.repo}/actions/runs?branch=main&status=success&per_page=100`, {
+			headers: { Accept: 'application/vnd.github+json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+		});
+		if (res.ok) {
+			const runs: { path: string; created_at: string }[] = (await res.json()).workflow_runs ?? [];
+			for (const c of checks) {
+				const run = runs.find((w) => w.path === c.path || w.path.startsWith(`${c.path}@`));
+				if (run) builtChecks[c.key] = run.created_at;
+			}
+		}
+	} catch {}
+}
+// "12 Dec", with the year when it is not this year (as the browser writes it below).
+const dayText = (iso: string) => {
+	const d = new Date(iso);
+	const o: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'short' };
+	if (d.getFullYear() !== new Date().getFullYear()) o.year = 'numeric';
+	return d.toLocaleDateString('en-GB', o);
+};
 const fmt = (n) => n.toLocaleString('en-US');
 const plus = (n) => (n >= 1000 ? `${fmt(Math.floor(n / 100) * 100)}+` : fmt(n));
 ---
@@ -41,7 +66,7 @@ const plus = (n) => (n >= 1000 ? `${fmt(Math.floor(n / 100) * 100)}+` : fmt(n));
 			<span><b data-stat="version">{stats.version}</b> release</span>
 			<span class="sep"></span>
 			<span><b data-stat="stars">{fmt(stats.stars)}</b> stars</span>
-			{checks.map((c) => <span class="cl-scan" data-cl-check={c.key} data-cl-path={c.path} hidden><span class="sep"></span><a href={runsPage(c.path)}><b data-check-day></b> {c.label}</a></span>)}
+			{checks.map((c) => <span class="cl-scan" data-cl-check={c.key} data-cl-path={c.path} hidden={!builtChecks[c.key]}><span class="sep"></span><a href={runsPage(c.path)}><b data-check-day>{builtChecks[c.key] ? dayText(builtChecks[c.key]) : ''}</b> {c.label}</a></span>)}
 			{site.license && <span class="sep"></span><span><b>{site.license}</b> licence</span>}
 		</p>
 	</div>
