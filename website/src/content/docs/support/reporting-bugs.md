@@ -1,6 +1,6 @@
 ---
 title: "Support"
-description: "Report bugs or features and issues for MS Community Plugins via GitHub Issues. Join the Discord community, or get Enterprise Support from Blickholm GmbH."
+description: "Report bugs or features and issues for MS Community Plugins via GitHub Issues, or get Enterprise Support from Blickholm GmbH."
 head:
   - tag: title
     content: "Support - MS Community Plugins"
@@ -27,10 +27,4 @@ Ask them as a GitHub issue, like a bug or a feature request.
 MS Community Plugins is made with the support of Blickholm GmbH. For Enterprise Support, or for work the plugins do not cover yet, contact Blickholm.
 
 <a href="https://blickholm.com/products/mscp-sla" class="md-button md-button--primary">Enterprise Support</a>
-
-## Community Discord
-
-You can also reach us on the **Milestone Developer Community** Discord server. Ask questions, discuss features, or get help with plugin issues.
-
-<a href="https://discord.gg/EU2HX4Qc" class="md-button discord-button">Join Discord</a>
 
