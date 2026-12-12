@@ -1,7 +1,8 @@
 ---
 // Community look for Starlight (copied by ax-library's design/sync.mjs; do not edit here): the head of the start page
 // (Starlight's Hero). The dotted grid, the page's hero title and tagline as a bold title and a grey lead, the one row
-// of buttons and a line of numbers from GitHub: release downloads over every release, the latest version, stars and
+// of buttons and a line of numbers from GitHub: release downloads over every release, the latest version, stars,
+// the day of the last successful security scan on main (site.scan: the path of its workflow, linked to that run) and
 // the licence. The numbers of src/community.config.mjs ("stats") show first; the browser reads GitHub's and keeps them
 // for an hour.
 import Actions from './Actions.astro';
@@ -11,6 +12,7 @@ const data = Astro.locals.starlightRoute.entry.data;
 const title = data.hero?.title ?? data.title;
 const tagline = data.hero?.tagline;
 const stats = site.stats ?? { total: 0, version: '', stars: 0 };
+// The scan is only known once the browser read GitHub's runs: hidden until then.
 const fmt = (n) => n.toLocaleString('en-US');
 const plus = (n) => (n >= 1000 ? `${fmt(Math.floor(n / 100) * 100)}+` : fmt(n));
 ---
@@ -27,6 +29,7 @@ const plus = (n) => (n >= 1000 ? `${fmt(Math.floor(n / 100) * 100)}+` : fmt(n));
 			<span>version <b data-stat="version">{stats.version}</b></span>
 			<span class="sep"></span>
 			<span><b data-stat="stars">{fmt(stats.stars)}</b> stars</span>
+			{site.scan && <span class="cl-scan" data-cl-scan={site.scan} hidden><span class="sep"></span><a data-scan-link href={`https://github.com/${site.repo}/security`}>security scan <b data-scan-day></b></a></span>}
 			{site.license && <span class="sep"></span><span>{site.license}</span>}
 		</p>
 	</div>
@@ -37,10 +40,23 @@ const plus = (n) => (n >= 1000 ? `${fmt(Math.floor(n / 100) * 100)}+` : fmt(n));
 	const head = document.querySelector<HTMLElement>('[data-cl-repo]');
 
 	// Numbers: every release's asset downloads, the latest release (not a pre-release), stars. Cached for an hour.
-	type Stats = { total: number; version: string; stars: number; t?: number };
+	type Stats = { total: number; version: string; stars: number; scan?: { day: string; url: string } | null; t?: number };
 	const fmt = (n: number) => n.toLocaleString('en-US');
 	const plus = (n: number) => (n >= 1000 ? `${fmt(Math.floor(n / 100) * 100)}+` : fmt(n));
+	// "12 Dec", with the year when it is not this year.
+	const day = (iso: string) => {
+		const d = new Date(iso);
+		const o: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'short' };
+		if (d.getFullYear() !== new Date().getFullYear()) o.year = 'numeric';
+		return d.toLocaleDateString('en-GB', o);
+	};
 	const show = (s: Stats, animate: boolean) => {
+		const scan = document.querySelector<HTMLElement>('[data-cl-scan]');
+		if (scan && s.scan) {
+			scan.querySelector<HTMLElement>('[data-scan-day]')!.textContent = day(s.scan.day);
+			scan.querySelector<HTMLAnchorElement>('[data-scan-link]')!.href = s.scan.url;
+			scan.hidden = false;
+		}
 		document.querySelectorAll<HTMLElement>('[data-stat]').forEach((el) => {
 			const key = el.dataset.stat as keyof Stats;
 			const value = s[key];
@@ -65,7 +81,8 @@ const plus = (n) => (n >= 1000 ? `${fmt(Math.floor(n / 100) * 100)}+` : fmt(n));
 	};
 	if (head?.dataset.clRepo) {
 		const repo = head.dataset.clRepo;
-		const key = `cl-stats-v1-${repo}`;
+		const scanPath = document.querySelector<HTMLElement>('[data-cl-scan]')?.dataset.clScan;
+		const key = `cl-stats-v2-${repo}`;
 		const get = (url: string) =>
 			fetch(url, { headers: { Accept: 'application/vnd.github+json' } }).then((r) => {
 				if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
@@ -83,12 +100,23 @@ const plus = (n) => (n >= 1000 ? `${fmt(Math.floor(n / 100) * 100)}+` : fmt(n));
 					releases.push(...list);
 					if (list.length === 100 && n < 10) return page(n + 1);
 				});
-			Promise.all([page(1), get(`https://api.github.com/repos/${repo}`)])
-				.then(([, info]) => {
+			// The last successful run of the scan's workflow on main, among the latest 100 successful runs there.
+			type Run = { path: string; created_at: string; html_url: string };
+			const lastScan = (): Promise<Stats['scan']> =>
+				scanPath
+					? get(`https://api.github.com/repos/${repo}/actions/runs?branch=main&status=success&per_page=100`)
+							.then((r: { workflow_runs: Run[] }) => {
+								const run = r.workflow_runs.find((w) => w.path === scanPath || w.path.startsWith(`${scanPath}@`));
+								return run ? { day: run.created_at, url: run.html_url } : null;
+							})
+							.catch(() => null)
+					: Promise.resolve(null);
+			Promise.all([page(1), get(`https://api.github.com/repos/${repo}`), lastScan()])
+				.then(([, info, scan]) => {
 					const published = releases.filter((r) => !r.draft);
 					const latest = published.find((r) => !r.prerelease) ?? published[0];
 					const total = published.reduce((sum, r) => sum + (r.assets ?? []).reduce((a, b) => a + (b.download_count ?? 0), 0), 0);
-					const s: Stats = { total, version: (latest?.tag_name ?? '').replace(/^v/, ''), stars: info.stargazers_count ?? 0, t: Date.now() };
+					const s: Stats = { total, version: (latest?.tag_name ?? '').replace(/^v/, ''), stars: info.stargazers_count ?? 0, scan, t: Date.now() };
 					if (!s.version) return;
 					try {
 						localStorage.setItem(key, JSON.stringify(s));

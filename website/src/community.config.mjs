@@ -17,6 +17,8 @@ export default {
 	// Enterprise Support: the MSCP SLA on blickholm.com.
 	enterprise: 'https://blickholm.com/products/mscp-sla',
 	license: 'MIT',
+	// The security scan the start page dates: the last successful run of GitHub's CodeQL default setup on main.
+	scan: 'dynamic/github-code-scanning/codeql',
 	about: 'A free, open-source collection of plugins and device drivers for Milestone XProtect™, made with the support of Blickholm GmbH.',
 	// The numbers the start page shows until the browser has read GitHub's (GitHub API, 2026-12-12).
 	stats: { total: 5510, version: '3.8.0', stars: 18 },
