@@ -68,7 +68,7 @@ project.
 
 New components are registered in `plugins.json`, which drives both the CI build
 matrix and the installer generation. See
-[Adding a New Plugin or Driver](README.md#adding-a-new-plugin-or-driver) in the
+[Adding a New Plugin or Driver](DEVELOPMENT.md#adding-a-new-plugin-or-driver) in the
 README for the step-by-step on wiring up a new plugin, driver, or Smart Client
 extension.
 
