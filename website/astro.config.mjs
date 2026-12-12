@@ -21,6 +21,7 @@ export default defineConfig({
 			pagination: false,
 			title: 'MS Community Plugins',
 			description,
+			logo: { src: './src/assets/logo.svg', alt: '' },
 			customCss: ['./src/community/community.css', './src/styles/mscp.css'],
 			social: [
 				{ icon: 'github', label: 'GitHub', href: 'https://github.com/Cacsjep/mscp' },
@@ -32,6 +33,8 @@ export default defineConfig({
 			components: {
 				ThemeProvider: './src/components/DarkTheme.astro',
 				ThemeSelect: './src/components/NoThemeSelect.astro',
+				Header: './src/community/Header.astro',
+				Hero: './src/components/Hero.astro',
 				PageFrame: './src/community/PageFrame.astro',
 				Footer: './src/community/Footer.astro',
 			},

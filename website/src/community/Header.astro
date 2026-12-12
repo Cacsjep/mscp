@@ -1,0 +1,32 @@
+---
+// Community look for Starlight (copied by ax-library's design/sync.mjs; do not edit here): the header as on
+// blickholm.com, three notches cut into the top of the panel. Top left the site's logo and name, in the middle the
+// site's main links (src/community.config.mjs "links"), top right search and the social icons. Fixed, so it stays
+// while the page scrolls under it. The links fold away on narrow screens; the sidebar's menu button joins the right notch.
+import config from 'virtual:starlight/user-config';
+import Search from 'virtual:starlight/components/Search';
+import SiteTitle from 'virtual:starlight/components/SiteTitle';
+import SocialIcons from 'virtual:starlight/components/SocialIcons';
+import site from '../community.config.mjs';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const href = (h) => (/^[a-z]+:/i.test(h) ? h : base + h.replace(/^\//, ''));
+const active = (t) => (t.match ?? []).some((m) => (m === '/' ? path === base : path.startsWith(base + m.replace(/^\//, ''))));
+const links = site.links ?? [];
+// Search as Starlight shows it: with Pagefind, or when a site brings its own search.
+const hasSearch = config.pagefind || config.components.Search !== '@astrojs/starlight/components/Search.astro';
+---
+
+<div class="cl-head">
+	<div class="notch cl-top tl cl-brand"><SiteTitle /></div>
+	{links.length > 0 && (
+		<nav class="notch cl-top tc cl-links" aria-label="Main">
+			{links.map((l) => <a href={href(l.href)} class="pill small" aria-current={active(l) ? 'page' : undefined}>{l.label}</a>)}
+		</nav>
+	)}
+	<div class="notch cl-top tr cl-actions">
+		{hasSearch && <Search />}
+		<div class="social-icons"><SocialIcons /></div>
+	</div>
+</div>

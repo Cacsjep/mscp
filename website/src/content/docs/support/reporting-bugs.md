@@ -1,6 +1,6 @@
 ---
 title: "Support"
-description: "Report bugs or features and issues for MS Community Plugins via GitHub Issues. Join the Discord community, or get a support plan from Blickholm GmbH."
+description: "Report bugs or features and issues for MS Community Plugins via GitHub Issues. Join the Discord community, or get Enterprise Support from Blickholm GmbH."
 head:
   - tag: title
     content: "Support - MS Community Plugins"
@@ -22,11 +22,11 @@ New Feature ? Just tell us what you want =)
 
 Ask them as a GitHub issue, like a bug or a feature request.
 
-## Support plans
+## Enterprise Support
 
-MS Community Plugins is made with the support of Blickholm GmbH. For a support plan with an SLA, or for work the plugins do not cover yet, contact Blickholm.
+MS Community Plugins is made with the support of Blickholm GmbH. For Enterprise Support, or for work the plugins do not cover yet, contact Blickholm.
 
-<a href="https://blickholm.com/contact" class="md-button md-button--primary">Contact Blickholm</a>
+<a href="https://blickholm.com/contact" class="md-button md-button--primary">Enterprise Support</a>
 
 ## Community Discord
 

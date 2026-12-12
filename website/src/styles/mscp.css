@@ -416,3 +416,8 @@ a.md-button {
 .hero {
 	padding-bottom: 1rem;
 }
+
+/* Start page: no search in the header; the docs pages keep it. */
+html[data-has-hero] .cl-actions site-search {
+	display: none;
+}
