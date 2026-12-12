@@ -11,21 +11,21 @@ template: splash
   <div class="download-card">
     <h3>Installer <span class="rec">Recommended</span></h3>
     <small>Single installer with component selection.</small>
-    <a id="installer-download" href="https://github.com/Cacsjep/mscp/releases/latest" class="md-button md-button--primary" style="width:100%;text-align:center;font-weight:400">Download MSCPlugins-Setup.msi</a>
+    <a id="installer-download" href="https://github.com/Cacsjep/mscp/releases/latest" class="md-button md-button--primary"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3" /><path d="m7 10 5 5 5-5" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /></svg><span class="label">Download MSCPlugins-Setup.msi</span></a>
     <small>Minimum Version: Milestone XProtect 2023 R3. Smart Client plugins, and the Smart Client parts of Certificate Watchdog and Colored Timeline, need 2024 R1.</small>
   </div>
   <div class="download-card">
     <h3>Plugins ZIPs</h3>
     <small>A la carte plugin downloads, please read below Manual Installation info.</small>
-    <a href="https://github.com/Cacsjep/mscp/releases/latest" class="md-button" style="width:100%;text-align:center;font-weight:400">Browse Releases</a>
+    <a href="https://github.com/Cacsjep/mscp/releases/latest" class="md-button">Browse Releases</a>
     <small>Minimum Version: Milestone XProtect 2023 R3. Smart Client plugins, and the Smart Client parts of Certificate Watchdog and Colored Timeline, need 2024 R1.</small>
   </div>
 </div>
 
-<div class="download-card" style="margin-bottom:1.5rem">
+<div class="download-card">
   <h3>Auto Exporter <span class="rec" style="background:rgba(88,166,255,0.15);color:#58a6ff">Standalone App</span></h3>
   <small>Scheduled and rule-triggered video exports. A separate standalone application with its own installer and release feed.</small>
-  <a id="autoexp-download" href="https://github.com/Cacsjep/mscp-auto-exporter/releases/latest" class="md-button" style="width:100%;text-align:center;font-weight:400">Download MSCPAutoExport-Setup.msi</a>
+  <a id="autoexp-download" href="https://github.com/Cacsjep/mscp-auto-exporter/releases/latest" class="md-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3" /><path d="m7 10 5 5 5-5" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /></svg><span class="label">Download MSCPAutoExport-Setup.msi</span></a>
   <small>Minimum Version: Milestone XProtect&trade; 2023 R3 &middot; <a href="../../standalone-applications/auto-exporter/">Documentation &amp; setup</a></small>
 </div>
 
@@ -87,10 +87,10 @@ fetch("https://api.github.com/repos/Cacsjep/mscp/releases/latest")
     });
     if (asset) {
       btn.href = asset.browser_download_url;
-      btn.textContent = "Download " + asset.name;
+      (btn.querySelector(".label") || btn).textContent = "Download " + asset.name;
     } else {
       btn.href = data.html_url;
-      btn.textContent = "Go to " + data.tag_name + " Release";
+      (btn.querySelector(".label") || btn).textContent = "Go to " + data.tag_name + " Release";
     }
   });
 
@@ -104,10 +104,10 @@ fetch("https://api.github.com/repos/Cacsjep/mscp-auto-exporter/releases/latest")
     });
     if (asset) {
       btn.href = asset.browser_download_url;
-      btn.textContent = "Download " + asset.name;
+      (btn.querySelector(".label") || btn).textContent = "Download " + asset.name;
     } else if (data.html_url) {
       btn.href = data.html_url;
-      btn.textContent = data.tag_name ? ("Go to " + data.tag_name + " Release") : "Browse Releases";
+      (btn.querySelector(".label") || btn).textContent = data.tag_name ? ("Go to " + data.tag_name + " Release") : "Browse Releases";
     }
   })
   .catch(function() {});
