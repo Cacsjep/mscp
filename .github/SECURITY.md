@@ -43,7 +43,7 @@ maintainer to open a private advisory, and **do not post details publicly**.
   [GitHub Security Advisory](https://github.com/Cacsjep/mscp/security/advisories),
   and credit the reporter (unless you prefer to remain anonymous).
 - Confirmed fixes ship in the next release and are noted in the
-  [Changelog](https://cacsjep.github.io/mscp/support/changelog/) as **Security** entries.
+  [Changelog](https://xmscp.com/support/changelog/) as **Security** entries.
 
 ## Scope
 

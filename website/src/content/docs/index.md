@@ -11,7 +11,7 @@ hero:
   tagline: A collection of open-source plugins and drivers for Milestone XProtect™.
   actions:
     - text: Download
-      link: /mscp/getting-started/installation/
+      link: /getting-started/installation/
       icon: download
       variant: primary
     - text: Bug Report

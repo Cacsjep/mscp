@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://cacsjep.github.io/mscp/sitemap-index.xml
+Sitemap: https://xmscp.com/sitemap-index.xml

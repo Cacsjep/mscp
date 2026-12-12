@@ -1,7 +1,7 @@
 name: Deploy Docs
 
 # The docs site (website/, Astro + Starlight) to GitHub Pages: the built site replaces the gh-pages branch, which
-# Pages serves at https://cacsjep.github.io/mscp/ (as mkdocs gh-deploy did before).
+# Pages serves at https://xmscp.com/ (custom domain, website/public/CNAME); https://cacsjep.github.io/mscp/ forwards there.
 on:
   push:
     branches: [main]

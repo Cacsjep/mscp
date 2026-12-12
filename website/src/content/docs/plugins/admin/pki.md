@@ -44,7 +44,7 @@ The Management Client side only stores certificates. It does not push them into 
 
 A standalone single-file EXE that talks to the same Management Server REST endpoint as the plugin. No MIP SDK runtime required.
 
-1. Download `Mscp.PkiCertInstaller-vX.X.exe` from your local download page at `http://<management-server>/mscp/` (see [Local Download Page](/mscp/getting-started/installation/#local-download-page))
+1. Download `Mscp.PkiCertInstaller-vX.X.exe` from your local download page at `http://<management-server>/mscp/` (see [Local Download Page](/getting-started/installation/#local-download-page))
 2. Run it on the target XProtect server **as Administrator**
 3. Sign in to the Management Server with a user that has the required PKI read permissions
 4. Pick the row where **Machine Match** shows *Yes*, click **Install**

@@ -4,7 +4,7 @@ description: "Optional MSI feature that turns the management server into an inte
 ---
 <div class="show-title">
 
-The MSI ships with an optional feature called **Local download page on this server**. When picked at install time on a box that has IIS, the installer publishes the MSI, every per-plugin ZIP, the [PKI Cert Installer](/mscp/plugins/admin/pki/), and any admin-supplied extras to `http://<this-server>/mscp/`. Other admins on the same network browse the page and download what they need without going through GitHub.
+The MSI ships with an optional feature called **Local download page on this server**. When picked at install time on a box that has IIS, the installer publishes the MSI, every per-plugin ZIP, the [PKI Cert Installer](/plugins/admin/pki/), and any admin-supplied extras to `http://<this-server>/mscp/`. Other admins on the same network browse the page and download what they need without going through GitHub.
 
 ## When the feature is offered
 
@@ -63,7 +63,7 @@ Install-WindowsFeature -Name Web-Dir-Browsing
 
 ## PKI Cert Installer
 
-`Mscp.PkiCertInstaller-<Version>.exe` is a single-file Windows EXE shipped alongside the MSI. It connects to this management server, lists every certificate issued by the [PKI plugin](/mscp/plugins/admin/pki/), and installs picked ones into the local Windows certificate store with the right private-key ACLs. Use it on Recording / Management / Mobile / Event / Failover servers that don't have the PKI plugin installed.
+`Mscp.PkiCertInstaller-<Version>.exe` is a single-file Windows EXE shipped alongside the MSI. It connects to this management server, lists every certificate issued by the [PKI plugin](/plugins/admin/pki/), and installs picked ones into the local Windows certificate store with the right private-key ACLs. Use it on Recording / Management / Mobile / Event / Failover servers that don't have the PKI plugin installed.
 
 The same EXE is bundled inside the PKI plugin's ZIP; the download here is for remote servers where the PKI plugin isn't deployed.
 
@@ -87,4 +87,4 @@ Major Upgrade keeps the extras folder contents intact: the folder component has 
 | `/mscp/extras/` returns 404.2 or 403.14 | The Directory Browsing IIS role feature is missing. `Install-WindowsFeature -Name Web-Dir-Browsing`. |
 | Additional downloads card doesn't appear | Either `extras\` is empty (drop a file and refresh) or Directory Browsing isn't installed (see above). |
 | `.msi` download triggers a security warning | The MSI is signed via the build pipeline. Right-click, Properties, check the Digital Signatures tab. If unsigned, the build was done locally without code signing. |
-| HTTPS link works but shows a certificate warning | The Management Server's Default Web Site is bound to a self-signed certificate. Bind a CA-signed cert (or use the [PKI plugin](/mscp/plugins/admin/pki/) to issue one) and rebind it in `inetmgr`. |
+| HTTPS link works but shows a certificate warning | The Management Server's Default Web Site is bound to a self-signed certificate. Bind a CA-signed cert (or use the [PKI plugin](/plugins/admin/pki/) to issue one) and rebind it in `inetmgr`. |

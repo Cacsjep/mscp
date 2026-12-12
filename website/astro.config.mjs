@@ -2,10 +2,11 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
-// MSC Community Plugins docs on GitHub Pages: https://cacsjep.github.io/mscp/ (the gh-pages branch, written by
-// .github/workflows/docs.yml). Until 2026-12 the site was built with MkDocs; every page kept its address.
-const site = 'https://cacsjep.github.io';
-const base = '/mscp';
+// MS Community Plugins docs on GitHub Pages at https://xmscp.com/ (custom domain; public/CNAME keeps it on every deploy;
+// the old https://cacsjep.github.io/mscp/ addresses forward to it). The gh-pages branch is written by
+// .github/workflows/docs.yml. Until 2026-12 the site was built with MkDocs; every page kept its address.
+const site = 'https://xmscp.com';
+const base = '/';
 const description =
 	'Free open-source Milestone XProtect plugins, Smart Client extensions, device drivers, and VMS tools - community-built add-ons for video surveillance and security management';
 

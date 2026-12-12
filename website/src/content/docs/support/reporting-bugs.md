@@ -26,7 +26,7 @@ Ask them as a GitHub issue, like a bug or a feature request.
 
 MS Community Plugins is made with the support of Blickholm GmbH. For Enterprise Support, or for work the plugins do not cover yet, contact Blickholm.
 
-<a href="https://blickholm.com/contact" class="md-button md-button--primary">Enterprise Support</a>
+<a href="https://blickholm.com/products/mscp-sla" class="md-button md-button--primary">Enterprise Support</a>
 
 ## Community Discord
 

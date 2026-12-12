@@ -75,7 +75,7 @@ After manual installation, restart the relevant service, if you update, you need
 
 When you install on a machine that has IIS (Management Server), the installer offers an optional feature called **Local download page on this server** that publishes the MSI, every per-plugin ZIP, the PKI Cert Installer, and an admin-managed extras folder to `http://<this-server>/mscp/`. The feature is off by default and hidden on machines without IIS.
 
-See [Local Download Page](/mscp/getting-started/local-download-page/) for the full reference: what gets published, the extras drop folder, security notes, and troubleshooting.
+See [Local Download Page](/getting-started/local-download-page/) for the full reference: what gets published, the extras drop folder, security notes, and troubleshooting.
 <script>
 fetch("https://api.github.com/repos/Cacsjep/mscp/releases/latest")
   .then(function(r) { return r.json(); })

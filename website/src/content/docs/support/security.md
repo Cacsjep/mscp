@@ -55,7 +55,7 @@ XProtect API Gateway with the logged-in Management Client user.
 
 :::note[About this website]
 The trust badges above and the "latest version" shown on the
-[Download](/mscp/getting-started/installation/) page are fetched by *this
+[Download](/getting-started/installation/) page are fetched by *this
 documentation website* from GitHub when you browse it. They are part of the
 docs, not the installed software. The plugins themselves never call home.
 :::
@@ -77,9 +77,9 @@ docs, not the installed software. The plugins themselves never call home.
 - **CodeQL code scanning** runs on the repository to catch common vulnerability
   patterns in the source.
 - **Dependabot** monitors all dependencies monthly; updates are tracked in the
-  [Changelog](/mscp/support/changelog/).
+  [Changelog](/support/changelog/).
 - **Third-party licenses** are documented in
-  [Third-Party Notices](/mscp/support/third-party-notices/).
+  [Third-Party Notices](/support/third-party-notices/).
 
 ## Installer signature
 
