@@ -1,0 +1,419 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-g5ptsecz"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Remote Manager Plugin for Milestone XProtect</title><link rel="canonical" href="https://xmscp.com/plugins/smart-client/remote-manager/"/><link rel="sitemap" href="/sitemap-index.xml"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"MS Community Plugins","description":"Free open-source Milestone XProtect plugins, Smart Client extensions, device drivers, and VMS tools - community-built add-ons for video surveillance and security management","url":"https://xmscp.com//","applicationCategory":"SecurityApplication","operatingSystem":"Windows","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"sourceOrganization":{"@type":"Organization","name":"MS Community Plugins","url":"https://github.com/Cacsjep/mscp"}}</script><link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.4.12"/><meta name="generator" content="Starlight v0.42.6"/><meta property="og:title" content="Remote Manager"/><meta property="og:type" content="article"/><meta property="og:url" content="https://xmscp.com/plugins/smart-client/remote-manager/"/><meta property="og:locale" content="en"/><meta property="og:description" content="Remote Manager plugin for Milestone XProtect Smart Client - unified workspace for hardware web interfaces, custom websites, and RDP connections with tree-based organization and credential management."/><meta property="og:site_name" content="MS Community Plugins"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Remote Manager plugin for Milestone XProtect Smart Client - unified workspace for hardware web interfaces, custom websites, and RDP connections with tree-based organization and credential management."/><script>
+	window.StarlightThemeProvider = (() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+		return {
+			updatePickers(theme = storedTheme || 'auto') {
+				document.querySelectorAll('starlight-theme-select').forEach((picker) => {
+					const select = picker.querySelector('select');
+					if (select) select.value = theme;
+					/** @type {HTMLTemplateElement | null} */
+					const tmpl = document.querySelector(`#theme-icons`);
+					const newIcon = tmpl && tmpl.content.querySelector('.' + theme);
+					if (newIcon) {
+						const oldIcon = picker.querySelector('svg.label-icon');
+						if (oldIcon) {
+							oldIcon.replaceChildren(...newIcon.cloneNode(true).childNodes);
+						}
+					}
+				});
+			},
+		};
+	})();
+</script><template id="theme-icons"><svg aria-hidden="true" class="light astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg aria-hidden="true" class="dark astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg aria-hidden="true" class="auto astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></template><link rel="stylesheet" href="/_astro/print.ehPL0gv-.css" media="print"><link rel="stylesheet" href="/_astro/common.BpzEDGWs.css"><script type="module" src="/_astro/page.cNngjUgL.js"></script></head><body class="astro-g5ptsecz"><a class="sl-skip-link astro-qb7clj6f" href="#_top">Skip to content</a><div class="page sl-flex astro-yntsjkba"><header class="header astro-yntsjkba"><div class="cl-head"><div class="cl-notch tl cl-brand"><a href="/" class="site-title sl-flex astro-6rvad3va"><img class="astro-6rvad3va" alt src="/_astro/logo.MYWJlj9H.svg" width="32" height="32"><span class="astro-6rvad3va" translate="no">MS Community Plugins</span></a></div><nav class="cl-notch tc" aria-label="Main"><a href="/plugins/" class="pill" aria-current="page">Plugins</a><a href="/getting-started/installation/" class="pill">Download</a><a href="/support/changelog/" class="pill">Changelog</a><a href="/support/reporting-bugs/" class="pill">Support</a></nav><div class="cl-notch tr"><site-search class=" astro-b5kgnn7o" data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}"><button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" class="astro-b5kgnn7o"><svg aria-hidden="true" class="astro-b5kgnn7o astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block astro-b5kgnn7o" aria-hidden="true">Search</span><kbd class="sl-hidden md:sl-flex astro-b5kgnn7o" style="display: none;"><kbd class="astro-b5kgnn7o">Ctrl</kbd><kbd class="astro-b5kgnn7o">K</kbd></kbd></button><dialog style="padding:0" aria-label="Search" class="astro-b5kgnn7o"><div class="dialog-frame sl-flex astro-b5kgnn7o"><button data-close-modal class="sl-flex md:sl-hidden astro-b5kgnn7o">Cancel</button><div class="search-container astro-b5kgnn7o"><div id="starlight__search" class="astro-b5kgnn7o"></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script><script type="module" src="/_astro/Search.astro_astro_type_script_index_0_lang.Cgt4aObc.js"></script><a href="/getting-started/installation/" class="pill cl-dl">Download</a><a href="https://github.com/Cacsjep/mscp" class="pill cl-wide">GitHub</a><button type="button" class="pill icon cl-theme" aria-label="Switch to light theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg></button></div></div><script type="module">var e=document.documentElement,t=()=>{let t=e.dataset.theme===`light`;document.querySelectorAll(`.cl-theme`).forEach(e=>e.setAttribute(`aria-label`,t?`Switch to dark theme`:`Switch to light theme`))};t(),document.querySelectorAll(`.cl-theme`).forEach(n=>n.addEventListener(`click`,()=>{let n=e.dataset.theme===`light`?`dark`:`light`;matchMedia(`(prefers-reduced-motion: reduce)`).matches||(e.classList.add(`cl-theming`),setTimeout(()=>e.classList.remove(`cl-theming`),260)),e.dataset.theme=n;try{localStorage.setItem(`starlight-theme`,n)}catch{}t(),document.dispatchEvent(new CustomEvent(`cl-theme`,{detail:n}))}));</script></header><nav class="sidebar print:hidden astro-yntsjkba" aria-label="Main"><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden astro-r2osgdlg"><svg aria-hidden="true" class="open-menu astro-r2osgdlg astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg aria-hidden="true" class="close-menu astro-r2osgdlg astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only astro-r2osgdlg">Menu</span></button><script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script><script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane astro-yntsjkba"><div class="sidebar-content sl-flex astro-yntsjkba"><sl-sidebar-state-persist data-hash="0hr9eq1" class="astro-ipdry5cl"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script><ul class="top-level astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/" class="large astro-rmhv4bp6"><span class="astro-rmhv4bp6">Home</span></a></li><li class="astro-rmhv4bp6"><a href="/getting-started/installation/" class="large astro-rmhv4bp6"><span class="astro-rmhv4bp6">Download</span></a></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Plugins</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/plugins/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">All plugins</span></a></li><li class="astro-rmhv4bp6"><details class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Admin Plugins</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="1"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/plugins/admin/auditor/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Auditor</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/admin/barcode-reader/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Barcode Reader</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/admin/cert-watchdog/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Certificate Watchdog</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/admin/colored-timeline/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Colored Timeline</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/admin/http-requests/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">HTTP Requests</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/admin/metadata-viewer/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Metadata Viewer</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/admin/pki/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">PKI</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/admin/rtmp-streamer/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">RTMP Streamer</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/admin/server-log-viewer/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Server Log Viewer</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Smart Client</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="2"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/plugins/smart-client/flexview/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Flex Viewer</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/smart-client/live-exporter/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Live Exporter</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/smart-client/metadata-display/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Metadata Display</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/smart-client/monitor-rtmp-streamer/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Monitor RTMP Streamer</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/smart-client/notepad/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Notepad</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/smart-client/sc-remote-control/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Remote Control</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/smart-client/remote-manager/" aria-current="page" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Remote Manager</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/smart-client/smartbar/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Smart Bar</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/smart-client/snapreport/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Snapshot Report</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/smart-client/system-status/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">System Status</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/smart-client/timelapse/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Timelapse</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/smart-client/timeline-jump/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Timeline Jump</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/smart-client/todo-list/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Todo List</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/smart-client/view-carousel/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">View Carousel</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/smart-client/weather/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Weather</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/smart-client/web-viewer/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Web Viewer</span></a></li></ul></details></li></ul></details></li><li class="astro-rmhv4bp6"><details class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Device Drivers</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="3"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/plugins/device-drivers/rtmp/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">RTMP Push Driver</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/device-drivers/rtsp/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">RTSP Driver</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Standalone Applications</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="4"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/standalone-applications/auto-exporter/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Auto Exporter</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><a href="/getting-started/local-download-page/" class="large astro-rmhv4bp6"><span class="astro-rmhv4bp6">Local Download Page</span></a></li><li class="astro-rmhv4bp6"><a href="/support/reporting-bugs/" class="large astro-rmhv4bp6"><span class="astro-rmhv4bp6">Support</span></a></li><li class="astro-rmhv4bp6"><a href="/support/security/" class="large astro-rmhv4bp6"><span class="astro-rmhv4bp6">Security &amp; Trust</span></a></li><li class="astro-rmhv4bp6"><a href="/support/changelog/" class="large astro-rmhv4bp6"><span class="astro-rmhv4bp6">Changelog</span></a></li><li class="astro-rmhv4bp6"><a href="/support/third-party-notices/" class="large astro-rmhv4bp6"><span class="astro-rmhv4bp6">Third-Party Notices</span></a></li></ul><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script></sl-sidebar-state-persist><div class="md:sl-hidden"><div class="mobile-preferences sl-flex astro-p4azlveh"><div class="social-icons astro-p4azlveh"><a href="https://github.com/Cacsjep/mscp" rel="me" class="sl-flex astro-n2mnl6yq"><span class="sr-only astro-n2mnl6yq">GitHub</span><svg aria-hidden="true" class="astro-n2mnl6yq astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a><a href="https://discord.gg/EU2HX4Qc" rel="me" class="sl-flex astro-n2mnl6yq"><span class="sr-only astro-n2mnl6yq">Discord</span><svg aria-hidden="true" class="astro-n2mnl6yq astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.93-1.51 13.78 13.78 0 0 0-.64 1.28 18.27 18.27 0 0 0-5.5 0 12.64 12.64 0 0 0-.64-1.28h-.05A19.74 19.74 0 0 0 3.64 4.4 20.26 20.26 0 0 0 .11 18.09l.02.02a19.9 19.9 0 0 0 6.04 3.03l.04-.02a14.24 14.24 0 0 0 1.23-2.03.08.08 0 0 0-.05-.07 13.1 13.1 0 0 1-1.9-.92.08.08 0 0 1 .02-.1 10.2 10.2 0 0 0 .41-.31h.04a14.2 14.2 0 0 0 12.1 0l.04.01a9.63 9.63 0 0 0 .4.32.08.08 0 0 1-.03.1 12.29 12.29 0 0 1-1.9.91.08.08 0 0 0-.02.1 15.97 15.97 0 0 0 1.27 2.01h.04a19.84 19.84 0 0 0 6.03-3.05v-.03a20.12 20.12 0 0 0-3.57-13.69ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42Zm7.97 0c-1.18 0-2.15-1.08-2.15-2.42 0-1.33.95-2.42 2.15-2.42 1.22 0 2.18 1.1 2.16 2.42 0 1.34-.94 2.42-2.16 2.42Z"/></svg></a><a href="https://www.linkedin.com/in/christoph-acs-70150795/" rel="me" class="sl-flex astro-n2mnl6yq"><span class="sr-only astro-n2mnl6yq">LinkedIn</span><svg aria-hidden="true" class="astro-n2mnl6yq astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M20.47 2H3.53a1.45 1.45 0 0 0-1.47 1.43v17.14A1.45 1.45 0 0 0 3.53 22h16.94a1.45 1.45 0 0 0 1.47-1.43V3.43A1.45 1.45 0 0 0 20.47 2ZM8.09 18.74h-3v-9h3v9ZM6.59 8.48a1.56 1.56 0 0 1 0-3.12 1.57 1.57 0 1 1 0 3.12Zm12.32 10.26h-3v-4.83c0-1.21-.43-2-1.52-2A1.65 1.65 0 0 0 12.85 13a2 2 0 0 0-.1.73v5h-3v-9h3V11a3 3 0 0 1 2.71-1.5c2 0 3.45 1.29 3.45 4.06v5.18Z"/></svg></a><a href="https://www.youtube.com/@blickholm" rel="me" class="sl-flex astro-n2mnl6yq"><span class="sr-only astro-n2mnl6yq">YouTube</span><svg aria-hidden="true" class="astro-n2mnl6yq astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M23.5 6.2A3 3 0 0 0 21.4 4c-1.9-.5-9.4-.5-9.4-.5s-7.5 0-9.4.5A3 3 0 0 0 .5 6.3C0 8 0 12 0 12s0 4 .5 5.8A3 3 0 0 0 2.6 20c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2c.5-2 .5-5.9.5-5.9s0-4-.5-5.8zm-14 9.4V8.4l6.3 3.6-6.3 3.6z"/></svg></a></div></div></div></div></sl-sidebar-pane></nav><div class="main-frame astro-yntsjkba"><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex astro-lrzkfocr"><aside class="right-sidebar-container print:hidden astro-lrzkfocr"><div class="right-sidebar astro-lrzkfocr"><div class="lg:sl-hidden astro-qok35upx"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-66cqc7ze"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-66cqc7ze"><details id="starlight__mobile-toc" class="astro-66cqc7ze"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-66cqc7ze"><span class="toggle sl-flex astro-66cqc7ze">On this page<svg aria-hidden="true" class="caret astro-66cqc7ze astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-66cqc7ze"></span></summary><div class="dropdown astro-66cqc7ze"><ul class="isMobile astro-jugkfwgx" style="--depth: 0;"><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#_top" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Overview</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#quick-start" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Quick Start</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#hardware-web-interfaces" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Hardware Web Interfaces</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#connection-tree" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Connection Tree</span></a><ul class="isMobile astro-jugkfwgx" style="--depth: 1;"><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#search" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Search</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#drag-and-drop" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Drag and Drop</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#context-menu" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Context Menu</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#deleting-folders" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Deleting Folders</span></a></li></ul></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#tabbed-browser" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Tabbed Browser</span></a><ul class="isMobile astro-jugkfwgx" style="--depth: 1;"><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#webview2-browser" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">WebView2 Browser</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#rdp-sessions" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">RDP Sessions</span></a></li></ul></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#credential-bar" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Credential Bar</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#adding-connections" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Adding Connections</span></a><ul class="isMobile astro-jugkfwgx" style="--depth: 1;"><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#web-view" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Web View</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#rdp-connection" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">RDP Connection</span></a></li></ul></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#settings" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Settings</span></a><ul class="isMobile astro-jugkfwgx" style="--depth: 1;"><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#workspace-settings" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Workspace Settings</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#global-settings" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Global Settings</span></a></li></ul></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#tree-persistence" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Tree Persistence</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#toolbar-icons" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Toolbar Icons</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#troubleshooting" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Troubleshooting</span></a></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C3fM4Kra.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-qok35upx"><div class="sl-container astro-qok35upx"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul class="astro-jugkfwgx" style="--depth: 0;"><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#_top" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Overview</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#quick-start" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Quick Start</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#hardware-web-interfaces" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Hardware Web Interfaces</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#connection-tree" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Connection Tree</span></a><ul class="astro-jugkfwgx" style="--depth: 1;"><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#search" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Search</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#drag-and-drop" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Drag and Drop</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#context-menu" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Context Menu</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#deleting-folders" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Deleting Folders</span></a></li></ul></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#tabbed-browser" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Tabbed Browser</span></a><ul class="astro-jugkfwgx" style="--depth: 1;"><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#webview2-browser" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">WebView2 Browser</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#rdp-sessions" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">RDP Sessions</span></a></li></ul></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#credential-bar" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Credential Bar</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#adding-connections" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Adding Connections</span></a><ul class="astro-jugkfwgx" style="--depth: 1;"><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#web-view" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Web View</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#rdp-connection" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">RDP Connection</span></a></li></ul></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#settings" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Settings</span></a><ul class="astro-jugkfwgx" style="--depth: 1;"><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#workspace-settings" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Workspace Settings</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#global-settings" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Global Settings</span></a></li></ul></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#tree-persistence" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Tree Persistence</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#toolbar-icons" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Toolbar Icons</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#troubleshooting" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Troubleshooting</span></a></li></ul></nav></starlight-toc><script type="module" src="/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script></div></div></div></aside><div class="main-pane astro-lrzkfocr"><main data-pagefind-body class="astro-g5ptsecz" lang="en" dir="ltr"><div class="content-panel astro-a7po4psb"><div class="sl-container astro-a7po4psb"><h1 id="_top" class="astro-bebwqqxs">Remote Manager</h1></div></div><div class="content-panel astro-a7po4psb"><div class="sl-container astro-a7po4psb"><div class="sl-markdown-content"><div class="show-title">
+<p>A Smart Client workspace plugin that gives administrators instant access to every hardware device web interface in one place. The plugin automatically discovers all cameras, encoders, and other hardware from your recording servers and lists them in a tree view. On top of that, you can add your own websites and RDP connections, organize everything into folders with drag-and-drop, and use optional HTTP autologin to skip repetitive authentication prompts.</p>
+<aside aria-label="Administrator Use Only" class="starlight-aside starlight-aside--caution"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm10.67 1.47-8.05-14a3 3 0 0 0-5.24 0l-8 14A3 3 0 0 0 3.94 22h16.12a3 3 0 0 0 2.61-4.53Zm-1.73 2a1 1 0 0 1-.88.51H3.94a1 1 0 0 1-.88-.51 1 1 0 0 1 0-1l8-14a1 1 0 0 1 1.78 0l8.05 14a1 1 0 0 1 .05 1.02v-.02ZM12 8a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0V9a1 1 0 0 0-1-1Z"/></svg>Administrator Use Only</p><div class="starlight-aside__content"><p>This plugin exposes hardware device credentials (usernames and passwords) from the management server. It should <strong>only</strong> be deployed to Smart Client installations used by administrators. Do not install it on operator workstations where users should not have access to device credentials.</p><p>The global settings (see <a href="#global-settings">Global Settings</a>) are stored in <code dir="auto">%ProgramData%\Milestone\RemoteManager\config.xml</code> and are therefore <strong>machine-wide</strong>. Any local user who can open the Smart Client Settings dialog can toggle them. If end-users must not be able to flip these toggles, deploy the plugin under a custom <strong>Smart Client Profile</strong> (Management Client &gt; Smart Client Profiles) that hides or locks the Settings dialog, and assign that profile to operator roles.</p></div></aside>
+<div class="sl-heading-wrapper level-h2"><h2 id="quick-start">Quick Start</h2><a class="sl-anchor-link" href="#quick-start"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Quick Start”</span></a></div>
+<ol>
+<li>Open XProtect Smart Client</li>
+<li>Navigate to the <strong>Remote Manager</strong> workspace tab</li>
+<li>Hardware devices load automatically from your recording servers under the “Remote Manager” root node</li>
+<li>Click any entry to open its web interface or RDP session in a new tab</li>
+<li>Right-click the root node or any folder to add websites, RDP connections, or new folders</li>
+<li>Drag and drop items between folders to organize them</li>
+</ol>
+<video controls width="100%">
+  <source src="../vids/rm_usage.mp4" type="video/mp4">
+</video>
+<div class="sl-heading-wrapper level-h2"><h2 id="hardware-web-interfaces">Hardware Web Interfaces</h2><a class="sl-anchor-link" href="#hardware-web-interfaces"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Hardware Web Interfaces”</span></a></div>
+<p>The plugin queries all recording servers and automatically adds every hardware device that has a web interface. These entries appear as system-defined nodes in the tree and are kept in sync each time the plugin loads or is refreshed.</p>
+<p><strong>Key characteristics:</strong></p>
+<ul>
+<li><strong>Automatically discovered</strong> - no manual configuration needed. Every camera, encoder, or I/O module with an HTTP/HTTPS address shows up.</li>
+<li><strong>Cannot be deleted</strong> - hardware entries are system-defined. They will always reappear as long as the device exists on a recording server.</li>
+<li><strong>Can be organized</strong> - you can drag hardware entries into folders to group them (e.g. by floor, building, or purpose). Their position is remembered across restarts.</li>
+<li><strong>Credentials on demand</strong> - selecting a hardware entry shows its username in the credential bar. The password is read from the management server only when needed and displayed on request.</li>
+<li><strong>Protocol detection</strong> - the plugin automatically uses HTTPS if enabled in the device driver settings, HTTP otherwise.</li>
+</ul>
+<p>When a hardware device is removed from the recording server, its entry disappears from the tree on the next refresh.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="connection-tree">Connection Tree</h2><a class="sl-anchor-link" href="#connection-tree"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Connection Tree”</span></a></div>
+<p>The left panel shows all connections in a tree view. The root node “Remote Manager” is always present and cannot be deleted.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="search">Search</h3><a class="sl-anchor-link" href="#search"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Search”</span></a></div>
+<p>Use the search field to filter by name or IP address. The search is case-insensitive and updates in real-time. Matching items and their parent folders remain visible to preserve tree structure.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="drag-and-drop">Drag and Drop</h3><a class="sl-anchor-link" href="#drag-and-drop"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Drag and Drop”</span></a></div>
+<p>Drag items between folders to organize them:</p>
+<ul>
+<li>Drop on a <strong>folder</strong> to move the item into it</li>
+<li>Drop on a <strong>leaf item</strong> to move into that item’s parent folder</li>
+<li><strong>Root node</strong> cannot be dragged</li>
+<li>Circular nesting is prevented (cannot drop a folder into its own descendant)</li>
+<li>Visual feedback: cyan highlight for valid drop targets, red for invalid</li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="context-menu">Context Menu</h3><a class="sl-anchor-link" href="#context-menu"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Context Menu”</span></a></div>
+<p>Right-click for actions based on node type:</p>
+<table>
+<thead>
+<tr>
+<th>Node Type</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Root node</td>
+<td>New Folder, Add Website, Add RDP Connection</td>
+</tr>
+<tr>
+<td>Folder</td>
+<td>New Folder, Add Website, Add RDP Connection, Rename, Delete</td>
+</tr>
+<tr>
+<td>User website</td>
+<td>Edit, Delete</td>
+</tr>
+<tr>
+<td>RDP connection</td>
+<td>Edit, Delete</td>
+</tr>
+<tr>
+<td>Hardware device</td>
+<td><em>(no actions)</em></td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="deleting-folders">Deleting Folders</h3><a class="sl-anchor-link" href="#deleting-folders"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Deleting Folders”</span></a></div>
+<p>When deleting a folder that contains hardware devices (system-defined items), those items are automatically moved back to the root node. User-defined items inside the folder are deleted along with it.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="tabbed-browser">Tabbed Browser</h2><a class="sl-anchor-link" href="#tabbed-browser"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Tabbed Browser”</span></a></div>
+<p>Clicking a leaf item opens its web interface or RDP session in a new tab on the right panel.</p>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>New tab</td>
+<td>Click an entry not yet open</td>
+</tr>
+<tr>
+<td>Focus existing</td>
+<td>Click an entry that’s already open</td>
+</tr>
+<tr>
+<td>Close tab</td>
+<td>Click the X on the tab</td>
+</tr>
+<tr>
+<td>Close all</td>
+<td>Click the close-all icon in the toolbar</td>
+</tr>
+</tbody>
+</table>
+<p>The tree selection stays in sync with the active tab - switching tabs updates the highlighted tree node.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="webview2-browser">WebView2 Browser</h3><a class="sl-anchor-link" href="#webview2-browser"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “WebView2 Browser”</span></a></div>
+<p>Web interfaces are powered by Microsoft WebView2 (Chromium-based), supporting modern web frameworks.</p>
+<p>The plugin automatically detects the correct protocol:</p>
+<ul>
+<li>HTTPS if enabled in the device’s driver settings</li>
+<li>HTTP otherwise</li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="rdp-sessions">RDP Sessions</h3><a class="sl-anchor-link" href="#rdp-sessions"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “RDP Sessions”</span></a></div>
+<p>RDP connections use the built-in Windows RDP ActiveX control with these settings:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Color Depth</td>
+<td>32-bit</td>
+</tr>
+<tr>
+<td>Smart Sizing</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Connection Timeout</td>
+<td>5 seconds</td>
+</tr>
+<tr>
+<td>Resolution</td>
+<td>Auto (minimum 1024x768)</td>
+</tr>
+<tr>
+<td>Public Mode</td>
+<td>On (no local caching)</td>
+</tr>
+<tr>
+<td>Drive/Printer Redirection</td>
+<td>Off</td>
+</tr>
+</tbody>
+</table>
+<p>Clipboard redirection and NLA are configurable per connection.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="credential-bar">Credential Bar</h2><a class="sl-anchor-link" href="#credential-bar"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Credential Bar”</span></a></div>
+<p>When a hardware device tab is active, the credential bar appears at the top showing:</p>
+<ul>
+<li><strong>Device name</strong> - highlighted in blue</li>
+<li><strong>Username</strong> - with a Copy button</li>
+<li><strong>Password</strong> - masked by default with Show/Hide toggle and Copy button</li>
+</ul>
+<p>Passwords are read on-demand from the management server when you first select a device.</p>
+<p>The credential bar is shown by default. To hide it (e.g. to prevent credentials from being copied or displayed), see <a href="#global-settings">Global Settings</a> below.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="adding-connections">Adding Connections</h2><a class="sl-anchor-link" href="#adding-connections"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Adding Connections”</span></a></div>
+<p>Right-click the root node or any folder and select the entry type:</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="web-view">Web View</h3><a class="sl-anchor-link" href="#web-view"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Web View”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td>Yes</td>
+<td>Display name</td>
+</tr>
+<tr>
+<td>URL</td>
+<td>Yes</td>
+<td>Full URL (<code dir="auto">http://</code> or <code dir="auto">https://</code>)</td>
+</tr>
+<tr>
+<td>User</td>
+<td>No</td>
+<td>Optional username</td>
+</tr>
+<tr>
+<td>Password</td>
+<td>No</td>
+<td>Encrypted with Windows DPAPI</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="rdp-connection">RDP Connection</h3><a class="sl-anchor-link" href="#rdp-connection"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “RDP Connection”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td>Yes</td>
+<td>Display name</td>
+</tr>
+<tr>
+<td>Host / IP</td>
+<td>Yes</td>
+<td>Target RDP server</td>
+</tr>
+<tr>
+<td>Port</td>
+<td>No</td>
+<td>Default: 3389</td>
+</tr>
+<tr>
+<td>Username</td>
+<td>No</td>
+<td>RDP username</td>
+</tr>
+<tr>
+<td>Password</td>
+<td>No</td>
+<td>Encrypted with Windows DPAPI</td>
+</tr>
+<tr>
+<td>NLA</td>
+<td>No</td>
+<td>Network Level Authentication</td>
+</tr>
+<tr>
+<td>Clipboard</td>
+<td>No</td>
+<td>Clipboard redirection (default: on)</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="settings">Settings</h2><a class="sl-anchor-link" href="#settings"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Settings”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="workspace-settings">Workspace Settings</h3><a class="sl-anchor-link" href="#workspace-settings"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Workspace Settings”</span></a></div>
+<p>Two checkboxes at the bottom of the left panel control per-workspace behavior:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Accept untrusted SSL</strong></td>
+<td>Automatically accept self-signed or untrusted SSL certificates when opening web pages. Common for IP cameras with self-signed certs. Default: on.</td>
+</tr>
+<tr>
+<td><strong>Use Autologin</strong></td>
+<td>Automatically fill in username and password when a web page requests HTTP authentication (Basic/Digest). Credentials are sent only once per tab to avoid infinite retry on wrong credentials. Default: off.</td>
+</tr>
+</tbody>
+</table>
+<p>Both settings are persisted per workspace (saved with the view item).</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="global-settings">Global Settings</h3><a class="sl-anchor-link" href="#global-settings"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Global Settings”</span></a></div>
+<p>Open Smart Client <strong>Settings</strong> and select <strong>Remote Manager</strong> to access machine-wide settings:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Hide credentials toolbar</strong></td>
+<td>When enabled, the toolbar that exposes hardware usernames and passwords (with Copy and Show buttons) is never rendered. Use this when operators must not see or copy device credentials. Default: <strong>off</strong> (toolbar visible).</td>
+</tr>
+</tbody>
+</table>
+<p>Global settings are stored at <code dir="auto">%ProgramData%\Milestone\RemoteManager\config.xml</code> and apply to every Smart Client user on the host.</p>
+<aside aria-label="Locking down the global settings" class="starlight-aside starlight-aside--tip"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path fill-rule="evenodd" d="M1.44 8.855v-.001l3.527-3.516c.34-.344.802-.541 1.285-.548h6.649l.947-.947c3.07-3.07 6.207-3.072 7.62-2.868a1.821 1.821 0 0 1 1.557 1.557c.204 1.413.203 4.55-2.868 7.62l-.946.946v6.649a1.845 1.845 0 0 1-.549 1.286l-3.516 3.528a1.844 1.844 0 0 1-3.11-.944l-.858-4.275-4.52-4.52-2.31-.463-1.964-.394A1.847 1.847 0 0 1 .98 10.693a1.843 1.843 0 0 1 .46-1.838Zm5.379 2.017-3.873-.776L6.32 6.733h4.638l-4.14 4.14Zm8.403-5.655c2.459-2.46 4.856-2.463 5.89-2.33.134 1.035.13 3.432-2.329 5.891l-6.71 6.71-3.561-3.56 6.71-6.711Zm-1.318 15.837-.776-3.873 4.14-4.14v4.639l-3.364 3.374Z" clip-rule="evenodd"/><path d="M9.318 18.345a.972.972 0 0 0-1.86-.561c-.482 1.435-1.687 2.204-2.934 2.619a8.22 8.22 0 0 1-1.23.302c.062-.365.157-.79.303-1.229.415-1.247 1.184-2.452 2.62-2.935a.971.971 0 1 0-.62-1.842c-.12.04-.236.084-.35.13-2.02.828-3.012 2.588-3.493 4.033a10.383 10.383 0 0 0-.51 2.845l-.001.016v.063c0 .536.434.972.97.972H2.24a7.21 7.21 0 0 0 .878-.065c.527-.063 1.248-.19 2.02-.447 1.445-.48 3.205-1.472 4.033-3.494a5.828 5.828 0 0 0 .147-.407Z"/></svg>Locking down the global settings</p><div class="starlight-aside__content"><p>Because the config file lives in <code dir="auto">ProgramData</code>, any local user who can reach Smart Client <strong>Settings</strong> on this machine can toggle these settings. To prevent end-users from changing them, assign a custom <strong>Smart Client Profile</strong> (Management Client &gt; Smart Client Profiles) that hides or locks the Settings dialog. This plugin is designed to be installed on <strong>administrator</strong> Smart Client workstations only.</p></div></aside>
+<div class="sl-heading-wrapper level-h2"><h2 id="tree-persistence">Tree Persistence</h2><a class="sl-anchor-link" href="#tree-persistence"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Tree Persistence”</span></a></div>
+<p>The folder structure and item positions are saved automatically. When the plugin reloads:</p>
+<ul>
+<li>Previously organized items stay in their folders</li>
+<li>Newly discovered hardware devices appear under the root node</li>
+<li>Hardware devices that no longer exist are removed from the tree</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="toolbar-icons">Toolbar Icons</h2><a class="sl-anchor-link" href="#toolbar-icons"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Toolbar Icons”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Icon</th>
+<th>Color</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Refresh</strong></td>
+<td>Gray</td>
+<td>Reload devices from recording servers</td>
+</tr>
+<tr>
+<td><strong>Close all</strong></td>
+<td>Red</td>
+<td>Close all open tabs</td>
+</tr>
+</tbody>
+</table>
+<aside aria-label="Password Security" class="starlight-aside starlight-aside--note"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 11a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0v-4a1 1 0 0 0-1-1Zm.38-3.92a1 1 0 0 0-.76 0 1 1 0 0 0-.33.21 1.15 1.15 0 0 0-.21.33 1 1 0 0 0 .21 1.09c.097.088.209.16.33.21A1 1 0 0 0 13 8a1.05 1.05 0 0 0-.29-.71 1 1 0 0 0-.33-.21ZM12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16.001A8 8 0 0 1 12 20Z"/></svg>Password Security</p><div class="starlight-aside__content"><p>All stored passwords (websites and RDP) are encrypted using Windows Data Protection API (DPAPI) with CurrentUser scope. Only the same Windows user account can decrypt them. Hardware device passwords are read from the management server on demand and require appropriate user permissions.</p></div></aside>
+<div class="sl-heading-wrapper level-h2"><h2 id="troubleshooting">Troubleshooting</h2><a class="sl-anchor-link" href="#troubleshooting"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Troubleshooting”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Workspace tab not visible</td>
+<td>Check role permissions in Management Client. Unblock ZIP if manual install.</td>
+</tr>
+<tr>
+<td>Device list is empty</td>
+<td>Verify you have recording servers with enabled hardware. Check network connectivity.</td>
+</tr>
+<tr>
+<td>Password shows empty</td>
+<td>The logged-in user may lack permissions to read hardware passwords.</td>
+</tr>
+<tr>
+<td>Web page won’t load</td>
+<td>Check if the device is reachable. Try the URL in a regular browser.</td>
+</tr>
+<tr>
+<td>Autologin not working</td>
+<td>Ensure “Use Autologin” is checked and the device has credentials stored. Only works for HTTP Basic/Digest auth, not HTML form logins.</td>
+</tr>
+<tr>
+<td>RDP connection timed out</td>
+<td>Check port 3389, firewall, and that Remote Desktop is enabled on the target.</td>
+</tr>
+<tr>
+<td>NLA required (code 2825)</td>
+<td>Enable NLA in the RDP connection settings.</td>
+</tr>
+<tr>
+<td>WebView2 fails</td>
+<td>The plugin bundles WebView2. If issues persist, install the <a href="https://developer.microsoft.com/en-us/microsoft-edge/webview2/">WebView2 Runtime</a> manually.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div><footer class="sl-flex astro-ddtxxk7k"><div class="meta sl-flex astro-ddtxxk7k"><a href="https://github.com/Cacsjep/mscp/edit/main/website/src/content/docs/plugins/smart-client/remote-manager.md" class="sl-flex print:hidden astro-qlekgd3o"><svg aria-hidden="true" class="astro-qlekgd3o astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.2em;"><path d="M22 7.24a1 1 0 0 0-.29-.71l-4.24-4.24a1 1 0 0 0-1.1-.22 1 1 0 0 0-.32.22l-2.83 2.83L2.29 16.05a1 1 0 0 0-.29.71V21a1 1 0 0 0 1 1h4.24a1 1 0 0 0 .76-.29l10.87-10.93L21.71 8c.1-.1.17-.2.22-.33a1 1 0 0 0 0-.24v-.14l.07-.05ZM6.83 20H4v-2.83l9.93-9.93 2.83 2.83L6.83 20ZM18.17 8.66l-2.83-2.83 1.42-1.41 2.82 2.82-1.41 1.42Z"/></svg>Edit page</a></div><div class="pagination-links print:hidden astro-b5raizh3" dir="ltr"></div></footer><footer class="cl-footer not-content compact"><div class="cl-bottom"><div class="cl-container"><div class="cl-legal"><span class="cl-powered"><svg viewBox="-6 -6 90 125" aria-hidden="true"><g fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="39,1.3 56.32,11.3 56.32,31.3 39,41.3 21.68,31.3 21.68,11.3"></polygon><polygon points="18.7,36.5 36.02,46.5 36.02,66.5 18.7,76.5 1.38,66.5 1.38,46.5"></polygon><polygon points="59.3,36.5 76.62,46.5 76.62,66.5 59.3,76.5 41.98,66.5 41.98,46.5"></polygon><polygon points="39,71.7 56.32,81.7 56.32,101.7 39,111.7 21.68,101.7 21.68,81.7"></polygon></g></svg>An open-source project powered by Blickholm GmbH</span><div class="cl-links"><a class="cl-flink small" href="https://github.com/Cacsjep/mscp">GitHub</a><a class="cl-flink small" href="https://www.youtube.com/@blickholm">YouTube</a><a class="cl-flink small" href="https://blickholm.com/imprint">Imprint</a><a class="cl-flink small" href="https://blickholm.com/privacy">Privacy</a><span class="cl-flink small">MIT licensed</span></div></div><p class="cl-tm">Not affiliated with or supported by Milestone Systems · XProtect™ is a trademark of Milestone Systems A/S</p></div></div></footer></div></div></main></div></div></div></div><div class="cl-frame" aria-hidden="true"></div></body></html>

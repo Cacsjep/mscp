@@ -1,0 +1,438 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-g5ptsecz"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>RTSP Driver for Milestone XProtect</title><link rel="canonical" href="https://xmscp.com/plugins/device-drivers/rtsp/"/><link rel="sitemap" href="/sitemap-index.xml"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"MS Community Plugins","description":"Free open-source Milestone XProtect plugins, Smart Client extensions, device drivers, and VMS tools - community-built add-ons for video surveillance and security management","url":"https://xmscp.com//","applicationCategory":"SecurityApplication","operatingSystem":"Windows","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"sourceOrganization":{"@type":"Organization","name":"MS Community Plugins","url":"https://github.com/Cacsjep/mscp"}}</script><link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.4.12"/><meta name="generator" content="Starlight v0.42.6"/><meta property="og:title" content="RTSP Driver"/><meta property="og:type" content="article"/><meta property="og:url" content="https://xmscp.com/plugins/device-drivers/rtsp/"/><meta property="og:locale" content="en"/><meta property="og:description" content="RTSP Driver for Milestone XProtect - pull RTSP streams with H.264/H.265, audio support, dual streams, and visual diagnostics."/><meta property="og:site_name" content="MS Community Plugins"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="RTSP Driver for Milestone XProtect - pull RTSP streams with H.264/H.265, audio support, dual streams, and visual diagnostics."/><script>
+	window.StarlightThemeProvider = (() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+		return {
+			updatePickers(theme = storedTheme || 'auto') {
+				document.querySelectorAll('starlight-theme-select').forEach((picker) => {
+					const select = picker.querySelector('select');
+					if (select) select.value = theme;
+					/** @type {HTMLTemplateElement | null} */
+					const tmpl = document.querySelector(`#theme-icons`);
+					const newIcon = tmpl && tmpl.content.querySelector('.' + theme);
+					if (newIcon) {
+						const oldIcon = picker.querySelector('svg.label-icon');
+						if (oldIcon) {
+							oldIcon.replaceChildren(...newIcon.cloneNode(true).childNodes);
+						}
+					}
+				});
+			},
+		};
+	})();
+</script><template id="theme-icons"><svg aria-hidden="true" class="light astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg aria-hidden="true" class="dark astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg aria-hidden="true" class="auto astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></template><link rel="stylesheet" href="/_astro/print.ehPL0gv-.css" media="print"><link rel="stylesheet" href="/_astro/common.BpzEDGWs.css"><script type="module" src="/_astro/page.cNngjUgL.js"></script></head><body class="astro-g5ptsecz"><a class="sl-skip-link astro-qb7clj6f" href="#_top">Skip to content</a><div class="page sl-flex astro-yntsjkba"><header class="header astro-yntsjkba"><div class="cl-head"><div class="cl-notch tl cl-brand"><a href="/" class="site-title sl-flex astro-6rvad3va"><img class="astro-6rvad3va" alt src="/_astro/logo.MYWJlj9H.svg" width="32" height="32"><span class="astro-6rvad3va" translate="no">MS Community Plugins</span></a></div><nav class="cl-notch tc" aria-label="Main"><a href="/plugins/" class="pill" aria-current="page">Plugins</a><a href="/getting-started/installation/" class="pill">Download</a><a href="/support/changelog/" class="pill">Changelog</a><a href="/support/reporting-bugs/" class="pill">Support</a></nav><div class="cl-notch tr"><site-search class=" astro-b5kgnn7o" data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}"><button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" class="astro-b5kgnn7o"><svg aria-hidden="true" class="astro-b5kgnn7o astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block astro-b5kgnn7o" aria-hidden="true">Search</span><kbd class="sl-hidden md:sl-flex astro-b5kgnn7o" style="display: none;"><kbd class="astro-b5kgnn7o">Ctrl</kbd><kbd class="astro-b5kgnn7o">K</kbd></kbd></button><dialog style="padding:0" aria-label="Search" class="astro-b5kgnn7o"><div class="dialog-frame sl-flex astro-b5kgnn7o"><button data-close-modal class="sl-flex md:sl-hidden astro-b5kgnn7o">Cancel</button><div class="search-container astro-b5kgnn7o"><div id="starlight__search" class="astro-b5kgnn7o"></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script><script type="module" src="/_astro/Search.astro_astro_type_script_index_0_lang.Cgt4aObc.js"></script><a href="/getting-started/installation/" class="pill cl-dl">Download</a><a href="https://github.com/Cacsjep/mscp" class="pill cl-wide">GitHub</a><button type="button" class="pill icon cl-theme" aria-label="Switch to light theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg></button></div></div><script type="module">var e=document.documentElement,t=()=>{let t=e.dataset.theme===`light`;document.querySelectorAll(`.cl-theme`).forEach(e=>e.setAttribute(`aria-label`,t?`Switch to dark theme`:`Switch to light theme`))};t(),document.querySelectorAll(`.cl-theme`).forEach(n=>n.addEventListener(`click`,()=>{let n=e.dataset.theme===`light`?`dark`:`light`;matchMedia(`(prefers-reduced-motion: reduce)`).matches||(e.classList.add(`cl-theming`),setTimeout(()=>e.classList.remove(`cl-theming`),260)),e.dataset.theme=n;try{localStorage.setItem(`starlight-theme`,n)}catch{}t(),document.dispatchEvent(new CustomEvent(`cl-theme`,{detail:n}))}));</script></header><nav class="sidebar print:hidden astro-yntsjkba" aria-label="Main"><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden astro-r2osgdlg"><svg aria-hidden="true" class="open-menu astro-r2osgdlg astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg aria-hidden="true" class="close-menu astro-r2osgdlg astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only astro-r2osgdlg">Menu</span></button><script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script><script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane astro-yntsjkba"><div class="sidebar-content sl-flex astro-yntsjkba"><sl-sidebar-state-persist data-hash="0hr9eq1" class="astro-ipdry5cl"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script><ul class="top-level astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/" class="large astro-rmhv4bp6"><span class="astro-rmhv4bp6">Home</span></a></li><li class="astro-rmhv4bp6"><a href="/getting-started/installation/" class="large astro-rmhv4bp6"><span class="astro-rmhv4bp6">Download</span></a></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Plugins</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/plugins/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">All plugins</span></a></li><li class="astro-rmhv4bp6"><details class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Admin Plugins</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="1"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/plugins/admin/auditor/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Auditor</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/admin/barcode-reader/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Barcode Reader</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/admin/cert-watchdog/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Certificate Watchdog</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/admin/colored-timeline/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Colored Timeline</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/admin/http-requests/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">HTTP Requests</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/admin/metadata-viewer/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Metadata Viewer</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/admin/pki/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">PKI</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/admin/rtmp-streamer/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">RTMP Streamer</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/admin/server-log-viewer/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Server Log Viewer</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Smart Client</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="2"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/plugins/smart-client/flexview/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Flex Viewer</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/smart-client/live-exporter/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Live Exporter</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/smart-client/metadata-display/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Metadata Display</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/smart-client/monitor-rtmp-streamer/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Monitor RTMP Streamer</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/smart-client/notepad/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Notepad</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/smart-client/sc-remote-control/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Remote Control</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/smart-client/remote-manager/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Remote Manager</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/smart-client/smartbar/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Smart Bar</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/smart-client/snapreport/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Snapshot Report</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/smart-client/system-status/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">System Status</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/smart-client/timelapse/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Timelapse</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/smart-client/timeline-jump/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Timeline Jump</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/smart-client/todo-list/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Todo List</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/smart-client/view-carousel/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">View Carousel</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/smart-client/weather/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Weather</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/smart-client/web-viewer/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Web Viewer</span></a></li></ul></details></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Device Drivers</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="3"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/plugins/device-drivers/rtmp/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">RTMP Push Driver</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/device-drivers/rtsp/" aria-current="page" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">RTSP Driver</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Standalone Applications</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="4"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/standalone-applications/auto-exporter/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Auto Exporter</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><a href="/getting-started/local-download-page/" class="large astro-rmhv4bp6"><span class="astro-rmhv4bp6">Local Download Page</span></a></li><li class="astro-rmhv4bp6"><a href="/support/reporting-bugs/" class="large astro-rmhv4bp6"><span class="astro-rmhv4bp6">Support</span></a></li><li class="astro-rmhv4bp6"><a href="/support/security/" class="large astro-rmhv4bp6"><span class="astro-rmhv4bp6">Security &amp; Trust</span></a></li><li class="astro-rmhv4bp6"><a href="/support/changelog/" class="large astro-rmhv4bp6"><span class="astro-rmhv4bp6">Changelog</span></a></li><li class="astro-rmhv4bp6"><a href="/support/third-party-notices/" class="large astro-rmhv4bp6"><span class="astro-rmhv4bp6">Third-Party Notices</span></a></li></ul><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script></sl-sidebar-state-persist><div class="md:sl-hidden"><div class="mobile-preferences sl-flex astro-p4azlveh"><div class="social-icons astro-p4azlveh"><a href="https://github.com/Cacsjep/mscp" rel="me" class="sl-flex astro-n2mnl6yq"><span class="sr-only astro-n2mnl6yq">GitHub</span><svg aria-hidden="true" class="astro-n2mnl6yq astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a><a href="https://discord.gg/EU2HX4Qc" rel="me" class="sl-flex astro-n2mnl6yq"><span class="sr-only astro-n2mnl6yq">Discord</span><svg aria-hidden="true" class="astro-n2mnl6yq astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.93-1.51 13.78 13.78 0 0 0-.64 1.28 18.27 18.27 0 0 0-5.5 0 12.64 12.64 0 0 0-.64-1.28h-.05A19.74 19.74 0 0 0 3.64 4.4 20.26 20.26 0 0 0 .11 18.09l.02.02a19.9 19.9 0 0 0 6.04 3.03l.04-.02a14.24 14.24 0 0 0 1.23-2.03.08.08 0 0 0-.05-.07 13.1 13.1 0 0 1-1.9-.92.08.08 0 0 1 .02-.1 10.2 10.2 0 0 0 .41-.31h.04a14.2 14.2 0 0 0 12.1 0l.04.01a9.63 9.63 0 0 0 .4.32.08.08 0 0 1-.03.1 12.29 12.29 0 0 1-1.9.91.08.08 0 0 0-.02.1 15.97 15.97 0 0 0 1.27 2.01h.04a19.84 19.84 0 0 0 6.03-3.05v-.03a20.12 20.12 0 0 0-3.57-13.69ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42Zm7.97 0c-1.18 0-2.15-1.08-2.15-2.42 0-1.33.95-2.42 2.15-2.42 1.22 0 2.18 1.1 2.16 2.42 0 1.34-.94 2.42-2.16 2.42Z"/></svg></a><a href="https://www.linkedin.com/in/christoph-acs-70150795/" rel="me" class="sl-flex astro-n2mnl6yq"><span class="sr-only astro-n2mnl6yq">LinkedIn</span><svg aria-hidden="true" class="astro-n2mnl6yq astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M20.47 2H3.53a1.45 1.45 0 0 0-1.47 1.43v17.14A1.45 1.45 0 0 0 3.53 22h16.94a1.45 1.45 0 0 0 1.47-1.43V3.43A1.45 1.45 0 0 0 20.47 2ZM8.09 18.74h-3v-9h3v9ZM6.59 8.48a1.56 1.56 0 0 1 0-3.12 1.57 1.57 0 1 1 0 3.12Zm12.32 10.26h-3v-4.83c0-1.21-.43-2-1.52-2A1.65 1.65 0 0 0 12.85 13a2 2 0 0 0-.1.73v5h-3v-9h3V11a3 3 0 0 1 2.71-1.5c2 0 3.45 1.29 3.45 4.06v5.18Z"/></svg></a><a href="https://www.youtube.com/@blickholm" rel="me" class="sl-flex astro-n2mnl6yq"><span class="sr-only astro-n2mnl6yq">YouTube</span><svg aria-hidden="true" class="astro-n2mnl6yq astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M23.5 6.2A3 3 0 0 0 21.4 4c-1.9-.5-9.4-.5-9.4-.5s-7.5 0-9.4.5A3 3 0 0 0 .5 6.3C0 8 0 12 0 12s0 4 .5 5.8A3 3 0 0 0 2.6 20c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2c.5-2 .5-5.9.5-5.9s0-4-.5-5.8zm-14 9.4V8.4l6.3 3.6-6.3 3.6z"/></svg></a></div></div></div></div></sl-sidebar-pane></nav><div class="main-frame astro-yntsjkba"><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex astro-lrzkfocr"><aside class="right-sidebar-container print:hidden astro-lrzkfocr"><div class="right-sidebar astro-lrzkfocr"><div class="lg:sl-hidden astro-qok35upx"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-66cqc7ze"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-66cqc7ze"><details id="starlight__mobile-toc" class="astro-66cqc7ze"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-66cqc7ze"><span class="toggle sl-flex astro-66cqc7ze">On this page<svg aria-hidden="true" class="caret astro-66cqc7ze astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-66cqc7ze"></span></summary><div class="dropdown astro-66cqc7ze"><ul class="isMobile astro-jugkfwgx" style="--depth: 0;"><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#_top" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Overview</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#quick-start" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Quick Start</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#adding-a-new-rtsp-device" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Adding a New RTSP Device</span></a><ul class="isMobile astro-jugkfwgx" style="--depth: 1;"><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#configuring-channels" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Configuring Channels</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#audio" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Audio</span></a></li></ul></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#rtsp-path-examples" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">RTSP Path Examples</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#configuration" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Configuration</span></a><ul class="isMobile astro-jugkfwgx" style="--depth: 1;"><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#hardware-settings" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Hardware Settings</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#device-settings-per-channel" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Device Settings (Per-Channel)</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#transport-protocol" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Transport Protocol</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#events" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Events</span></a></li></ul></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#status-frames" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Status Frames</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#16-channel-architecture" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">16-Channel Architecture</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#troubleshooting" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Troubleshooting</span></a><ul class="isMobile astro-jugkfwgx" style="--depth: 1;"><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#testing-with-vlc" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Testing with VLC</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#testing-with-ffmpeg" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Testing with FFmpeg</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#log-location" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Log Location</span></a></li></ul></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#known-limitations" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Known Limitations</span></a></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C3fM4Kra.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-qok35upx"><div class="sl-container astro-qok35upx"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul class="astro-jugkfwgx" style="--depth: 0;"><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#_top" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Overview</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#quick-start" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Quick Start</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#adding-a-new-rtsp-device" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Adding a New RTSP Device</span></a><ul class="astro-jugkfwgx" style="--depth: 1;"><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#configuring-channels" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Configuring Channels</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#audio" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Audio</span></a></li></ul></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#rtsp-path-examples" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">RTSP Path Examples</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#configuration" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Configuration</span></a><ul class="astro-jugkfwgx" style="--depth: 1;"><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#hardware-settings" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Hardware Settings</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#device-settings-per-channel" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Device Settings (Per-Channel)</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#transport-protocol" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Transport Protocol</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#events" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Events</span></a></li></ul></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#status-frames" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Status Frames</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#16-channel-architecture" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">16-Channel Architecture</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#troubleshooting" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Troubleshooting</span></a><ul class="astro-jugkfwgx" style="--depth: 1;"><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#testing-with-vlc" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Testing with VLC</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#testing-with-ffmpeg" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Testing with FFmpeg</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#log-location" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Log Location</span></a></li></ul></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#known-limitations" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Known Limitations</span></a></li></ul></nav></starlight-toc><script type="module" src="/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script></div></div></div></aside><div class="main-pane astro-lrzkfocr"><main data-pagefind-body class="astro-g5ptsecz" lang="en" dir="ltr"><div class="content-panel astro-a7po4psb"><div class="sl-container astro-a7po4psb"><h1 id="_top" class="astro-bebwqqxs">RTSP Driver</h1></div></div><div class="content-panel astro-a7po4psb"><div class="sl-container astro-a7po4psb"><div class="sl-markdown-content"><div class="show-title">
+<p>A Milestone XProtect device driver that pulls RTSP streams from IP cameras and encoders. Supports H.264 and H.265/HEVC video with audio (AAC, G.711, PCM, G.726), dual streams per channel for adaptive streaming, and rich visual status frames showing connection state, errors, and diagnostics - unlike the built-in Universal Driver which shows no feedback when things go wrong.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="quick-start">Quick Start</h2><a class="sl-anchor-link" href="#quick-start"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Quick Start”</span></a></div>
+<ol>
+<li>Add hardware in Management Client (see <a href="#adding-a-new-rtsp-device">Adding a Device</a>)</li>
+<li>Set the <strong>RTSP Path (Stream 1)</strong> for each channel (e.g. <code dir="auto">/axis-media/media.amp</code>)</li>
+<li>Optionally set <strong>RTSP Path (Stream 2)</strong> for a secondary stream (e.g. lower resolution for adaptive streaming)</li>
+<li>Video appears in Smart Client, audio is picked up automatically if the RTSP source contains an audio track</li>
+</ol>
+<div class="sl-heading-wrapper level-h2"><h2 id="adding-a-new-rtsp-device">Adding a New RTSP Device</h2><a class="sl-anchor-link" href="#adding-a-new-rtsp-device"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Adding a New RTSP Device”</span></a></div>
+<p>After installing, add new hardware in the <strong>Management Client</strong>:</p>
+<p><strong>IP Address:</strong> Enter the IP address or hostname of the RTSP source (e.g. <code dir="auto">10.0.0.48</code>).</p>
+<p><strong>Credentials:</strong> Enter the camera’s RTSP username and password. These are used to authenticate with the RTSP source.</p>
+<aside aria-label="Port in Add Hardware wizard is NOT the RTSP port" class="starlight-aside starlight-aside--note"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 11a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0v-4a1 1 0 0 0-1-1Zm.38-3.92a1 1 0 0 0-.76 0 1 1 0 0 0-.33.21 1.15 1.15 0 0 0-.21.33 1 1 0 0 0 .21 1.09c.097.088.209.16.33.21A1 1 0 0 0 13 8a1.05 1.05 0 0 0-.29-.71 1 1 0 0 0-.33-.21ZM12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16.001A8 8 0 0 1 12 20Z"/></svg>Port in Add Hardware wizard is NOT the RTSP port</p><div class="starlight-aside__content"><p>The port in the Add Hardware wizard is the HTTP management port (default 80). The actual RTSP port is configured separately per channel in the device settings (default 554).</p></div></aside>
+<aside aria-label="Unique ports required for multiple instances" class="starlight-aside starlight-aside--caution"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm10.67 1.47-8.05-14a3 3 0 0 0-5.24 0l-8 14A3 3 0 0 0 3.94 22h16.12a3 3 0 0 0 2.61-4.53Zm-1.73 2a1 1 0 0 1-.88.51H3.94a1 1 0 0 1-.88-.51 1 1 0 0 1 0-1l8-14a1 1 0 0 1 1.78 0l8.05 14a1 1 0 0 1 .05 1.02v-.02ZM12 8a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0V9a1 1 0 0 0-1-1Z"/></svg>Unique ports required for multiple instances</p><div class="starlight-aside__content"><p>Each driver instance must use a unique port when adding hardware. If two instances share the same port in the Add Hardware wizard, the second one will fail to add and show as not responding. Use <code dir="auto">localhost</code> or the server IP with a different port for each instance.</p></div></aside>
+<div class="sl-heading-wrapper level-h3"><h3 id="configuring-channels">Configuring Channels</h3><a class="sl-anchor-link" href="#configuring-channels"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Configuring Channels”</span></a></div>
+<p>After adding the hardware, configure each channel:</p>
+<ol>
+<li>In Management Client, expand the hardware and select a channel</li>
+<li>Set the <strong>RTSP Path (Stream 1)</strong> to the camera’s primary stream path (e.g. full resolution)</li>
+<li>Optionally set <strong>RTSP Path (Stream 2)</strong> to a secondary stream path (e.g. lower resolution for adaptive streaming)</li>
+<li>Optionally adjust the <strong>RTSP Port</strong>, <strong>Transport Protocol</strong>, and <strong>Channel Enabled</strong> settings</li>
+</ol>
+<p>The driver will connect immediately when a path is configured. Until then, the channel shows a “Not Configured” status frame with RTSP path examples for common camera brands.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="audio">Audio</h3><a class="sl-anchor-link" href="#audio"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Audio”</span></a></div>
+<p>Audio is automatically demuxed from the <strong>primary stream</strong> (Stream 1) if the RTSP source contains an audio track. Each channel has a corresponding microphone device (Microphone 1 for Channel 1, etc.) that appears under the hardware in Management Client.</p>
+<p>Supported audio codecs: <strong>AAC</strong>, <strong>G.711</strong> (u-law/A-law), <strong>PCM</strong>, <strong>G.726</strong>.</p>
+<aside aria-label="RTSP path must include audio" class="starlight-aside starlight-aside--tip"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path fill-rule="evenodd" d="M1.44 8.855v-.001l3.527-3.516c.34-.344.802-.541 1.285-.548h6.649l.947-.947c3.07-3.07 6.207-3.072 7.62-2.868a1.821 1.821 0 0 1 1.557 1.557c.204 1.413.203 4.55-2.868 7.62l-.946.946v6.649a1.845 1.845 0 0 1-.549 1.286l-3.516 3.528a1.844 1.844 0 0 1-3.11-.944l-.858-4.275-4.52-4.52-2.31-.463-1.964-.394A1.847 1.847 0 0 1 .98 10.693a1.843 1.843 0 0 1 .46-1.838Zm5.379 2.017-3.873-.776L6.32 6.733h4.638l-4.14 4.14Zm8.403-5.655c2.459-2.46 4.856-2.463 5.89-2.33.134 1.035.13 3.432-2.329 5.891l-6.71 6.71-3.561-3.56 6.71-6.711Zm-1.318 15.837-.776-3.873 4.14-4.14v4.639l-3.364 3.374Z" clip-rule="evenodd"/><path d="M9.318 18.345a.972.972 0 0 0-1.86-.561c-.482 1.435-1.687 2.204-2.934 2.619a8.22 8.22 0 0 1-1.23.302c.062-.365.157-.79.303-1.229.415-1.247 1.184-2.452 2.62-2.935a.971.971 0 1 0-.62-1.842c-.12.04-.236.084-.35.13-2.02.828-3.012 2.588-3.493 4.033a10.383 10.383 0 0 0-.51 2.845l-.001.016v.063c0 .536.434.972.97.972H2.24a7.21 7.21 0 0 0 .878-.065c.527-.063 1.248-.19 2.02-.447 1.445-.48 3.205-1.472 4.033-3.494a5.828 5.828 0 0 0 .147-.407Z"/></svg>RTSP path must include audio</p><div class="starlight-aside__content"><p>Some camera RTSP paths are video-only (e.g. Axis <code dir="auto">?videocodec=h265</code>). Use a path that includes the audio track (e.g. <code dir="auto">/axis-media/media.amp</code> without video-only parameters) for audio to work.</p></div></aside>
+<video controls width="100%">
+  <source src="../rtsp-vids/add.mp4" type="video/mp4">
+</video>
+<div class="sl-heading-wrapper level-h2"><h2 id="rtsp-path-examples">RTSP Path Examples</h2><a class="sl-anchor-link" href="#rtsp-path-examples"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “RTSP Path Examples”</span></a></div>
+<p>The RTSP Path is the path portion of the RTSP URL (without <code dir="auto">rtsp://ip:port</code>). The driver constructs the full URL using the hardware IP, credentials, and per-channel port and path settings.</p>
+<table>
+<thead>
+<tr>
+<th>Brand</th>
+<th>Stream 1 (Primary)</th>
+<th>Stream 2 (Secondary)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Axis</strong></td>
+<td><code dir="auto">/axis-media/media.amp</code></td>
+<td><code dir="auto">/axis-media/media.amp?resolution=480x270</code></td>
+</tr>
+<tr>
+<td><strong>Hikvision</strong></td>
+<td><code dir="auto">/Streaming/Channels/101</code></td>
+<td><code dir="auto">/Streaming/Channels/102</code></td>
+</tr>
+<tr>
+<td><strong>Dahua</strong></td>
+<td><code dir="auto">/cam/realmonitor?channel=1&amp;subtype=0</code></td>
+<td><code dir="auto">/cam/realmonitor?channel=1&amp;subtype=1</code></td>
+</tr>
+<tr>
+<td><strong>ONVIF</strong></td>
+<td><code dir="auto">/onvif-media/media.amp</code></td>
+<td><em>(camera-specific)</em></td>
+</tr>
+<tr>
+<td><strong>Vivotek</strong></td>
+<td><code dir="auto">/live.sdp</code></td>
+<td><code dir="auto">/live2.sdp</code></td>
+</tr>
+<tr>
+<td><strong>Hanwha</strong></td>
+<td><code dir="auto">/profile2/media.smp</code></td>
+<td><code dir="auto">/profile3/media.smp</code></td>
+</tr>
+<tr>
+<td><strong>Bosch</strong></td>
+<td><code dir="auto">/video1</code></td>
+<td><code dir="auto">/video2</code></td>
+</tr>
+</tbody>
+</table>
+<aside aria-label="Leading slash" class="starlight-aside starlight-aside--tip"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path fill-rule="evenodd" d="M1.44 8.855v-.001l3.527-3.516c.34-.344.802-.541 1.285-.548h6.649l.947-.947c3.07-3.07 6.207-3.072 7.62-2.868a1.821 1.821 0 0 1 1.557 1.557c.204 1.413.203 4.55-2.868 7.62l-.946.946v6.649a1.845 1.845 0 0 1-.549 1.286l-3.516 3.528a1.844 1.844 0 0 1-3.11-.944l-.858-4.275-4.52-4.52-2.31-.463-1.964-.394A1.847 1.847 0 0 1 .98 10.693a1.843 1.843 0 0 1 .46-1.838Zm5.379 2.017-3.873-.776L6.32 6.733h4.638l-4.14 4.14Zm8.403-5.655c2.459-2.46 4.856-2.463 5.89-2.33.134 1.035.13 3.432-2.329 5.891l-6.71 6.71-3.561-3.56 6.71-6.711Zm-1.318 15.837-.776-3.873 4.14-4.14v4.639l-3.364 3.374Z" clip-rule="evenodd"/><path d="M9.318 18.345a.972.972 0 0 0-1.86-.561c-.482 1.435-1.687 2.204-2.934 2.619a8.22 8.22 0 0 1-1.23.302c.062-.365.157-.79.303-1.229.415-1.247 1.184-2.452 2.62-2.935a.971.971 0 1 0-.62-1.842c-.12.04-.236.084-.35.13-2.02.828-3.012 2.588-3.493 4.033a10.383 10.383 0 0 0-.51 2.845l-.001.016v.063c0 .536.434.972.97.972H2.24a7.21 7.21 0 0 0 .878-.065c.527-.063 1.248-.19 2.02-.447 1.445-.48 3.205-1.472 4.033-3.494a5.828 5.828 0 0 0 .147-.407Z"/></svg>Leading slash</p><div class="starlight-aside__content"><p>The driver auto-adds a leading <code dir="auto">/</code> if you forget it - both <code dir="auto">axis-media/media.amp</code> and <code dir="auto">/axis-media/media.amp</code> work.</p></div></aside>
+<div class="sl-heading-wrapper level-h2"><h2 id="configuration">Configuration</h2><a class="sl-anchor-link" href="#configuration"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Configuration”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="hardware-settings">Hardware Settings</h3><a class="sl-anchor-link" href="#hardware-settings"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Hardware Settings”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Range</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Connection Timeout</strong></td>
+<td>2 seconds</td>
+<td>1–30</td>
+<td>Timeout for RTSP connection and I/O reads. Also controls how quickly a camera disconnect is detected (TCP and UDP).</td>
+</tr>
+<tr>
+<td><strong>Reconnect Interval</strong></td>
+<td>10 seconds</td>
+<td>1–60</td>
+<td>Wait time between reconnection attempts after a failure.</td>
+</tr>
+<tr>
+<td><strong>RTP Buffer Size</strong></td>
+<td>256 KB</td>
+<td>32–4096</td>
+<td>UDP socket receive buffer size. Increase for high-bitrate streams over UDP to prevent packet loss during CPU spikes. Most users won’t need to change this.</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="device-settings-per-channel">Device Settings (Per-Channel)</h3><a class="sl-anchor-link" href="#device-settings-per-channel"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Device Settings (Per-Channel)”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>RTSP Port</strong></td>
+<td><code dir="auto">554</code></td>
+<td>RTSP port on the camera. Standard is 554. Shared by both streams.</td>
+</tr>
+<tr>
+<td><strong>RTSP Path (Stream 1)</strong></td>
+<td><em>(empty)</em></td>
+<td>Primary stream path (e.g. <code dir="auto">/axis-media/media.amp</code>). Channel stays idle until configured. Audio is sourced from this stream.</td>
+</tr>
+<tr>
+<td><strong>RTSP Path (Stream 2)</strong></td>
+<td><em>(empty)</em></td>
+<td>Secondary stream path for adaptive streaming (e.g. lower resolution). Leave empty to disable.</td>
+</tr>
+<tr>
+<td><strong>Transport Protocol</strong></td>
+<td><code dir="auto">Auto (prefer UDP)</code></td>
+<td><code dir="auto">Auto</code> uses UDP (standard for LAN surveillance). <code dir="auto">TCP</code> forces interleaved RTP-over-TCP. <code dir="auto">UDP</code> forces RTP-over-UDP. <code dir="auto">UDP Multicast</code> joins the camera’s multicast RTP group. Two RTSPS (RTSP over TLS) options are also available for secure connections. Applies to both streams.</td>
+</tr>
+<tr>
+<td><strong>Channel Enabled</strong></td>
+<td><code dir="auto">true</code></td>
+<td>Disable to stop pulling from this channel without removing the configuration.</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="transport-protocol">Transport Protocol</h3><a class="sl-anchor-link" href="#transport-protocol"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Transport Protocol”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Description</th>
+<th>When to use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Auto (prefer UDP)</strong></td>
+<td>Uses UDP by default, the standard for LAN video surveillance</td>
+<td>Default, works with most cameras on local networks</td>
+</tr>
+<tr>
+<td><strong>TCP (interleaved)</strong></td>
+<td>Forces RTP interleaved over the RTSP TCP connection</td>
+<td>Firewalls blocking UDP, NAT traversal, reliable delivery</td>
+</tr>
+<tr>
+<td><strong>UDP</strong></td>
+<td>Forces RTP over separate UDP ports</td>
+<td>Low-latency requirements, local networks with no packet loss</td>
+</tr>
+<tr>
+<td><strong>UDP Multicast</strong></td>
+<td>Joins the camera’s multicast RTP group instead of receiving a unicast stream</td>
+<td>Many viewers sharing one camera on a multicast-enabled LAN; the camera must publish a multicast destination</td>
+</tr>
+<tr>
+<td><strong>RTSPS (TLS, verify certificate)</strong></td>
+<td>RTSP tunneled over TLS, with the camera certificate validated against the Windows certificate store</td>
+<td>Cameras with a CA-signed (trusted) certificate</td>
+</tr>
+<tr>
+<td><strong>RTSPS Untrusted (TLS, skip certificate check)</strong></td>
+<td>RTSP over TLS without certificate validation</td>
+<td>Cameras with a self-signed certificate (the common case)</td>
+</tr>
+</tbody>
+</table>
+<aside aria-label="RTSPS uses TLS over TCP" class="starlight-aside starlight-aside--note"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 11a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0v-4a1 1 0 0 0-1-1Zm.38-3.92a1 1 0 0 0-.76 0 1 1 0 0 0-.33.21 1.15 1.15 0 0 0-.21.33 1 1 0 0 0 .21 1.09c.097.088.209.16.33.21A1 1 0 0 0 13 8a1.05 1.05 0 0 0-.29-.71 1 1 0 0 0-.33-.21ZM12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16.001A8 8 0 0 1 12 20Z"/></svg>RTSPS uses TLS over TCP</p><div class="starlight-aside__content"><p>Both RTSPS options always use interleaved TCP transport, since TLS does not apply to UDP. Set the <strong>RTSP Port</strong> to the camera’s secure RTSP port (commonly 322 or 443, camera-specific).</p></div></aside>
+<aside aria-label="UDP Multicast requires camera and network support" class="starlight-aside starlight-aside--note"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 11a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0v-4a1 1 0 0 0-1-1Zm.38-3.92a1 1 0 0 0-.76 0 1 1 0 0 0-.33.21 1.15 1.15 0 0 0-.21.33 1 1 0 0 0 .21 1.09c.097.088.209.16.33.21A1 1 0 0 0 13 8a1.05 1.05 0 0 0-.29-.71 1 1 0 0 0-.33-.21ZM12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16.001A8 8 0 0 1 12 20Z"/></svg>UDP Multicast requires camera and network support</p><div class="starlight-aside__content"><p>The camera must be configured to publish a multicast stream (group address, port and TTL set per-stream in the camera). If the camera offers only unicast, this option fails to connect instead of falling back. The network must also allow multicast end to end: IGMP snooping on switches, and multicast routing if the stream crosses subnets. On a flat LAN it usually works without extra configuration.</p></div></aside>
+<div class="sl-heading-wrapper level-h3"><h3 id="events">Events</h3><a class="sl-anchor-link" href="#events"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Events”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Triggered when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>RTSP Stream Started</strong></td>
+<td>The driver receives the first keyframe and begins delivering video</td>
+</tr>
+<tr>
+<td><strong>RTSP Stream Stopped</strong></td>
+<td>The RTSP connection is lost or the channel is stopped</td>
+</tr>
+</tbody>
+</table>
+<p>Use these to trigger recordings, send notifications, activate outputs, or raise alarms via XProtect Rules.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="status-frames">Status Frames</h2><a class="sl-anchor-link" href="#status-frames"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Status Frames”</span></a></div>
+<p>When the channel is not streaming live video, the driver shows rich JPEG status frames with connection state and diagnostics. This is the key advantage over the built-in Universal Driver.</p>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>Frame Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Not Configured</strong></td>
+<td>“Not Configured” with RTSP path examples for common camera brands</td>
+</tr>
+<tr>
+<td><strong>Connecting</strong></td>
+<td>“Connecting…” with URL, transport, and attempt number</td>
+</tr>
+<tr>
+<td><strong>Awaiting Keyframe</strong></td>
+<td>“Awaiting Keyframe…” - connected, waiting for first IDR frame</td>
+</tr>
+<tr>
+<td><strong>Streaming</strong></td>
+<td>Live video from the camera</td>
+</tr>
+<tr>
+<td><strong>Reconnecting</strong></td>
+<td>The error message prominently displayed with reconnect countdown</td>
+</tr>
+<tr>
+<td><strong>Auth Failed</strong></td>
+<td>Lock icon with “Authentication Failed” and instructions</td>
+</tr>
+<tr>
+<td><strong>Connection Error</strong></td>
+<td>The specific error (timeout, refused, DNS, etc.)</td>
+</tr>
+<tr>
+<td><strong>Unsupported Codec</strong></td>
+<td>Warning with codec name - only H.264 and H.265 are supported</td>
+</tr>
+<tr>
+<td><strong>No Video Track</strong></td>
+<td>Warning that the RTSP source has no video stream</td>
+</tr>
+<tr>
+<td><strong>Channel Disabled</strong></td>
+<td>“Channel Disabled” with instructions to enable</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="16-channel-architecture">16-Channel Architecture</h2><a class="sl-anchor-link" href="#16-channel-architecture"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “16-Channel Architecture”</span></a></div>
+<p>Each driver instance supports <strong>16 independent channels</strong>. Each channel:</p>
+<ul>
+<li>Supports <strong>2 video streams</strong> (primary + secondary) for adaptive streaming</li>
+<li>Has a <strong>microphone device</strong> for audio from the primary stream</li>
+<li>Has its own RTSP connections, port, paths, and transport settings</li>
+<li>Each stream runs on a dedicated background thread</li>
+<li>Maintains its own frame buffer and reconnection logic</li>
+<li>Can connect to a different camera or stream</li>
+</ul>
+<p>To monitor more than 16 cameras, add multiple driver instances with different ports in the Add Hardware wizard.</p>
+<aside aria-label="Channel count and licensing" class="starlight-aside starlight-aside--note"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 11a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0v-4a1 1 0 0 0-1-1Zm.38-3.92a1 1 0 0 0-.76 0 1 1 0 0 0-.33.21 1.15 1.15 0 0 0-.21.33 1 1 0 0 0 .21 1.09c.097.088.209.16.33.21A1 1 0 0 0 13 8a1.05 1.05 0 0 0-.29-.71 1 1 0 0 0-.33-.21ZM12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16.001A8 8 0 0 1 12 20Z"/></svg>Channel count and licensing</p><div class="starlight-aside__content"><p>Each enabled channel is a separate camera device in XProtect and consumes a device license. Running many channels at once is real CPU and memory load on the Recording Server (FFmpeg demux per stream), so size the server for the number of streams you intend to pull.</p></div></aside>
+<div class="sl-heading-wrapper level-h2"><h2 id="troubleshooting">Troubleshooting</h2><a class="sl-anchor-link" href="#troubleshooting"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Troubleshooting”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Solution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No video in Smart Client</td>
+<td>Check RTSP Path is correct. Verify credentials. Check driver log.</td>
+</tr>
+<tr>
+<td>“Not Configured” shown</td>
+<td>Set the RTSP Path in Management Client for the channel.</td>
+</tr>
+<tr>
+<td>“Authentication Failed”</td>
+<td>Verify username/password match the camera’s RTSP credentials.</td>
+</tr>
+<tr>
+<td>“Stream not found (404)”</td>
+<td>Check RTSP path - try accessing the full URL with VLC first.</td>
+</tr>
+<tr>
+<td>“Connection timed out after Ns”</td>
+<td>The RTSP handshake or first read did not finish within the <strong>Connection Timeout</strong>. Verify the camera IP/port is reachable and increase <strong>Connection Timeout</strong> (e.g. to 10s).</td>
+</tr>
+<tr>
+<td>RTSPS fails with a certificate error</td>
+<td>Use the <strong>RTSPS Untrusted</strong> transport option for cameras with self-signed certificates. The plain <strong>RTSPS</strong> option validates the certificate against the Windows certificate store.</td>
+</tr>
+<tr>
+<td>“Connection refused”</td>
+<td>Camera is not responding on the configured RTSP port. Check port setting.</td>
+</tr>
+<tr>
+<td>“Unsupported Codec”</td>
+<td>Camera is sending a codec other than H.264 or H.265. Change camera settings.</td>
+</tr>
+<tr>
+<td>Shows 401 for wrong path</td>
+<td>Some cameras (e.g. Axis) run authentication before path lookup, returning 401 for invalid paths instead of 404. This is camera behavior (same with VLC/ffprobe). Verify the path is correct first.</td>
+</tr>
+<tr>
+<td>Camera unplug not detected</td>
+<td>Increase or decrease <strong>Connection Timeout</strong>. Default 2s should detect quickly.</td>
+</tr>
+<tr>
+<td>Choppy video over UDP</td>
+<td>Increase <strong>RTP Buffer Size</strong> or switch to TCP transport.</td>
+</tr>
+<tr>
+<td>UDP Multicast fails to connect</td>
+<td>The camera likely publishes only unicast, or the network blocks multicast. Confirm the camera has multicast enabled for the stream, and that switches have IGMP snooping (plus multicast routing if it crosses subnets). Fall back to <strong>UDP</strong> or <strong>Auto</strong> to confirm the camera otherwise works.</td>
+</tr>
+<tr>
+<td>“Hardware not responding”</td>
+<td>Verify Recording Server is running. Check that driver DLLs are not blocked.</td>
+</tr>
+<tr>
+<td>DLLs blocked / driver not loading</td>
+<td>Right-click the ZIP before extracting → Properties → Unblock.</td>
+</tr>
+<tr>
+<td>No audio</td>
+<td>Verify the RTSP path includes audio. Some paths (e.g. <code dir="auto">?videocodec=h265</code>) are video-only. Check the driver log for “No audio stream in RTSP source”.</td>
+</tr>
+<tr>
+<td>Microphone shows error</td>
+<td>Audio is only sourced from Stream 1. If Stream 1 has no audio track, the microphone will show an error state.</td>
+</tr>
+<tr>
+<td>Stream 2 not working</td>
+<td>Verify the secondary RTSP path is valid. Stream 2 is independent - Stream 1 will continue working even if Stream 2 fails.</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h3"><h3 id="testing-with-vlc">Testing with VLC</h3><a class="sl-anchor-link" href="#testing-with-vlc"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Testing with VLC”</span></a></div>
+<p>To verify an RTSP URL works before configuring the driver:</p>
+<div class="expressive-code"><link rel="stylesheet" href="/_astro/ec.w36nc.css"><script type="module" src="/_astro/ec.0vx5m.js"></script><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">vlc rtsp://username:password@10.0.0.48:554/axis-media/media.amp</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="vlc rtsp://username:password@10.0.0.48:554/axis-media/media.amp"><div></div></button></div></figure></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="testing-with-ffmpeg">Testing with FFmpeg</h3><a class="sl-anchor-link" href="#testing-with-ffmpeg"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Testing with FFmpeg”</span></a></div>
+<div class="expressive-code"><figure class="frame is-terminal not-content"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="bash"><code><div class="ec-line"><div class="code"><span style="--0:#82AAFF;--1:#3B61B0">ffplay</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#82AAFF;--1:#3B61B0">-rtsp_transport</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">tcp</span><span style="--0:#D6DEEB;--1:#403F53"> </span><span style="--0:#ECC48D;--1:#3B61B0">rtsp://username:password@10.0.0.48:554/axis-media/media.amp</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="ffplay -rtsp_transport tcp rtsp://username:password@10.0.0.48:554/axis-media/media.amp"><div></div></button></div></figure></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="log-location">Log Location</h3><a class="sl-anchor-link" href="#log-location"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Log Location”</span></a></div>
+<div class="expressive-code"><figure class="frame not-content"><figcaption class="header"></figcaption><pre data-language="plaintext"><code><div class="ec-line"><div class="code"><span style="--0:#d6deeb;--1:#403f53">C:\ProgramData\Milestone\XProtect Recording Server\Logs\DriverFramework_RTSPDriver.log</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="C:\ProgramData\Milestone\XProtect Recording Server\Logs\DriverFramework_RTSPDriver.log"><div></div></button></div></figure></div>
+<div class="sl-heading-wrapper level-h2"><h2 id="known-limitations">Known Limitations</h2><a class="sl-anchor-link" href="#known-limitations"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Known Limitations”</span></a></div>
+<ul>
+<li><strong>H.264 and H.265 only</strong>: Other video codecs (MJPEG, MPEG-4, etc.) are not supported</li>
+<li><strong>Audio from primary stream only</strong>: Audio is always sourced from Stream 1. Stream 2 carries video only.</li>
+</ul>
+</div>
+</div><footer class="sl-flex astro-ddtxxk7k"><div class="meta sl-flex astro-ddtxxk7k"><a href="https://github.com/Cacsjep/mscp/edit/main/website/src/content/docs/plugins/device-drivers/rtsp.md" class="sl-flex print:hidden astro-qlekgd3o"><svg aria-hidden="true" class="astro-qlekgd3o astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.2em;"><path d="M22 7.24a1 1 0 0 0-.29-.71l-4.24-4.24a1 1 0 0 0-1.1-.22 1 1 0 0 0-.32.22l-2.83 2.83L2.29 16.05a1 1 0 0 0-.29.71V21a1 1 0 0 0 1 1h4.24a1 1 0 0 0 .76-.29l10.87-10.93L21.71 8c.1-.1.17-.2.22-.33a1 1 0 0 0 0-.24v-.14l.07-.05ZM6.83 20H4v-2.83l9.93-9.93 2.83 2.83L6.83 20ZM18.17 8.66l-2.83-2.83 1.42-1.41 2.82 2.82-1.41 1.42Z"/></svg>Edit page</a></div><div class="pagination-links print:hidden astro-b5raizh3" dir="ltr"></div></footer><footer class="cl-footer not-content compact"><div class="cl-bottom"><div class="cl-container"><div class="cl-legal"><span class="cl-powered"><svg viewBox="-6 -6 90 125" aria-hidden="true"><g fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="39,1.3 56.32,11.3 56.32,31.3 39,41.3 21.68,31.3 21.68,11.3"></polygon><polygon points="18.7,36.5 36.02,46.5 36.02,66.5 18.7,76.5 1.38,66.5 1.38,46.5"></polygon><polygon points="59.3,36.5 76.62,46.5 76.62,66.5 59.3,76.5 41.98,66.5 41.98,46.5"></polygon><polygon points="39,71.7 56.32,81.7 56.32,101.7 39,111.7 21.68,101.7 21.68,81.7"></polygon></g></svg>An open-source project powered by Blickholm GmbH</span><div class="cl-links"><a class="cl-flink small" href="https://github.com/Cacsjep/mscp">GitHub</a><a class="cl-flink small" href="https://www.youtube.com/@blickholm">YouTube</a><a class="cl-flink small" href="https://blickholm.com/imprint">Imprint</a><a class="cl-flink small" href="https://blickholm.com/privacy">Privacy</a><span class="cl-flink small">MIT licensed</span></div></div><p class="cl-tm">Not affiliated with or supported by Milestone Systems · XProtect™ is a trademark of Milestone Systems A/S</p></div></div></footer></div></div></main></div></div></div></div><div class="cl-frame" aria-hidden="true"></div></body></html>

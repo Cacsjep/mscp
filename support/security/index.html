@@ -1,0 +1,181 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" class="astro-g5ptsecz"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Security & Trust - MS Community Plugins</title><link rel="canonical" href="https://xmscp.com/support/security/"/><link rel="sitemap" href="/sitemap-index.xml"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"MS Community Plugins","description":"Free open-source Milestone XProtect plugins, Smart Client extensions, device drivers, and VMS tools - community-built add-ons for video surveillance and security management","url":"https://xmscp.com//","applicationCategory":"SecurityApplication","operatingSystem":"Windows","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"sourceOrganization":{"@type":"Organization","name":"MS Community Plugins","url":"https://github.com/Cacsjep/mscp"}}</script><link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.4.12"/><meta name="generator" content="Starlight v0.42.6"/><meta property="og:title" content="Security &amp; Trust"/><meta property="og:type" content="article"/><meta property="og:url" content="https://xmscp.com/support/security/"/><meta property="og:locale" content="en"/><meta property="og:description" content="Security posture for MS Community Plugins for Milestone XProtect: open-source, public CI builds, CodeQL scanning, coordinated vulnerability disclosure, and a no-telemetry privacy guarantee."/><meta property="og:site_name" content="MS Community Plugins"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Security posture for MS Community Plugins for Milestone XProtect: open-source, public CI builds, CodeQL scanning, coordinated vulnerability disclosure, and a no-telemetry privacy guarantee."/><script>
+	window.StarlightThemeProvider = (() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+		return {
+			updatePickers(theme = storedTheme || 'auto') {
+				document.querySelectorAll('starlight-theme-select').forEach((picker) => {
+					const select = picker.querySelector('select');
+					if (select) select.value = theme;
+					/** @type {HTMLTemplateElement | null} */
+					const tmpl = document.querySelector(`#theme-icons`);
+					const newIcon = tmpl && tmpl.content.querySelector('.' + theme);
+					if (newIcon) {
+						const oldIcon = picker.querySelector('svg.label-icon');
+						if (oldIcon) {
+							oldIcon.replaceChildren(...newIcon.cloneNode(true).childNodes);
+						}
+					}
+				});
+			},
+		};
+	})();
+</script><template id="theme-icons"><svg aria-hidden="true" class="light astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg aria-hidden="true" class="dark astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg aria-hidden="true" class="auto astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></template><link rel="stylesheet" href="/_astro/print.ehPL0gv-.css" media="print"><link rel="stylesheet" href="/_astro/common.BpzEDGWs.css"><script type="module" src="/_astro/page.cNngjUgL.js"></script></head><body class="astro-g5ptsecz"><a class="sl-skip-link astro-qb7clj6f" href="#_top">Skip to content</a><div class="page sl-flex astro-yntsjkba"><header class="header astro-yntsjkba"><div class="cl-head"><div class="cl-notch tl cl-brand"><a href="/" class="site-title sl-flex astro-6rvad3va"><img class="astro-6rvad3va" alt src="/_astro/logo.MYWJlj9H.svg" width="32" height="32"><span class="astro-6rvad3va" translate="no">MS Community Plugins</span></a></div><nav class="cl-notch tc" aria-label="Main"><a href="/plugins/" class="pill">Plugins</a><a href="/getting-started/installation/" class="pill">Download</a><a href="/support/changelog/" class="pill">Changelog</a><a href="/support/reporting-bugs/" class="pill" aria-current="page">Support</a></nav><div class="cl-notch tr"><site-search class=" astro-b5kgnn7o" data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}"><button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" class="astro-b5kgnn7o"><svg aria-hidden="true" class="astro-b5kgnn7o astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block astro-b5kgnn7o" aria-hidden="true">Search</span><kbd class="sl-hidden md:sl-flex astro-b5kgnn7o" style="display: none;"><kbd class="astro-b5kgnn7o">Ctrl</kbd><kbd class="astro-b5kgnn7o">K</kbd></kbd></button><dialog style="padding:0" aria-label="Search" class="astro-b5kgnn7o"><div class="dialog-frame sl-flex astro-b5kgnn7o"><button data-close-modal class="sl-flex md:sl-hidden astro-b5kgnn7o">Cancel</button><div class="search-container astro-b5kgnn7o"><div id="starlight__search" class="astro-b5kgnn7o"></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script><script type="module" src="/_astro/Search.astro_astro_type_script_index_0_lang.Cgt4aObc.js"></script><a href="/getting-started/installation/" class="pill cl-dl">Download</a><a href="https://github.com/Cacsjep/mscp" class="pill cl-wide">GitHub</a><button type="button" class="pill icon cl-theme" aria-label="Switch to light theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg></button></div></div><script type="module">var e=document.documentElement,t=()=>{let t=e.dataset.theme===`light`;document.querySelectorAll(`.cl-theme`).forEach(e=>e.setAttribute(`aria-label`,t?`Switch to dark theme`:`Switch to light theme`))};t(),document.querySelectorAll(`.cl-theme`).forEach(n=>n.addEventListener(`click`,()=>{let n=e.dataset.theme===`light`?`dark`:`light`;matchMedia(`(prefers-reduced-motion: reduce)`).matches||(e.classList.add(`cl-theming`),setTimeout(()=>e.classList.remove(`cl-theming`),260)),e.dataset.theme=n;try{localStorage.setItem(`starlight-theme`,n)}catch{}t(),document.dispatchEvent(new CustomEvent(`cl-theme`,{detail:n}))}));</script></header><div class="main-frame astro-yntsjkba"><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex astro-lrzkfocr"><div class="main-pane astro-lrzkfocr"><main data-pagefind-body class="astro-g5ptsecz" lang="en" dir="ltr"><div class="content-panel astro-a7po4psb"><div class="sl-container astro-a7po4psb"><h1 id="_top" class="astro-bebwqqxs">Security &amp; Trust</h1></div></div><div class="content-panel astro-a7po4psb"><div class="sl-container astro-a7po4psb"><div class="sl-markdown-content"><div class="show-title">
+<p>MS Community Plugins runs inside your Milestone XProtect™ system: recording
+servers, event servers, and operator clients. That is sensitive ground, so this
+page lays out exactly how the project is built, scanned, and disclosed, and what
+the plugins do and do <strong>not</strong> do on your network.</p>
+<p><a href="https://github.com/Cacsjep/mscp/actions/workflows/build-release.yml"><img src="https://github.com/Cacsjep/mscp/actions/workflows/build-release.yml/badge.svg" alt="Build &amp; Release"></a>
+<a href="https://github.com/Cacsjep/mscp/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT"></a>
+<a href="https://github.com/Cacsjep/mscp/releases/latest"><img src="https://img.shields.io/github/v/release/Cacsjep/mscp?label=release" alt="Latest release"></a></p>
+<div class="sl-heading-wrapper level-h2"><h2 id="no-telemetry-no-phone-home">No telemetry. No phone-home.</h2><a class="sl-anchor-link" href="#no-telemetry-no-phone-home"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “No telemetry. No phone-home.”</span></a></div>
+<p>The plugins, drivers, and standalone applications <strong>do not collect analytics, do
+not send usage or crash telemetry, and do not check for updates</strong>. Nothing about
+your system, cameras, or operators is sent anywhere.</p>
+<p>All processing happens locally inside your Milestone environment. The only
+component that contacts a third-party internet service on its own is the
+<strong>Weather</strong> plugin (see the table below), and only to fetch a public weather
+forecast for the location you configure. Everything else connects <strong>only where
+you explicitly point it</strong>.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="what-each-component-talks-to">What each component talks to</h3><a class="sl-anchor-link" href="#what-each-component-talks-to"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “What each component talks to”</span></a></div>
+<p>The following components make network connections <strong>by design</strong>. Every one of
+them is opt-in and goes only to a destination <strong>you</strong> configure.</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Connects to</th>
+<th>Direction</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Weather</td>
+<td><code dir="auto">api.open-meteo.com</code> (Open-Meteo)</td>
+<td>Outbound</td>
+<td>Public weather forecast for your configured location. No account, no key, no personal data sent.</td>
+</tr>
+<tr>
+<td>RTMP Streamer (Admin)</td>
+<td>RTMP/RTMPS destination you set</td>
+<td>Outbound</td>
+<td>Stream cameras to YouTube / Twitch / Facebook / custom.</td>
+</tr>
+<tr>
+<td>Monitor RTMP Streamer</td>
+<td>RTMP destination you set</td>
+<td>Outbound</td>
+<td>Stream desktop monitors.</td>
+</tr>
+<tr>
+<td>HTTP Requests (Admin)</td>
+<td>URLs you define in rule actions</td>
+<td>Outbound</td>
+<td>Event-driven HTTP(S) automation.</td>
+</tr>
+<tr>
+<td>Certificate Watchdog</td>
+<td>Hosts/endpoints you monitor</td>
+<td>Outbound</td>
+<td>Reads TLS certificates to check expiry.</td>
+</tr>
+<tr>
+<td>Web Viewer</td>
+<td>The web page URL you configure</td>
+<td>Outbound</td>
+<td>Embeds a page via Microsoft Edge WebView2.</td>
+</tr>
+<tr>
+<td>Remote Manager</td>
+<td>Web/RDP endpoints you configure</td>
+<td>Outbound</td>
+<td>Opens hardware web UIs and RDP sessions.</td>
+</tr>
+<tr>
+<td>RTSP Driver</td>
+<td>The camera/RTSP sources you add</td>
+<td>Outbound (LAN)</td>
+<td>Pulls RTSP streams into XProtect.</td>
+</tr>
+<tr>
+<td>RTMP Push Driver</td>
+<td>Listens for incoming RTMP/RTMPS</td>
+<td>Inbound</td>
+<td>Receives pushed streams (e.g. OBS, drones).</td>
+</tr>
+<tr>
+<td>Remote Control</td>
+<td>Local REST API on a port you set</td>
+<td>Inbound</td>
+<td>Controls the Smart Client over a local API.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>All other plugins</strong> (Flex View, Smart Bar, Snapshot Report, Metadata Display,
+Timelapse, Auditor, PKI, System Status, and the rest) operate entirely within
+your Milestone system and make <strong>no outbound connections</strong>. Server Log Viewer
+only talks to your own management server, reading the server logs through its
+XProtect API Gateway with the logged-in Management Client user.</p>
+<aside aria-label="About this website" class="starlight-aside starlight-aside--note"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 11a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0v-4a1 1 0 0 0-1-1Zm.38-3.92a1 1 0 0 0-.76 0 1 1 0 0 0-.33.21 1.15 1.15 0 0 0-.21.33 1 1 0 0 0 .21 1.09c.097.088.209.16.33.21A1 1 0 0 0 13 8a1.05 1.05 0 0 0-.29-.71 1 1 0 0 0-.33-.21ZM12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16.001A8 8 0 0 1 12 20Z"/></svg>About this website</p><div class="starlight-aside__content"><p>The trust badges above and the “latest version” shown on the
+<a href="/getting-started/installation/">Download</a> page are fetched by <em>this
+documentation website</em> from GitHub when you browse it. They are part of the
+docs, not the installed software. The plugins themselves never call home.</p></div></aside>
+<div class="sl-heading-wrapper level-h2"><h2 id="how-its-built">How it’s built</h2><a class="sl-anchor-link" href="#how-its-built"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “How it’s built”</span></a></div>
+<ul>
+<li><strong>Fully open source.</strong> Every line (plugins, drivers, installer) is public on
+<a href="https://github.com/Cacsjep/mscp">GitHub</a> under the MIT license. You never have
+to trust a binary you can’t read.</li>
+<li><strong>Public CI builds.</strong> Releases are produced by
+<a href="https://github.com/Cacsjep/mscp/actions/workflows/build-release.yml">GitHub Actions</a>
+from a tagged commit, in the open, not from a maintainer’s laptop.</li>
+<li><strong>Build it yourself.</strong> You can compile the exact artifacts from source
+(<code dir="auto">MSCPlugins.sln</code> / <code dir="auto">build.ps1</code>) and skip our binaries entirely. See
+<a href="https://github.com/Cacsjep/mscp#building-from-source">Building from Source</a>.</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="how-its-scanned">How it’s scanned</h2><a class="sl-anchor-link" href="#how-its-scanned"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “How it’s scanned”</span></a></div>
+<ul>
+<li><strong>CodeQL code scanning</strong> runs on the repository to catch common vulnerability
+patterns in the source.</li>
+<li><strong>Dependabot</strong> monitors all dependencies monthly; updates are tracked in the
+<a href="/support/changelog/">Changelog</a>.</li>
+<li><strong>Third-party licenses</strong> are documented in
+<a href="/support/third-party-notices/">Third-Party Notices</a>.</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="installer-signature">Installer signature</h2><a class="sl-anchor-link" href="#installer-signature"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Installer signature”</span></a></div>
+<p>The installer is <strong>not yet code-signed</strong>, so Windows SmartScreen may warn the
+first time you run it. This is a free community project and an Authenticode
+certificate is a recurring cost; we are pursuing a free open-source signing
+program. Until then, you can verify integrity by <strong>building from source</strong>, or by
+confirming the download came from the official
+<a href="https://github.com/Cacsjep/mscp/releases">GitHub Releases</a> page.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="reporting-a-vulnerability">Reporting a vulnerability</h2><a class="sl-anchor-link" href="#reporting-a-vulnerability"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Reporting a vulnerability”</span></a></div>
+<p>Please <strong>do not</strong> open a public issue for security problems. Use GitHub’s private
+reporting:</p>
+<ol>
+<li>Open the <a href="https://github.com/Cacsjep/mscp/security">Security tab</a>.</li>
+<li>Click <strong>Report a vulnerability</strong>.</li>
+<li>Include the affected component/version, impact, and reproduction steps.</li>
+</ol>
+<p>We aim to acknowledge within <strong>3 business days</strong>, practice <strong>coordinated
+disclosure</strong>, publish fixes as
+<a href="https://github.com/Cacsjep/mscp/security/advisories">Security Advisories</a>, and
+credit reporters. Full policy: <a href="https://github.com/Cacsjep/mscp/blob/main/.github/SECURITY.md">SECURITY.md</a>.</p>
+</div>
+</div><footer class="sl-flex astro-ddtxxk7k"><div class="meta sl-flex astro-ddtxxk7k"><a href="https://github.com/Cacsjep/mscp/edit/main/website/src/content/docs/support/security.md" class="sl-flex print:hidden astro-qlekgd3o"><svg aria-hidden="true" class="astro-qlekgd3o astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.2em;"><path d="M22 7.24a1 1 0 0 0-.29-.71l-4.24-4.24a1 1 0 0 0-1.1-.22 1 1 0 0 0-.32.22l-2.83 2.83L2.29 16.05a1 1 0 0 0-.29.71V21a1 1 0 0 0 1 1h4.24a1 1 0 0 0 .76-.29l10.87-10.93L21.71 8c.1-.1.17-.2.22-.33a1 1 0 0 0 0-.24v-.14l.07-.05ZM6.83 20H4v-2.83l9.93-9.93 2.83 2.83L6.83 20ZM18.17 8.66l-2.83-2.83 1.42-1.41 2.82 2.82-1.41 1.42Z"/></svg>Edit page</a></div><div class="pagination-links print:hidden astro-b5raizh3" dir="ltr"></div></footer><footer class="cl-footer not-content compact"><div class="cl-bottom"><div class="cl-container"><div class="cl-legal"><span class="cl-powered"><svg viewBox="-6 -6 90 125" aria-hidden="true"><g fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="39,1.3 56.32,11.3 56.32,31.3 39,41.3 21.68,31.3 21.68,11.3"></polygon><polygon points="18.7,36.5 36.02,46.5 36.02,66.5 18.7,76.5 1.38,66.5 1.38,46.5"></polygon><polygon points="59.3,36.5 76.62,46.5 76.62,66.5 59.3,76.5 41.98,66.5 41.98,46.5"></polygon><polygon points="39,71.7 56.32,81.7 56.32,101.7 39,111.7 21.68,101.7 21.68,81.7"></polygon></g></svg>An open-source project powered by Blickholm GmbH</span><div class="cl-links"><a class="cl-flink small" href="https://github.com/Cacsjep/mscp">GitHub</a><a class="cl-flink small" href="https://www.youtube.com/@blickholm">YouTube</a><a class="cl-flink small" href="https://blickholm.com/imprint">Imprint</a><a class="cl-flink small" href="https://blickholm.com/privacy">Privacy</a><span class="cl-flink small">MIT licensed</span></div></div><p class="cl-tm">Not affiliated with or supported by Milestone Systems · XProtect™ is a trademark of Milestone Systems A/S</p></div></div></footer></div></div></main></div></div></div></div><div class="cl-frame" aria-hidden="true"></div></body></html>

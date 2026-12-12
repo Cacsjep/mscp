@@ -1,0 +1,390 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" data-has-toc data-has-sidebar class="astro-g5ptsecz"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Timelapse Video Plugin for Milestone XProtect</title><link rel="canonical" href="https://xmscp.com/plugins/smart-client/timelapse/"/><link rel="sitemap" href="/sitemap-index.xml"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"MS Community Plugins","description":"Free open-source Milestone XProtect plugins, Smart Client extensions, device drivers, and VMS tools - community-built add-ons for video surveillance and security management","url":"https://xmscp.com//","applicationCategory":"SecurityApplication","operatingSystem":"Windows","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"sourceOrganization":{"@type":"Organization","name":"MS Community Plugins","url":"https://github.com/Cacsjep/mscp"}}</script><link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.4.12"/><meta name="generator" content="Starlight v0.42.6"/><meta property="og:title" content="Timelapse"/><meta property="og:type" content="article"/><meta property="og:url" content="https://xmscp.com/plugins/smart-client/timelapse/"/><meta property="og:locale" content="en"/><meta property="og:description" content="Timelapse plugin for Milestone XProtect Smart Client. Generate timelapse videos from recorded cameras with Continuous and Event-based modes and multi-camera grid support."/><meta property="og:site_name" content="MS Community Plugins"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Timelapse plugin for Milestone XProtect Smart Client. Generate timelapse videos from recorded cameras with Continuous and Event-based modes and multi-camera grid support."/><script>
+	window.StarlightThemeProvider = (() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+		return {
+			updatePickers(theme = storedTheme || 'auto') {
+				document.querySelectorAll('starlight-theme-select').forEach((picker) => {
+					const select = picker.querySelector('select');
+					if (select) select.value = theme;
+					/** @type {HTMLTemplateElement | null} */
+					const tmpl = document.querySelector(`#theme-icons`);
+					const newIcon = tmpl && tmpl.content.querySelector('.' + theme);
+					if (newIcon) {
+						const oldIcon = picker.querySelector('svg.label-icon');
+						if (oldIcon) {
+							oldIcon.replaceChildren(...newIcon.cloneNode(true).childNodes);
+						}
+					}
+				});
+			},
+		};
+	})();
+</script><template id="theme-icons"><svg aria-hidden="true" class="light astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg aria-hidden="true" class="dark astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg aria-hidden="true" class="auto astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></template><link rel="stylesheet" href="/_astro/print.ehPL0gv-.css" media="print"><link rel="stylesheet" href="/_astro/common.BpzEDGWs.css"><script type="module" src="/_astro/page.cNngjUgL.js"></script></head><body class="astro-g5ptsecz"><a class="sl-skip-link astro-qb7clj6f" href="#_top">Skip to content</a><div class="page sl-flex astro-yntsjkba"><header class="header astro-yntsjkba"><div class="cl-head"><div class="cl-notch tl cl-brand"><a href="/" class="site-title sl-flex astro-6rvad3va"><img class="astro-6rvad3va" alt src="/_astro/logo.MYWJlj9H.svg" width="32" height="32"><span class="astro-6rvad3va" translate="no">MS Community Plugins</span></a></div><nav class="cl-notch tc" aria-label="Main"><a href="/plugins/" class="pill" aria-current="page">Plugins</a><a href="/getting-started/installation/" class="pill">Download</a><a href="/support/changelog/" class="pill">Changelog</a><a href="/support/reporting-bugs/" class="pill">Support</a></nav><div class="cl-notch tr"><site-search class=" astro-b5kgnn7o" data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}"><button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" class="astro-b5kgnn7o"><svg aria-hidden="true" class="astro-b5kgnn7o astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block astro-b5kgnn7o" aria-hidden="true">Search</span><kbd class="sl-hidden md:sl-flex astro-b5kgnn7o" style="display: none;"><kbd class="astro-b5kgnn7o">Ctrl</kbd><kbd class="astro-b5kgnn7o">K</kbd></kbd></button><dialog style="padding:0" aria-label="Search" class="astro-b5kgnn7o"><div class="dialog-frame sl-flex astro-b5kgnn7o"><button data-close-modal class="sl-flex md:sl-hidden astro-b5kgnn7o">Cancel</button><div class="search-container astro-b5kgnn7o"><div id="starlight__search" class="astro-b5kgnn7o"></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script><script type="module" src="/_astro/Search.astro_astro_type_script_index_0_lang.Cgt4aObc.js"></script><a href="/getting-started/installation/" class="pill cl-dl">Download</a><a href="https://github.com/Cacsjep/mscp" class="pill cl-wide">GitHub</a><button type="button" class="pill icon cl-theme" aria-label="Switch to light theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg></button></div></div><script type="module">var e=document.documentElement,t=()=>{let t=e.dataset.theme===`light`;document.querySelectorAll(`.cl-theme`).forEach(e=>e.setAttribute(`aria-label`,t?`Switch to dark theme`:`Switch to light theme`))};t(),document.querySelectorAll(`.cl-theme`).forEach(n=>n.addEventListener(`click`,()=>{let n=e.dataset.theme===`light`?`dark`:`light`;matchMedia(`(prefers-reduced-motion: reduce)`).matches||(e.classList.add(`cl-theming`),setTimeout(()=>e.classList.remove(`cl-theming`),260)),e.dataset.theme=n;try{localStorage.setItem(`starlight-theme`,n)}catch{}t(),document.dispatchEvent(new CustomEvent(`cl-theme`,{detail:n}))}));</script></header><nav class="sidebar print:hidden astro-yntsjkba" aria-label="Main"><button popovertarget="starlight__sidebar" class="sl-menu-button sl-flex md:sl-hidden print:hidden astro-r2osgdlg"><svg aria-hidden="true" class="open-menu astro-r2osgdlg astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M3 8h18a1 1 0 1 0 0-2H3a1 1 0 0 0 0 2Zm18 8H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Zm0-5H3a1 1 0 0 0 0 2h18a1 1 0 0 0 0-2Z"/></svg><svg aria-hidden="true" class="close-menu astro-r2osgdlg astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="m13.41 12 6.3-6.29a1.004 1.004 0 1 0-1.42-1.42L12 10.59l-6.29-6.3a1.004 1.004 0 0 0-1.42 1.42l6.3 6.29-6.3 6.29a1 1 0 0 0 0 1.42.998.998 0 0 0 1.42 0l6.29-6.3 6.29 6.3a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.42L13.41 12Z"/></svg><span class="sr-only astro-r2osgdlg">Menu</span></button><script type="module">var e=class extends HTMLElement{constructor(){super();let e=matchMedia(`(min-width: 50em)`),t=()=>{this.popover=e.matches?null:`auto`};t(),e.addEventListener(`change`,()=>t()),this.addEventListener(`toggle`,({newState:e})=>this.trapFocus(e===`open`))}trapFocus(e){document.querySelectorAll(`.main-frame, .sl-skip-link`).forEach(t=>{t.toggleAttribute(`inert`,e)})}};customElements.define(`sl-sidebar-pane`,e);</script><script type="module">var e=class extends HTMLElement{constructor(){super();let e=this.querySelector(`select`);e&&(e.addEventListener(`change`,e=>{e.currentTarget instanceof HTMLSelectElement&&(window.location.pathname=e.currentTarget.value)}),window.addEventListener(`pageshow`,t=>{if(!t.persisted)return;let n=e.querySelector(`option[selected]`)?.index;n!==e.selectedIndex&&(e.selectedIndex=n??0)}))}};customElements.define(`starlight-lang-select`,e);</script><sl-sidebar-pane popover id="starlight__sidebar" class="sidebar-pane astro-yntsjkba"><div class="sidebar-content sl-flex astro-yntsjkba"><sl-sidebar-state-persist data-hash="0hr9eq1" class="astro-ipdry5cl"><script aria-hidden="true">
+		(() => {
+			try {
+				if (!matchMedia('(min-width: 50em)').matches) return;
+				/** @type {HTMLElement | null} */
+				const target = document.querySelector('sl-sidebar-state-persist');
+				const state = JSON.parse(sessionStorage.getItem('sl-sidebar-state') || '0');
+				if (!target || !state || target.dataset.hash !== state.hash) return;
+				window._starlightScrollRestore = state.scroll;
+				customElements.define(
+					'sl-sidebar-restore',
+					class SidebarRestore extends HTMLElement {
+						connectedCallback() {
+							try {
+								const idx = parseInt(this.dataset.index || '');
+								const details = this.closest('details');
+								if (details && typeof state.open[idx] === 'boolean') details.open = state.open[idx];
+							} catch {}
+						}
+					}
+				);
+			} catch {}
+		})();
+	</script><ul class="top-level astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/" class="large astro-rmhv4bp6"><span class="astro-rmhv4bp6">Home</span></a></li><li class="astro-rmhv4bp6"><a href="/getting-started/installation/" class="large astro-rmhv4bp6"><span class="astro-rmhv4bp6">Download</span></a></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Plugins</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="0"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/plugins/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">All plugins</span></a></li><li class="astro-rmhv4bp6"><details class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Admin Plugins</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="1"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/plugins/admin/auditor/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Auditor</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/admin/barcode-reader/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Barcode Reader</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/admin/cert-watchdog/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Certificate Watchdog</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/admin/colored-timeline/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Colored Timeline</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/admin/http-requests/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">HTTP Requests</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/admin/metadata-viewer/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Metadata Viewer</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/admin/pki/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">PKI</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/admin/rtmp-streamer/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">RTMP Streamer</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/admin/server-log-viewer/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Server Log Viewer</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details open class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Smart Client</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="2"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/plugins/smart-client/flexview/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Flex Viewer</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/smart-client/live-exporter/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Live Exporter</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/smart-client/metadata-display/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Metadata Display</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/smart-client/monitor-rtmp-streamer/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Monitor RTMP Streamer</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/smart-client/notepad/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Notepad</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/smart-client/sc-remote-control/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Remote Control</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/smart-client/remote-manager/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Remote Manager</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/smart-client/smartbar/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Smart Bar</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/smart-client/snapreport/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Snapshot Report</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/smart-client/system-status/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">System Status</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/smart-client/timelapse/" aria-current="page" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Timelapse</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/smart-client/timeline-jump/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Timeline Jump</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/smart-client/todo-list/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Todo List</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/smart-client/view-carousel/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">View Carousel</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/smart-client/weather/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Weather</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/smart-client/web-viewer/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Web Viewer</span></a></li></ul></details></li></ul></details></li><li class="astro-rmhv4bp6"><details class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Device Drivers</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="3"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/plugins/device-drivers/rtmp/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">RTMP Push Driver</span></a></li><li class="astro-rmhv4bp6"><a href="/plugins/device-drivers/rtsp/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">RTSP Driver</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><details class="astro-rmhv4bp6"><summary class="astro-rmhv4bp6"><span class="group-label astro-rmhv4bp6"><span class="large astro-rmhv4bp6">Standalone Applications</span></span><svg aria-hidden="true" class="caret astro-rmhv4bp6 astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.25rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></summary><sl-sidebar-restore data-index="4"></sl-sidebar-restore><ul class="astro-rmhv4bp6"><li class="astro-rmhv4bp6"><a href="/standalone-applications/auto-exporter/" class="astro-rmhv4bp6"><span class="astro-rmhv4bp6">Auto Exporter</span></a></li></ul></details></li><li class="astro-rmhv4bp6"><a href="/getting-started/local-download-page/" class="large astro-rmhv4bp6"><span class="astro-rmhv4bp6">Local Download Page</span></a></li><li class="astro-rmhv4bp6"><a href="/support/reporting-bugs/" class="large astro-rmhv4bp6"><span class="astro-rmhv4bp6">Support</span></a></li><li class="astro-rmhv4bp6"><a href="/support/security/" class="large astro-rmhv4bp6"><span class="astro-rmhv4bp6">Security &amp; Trust</span></a></li><li class="astro-rmhv4bp6"><a href="/support/changelog/" class="large astro-rmhv4bp6"><span class="astro-rmhv4bp6">Changelog</span></a></li><li class="astro-rmhv4bp6"><a href="/support/third-party-notices/" class="large astro-rmhv4bp6"><span class="astro-rmhv4bp6">Third-Party Notices</span></a></li></ul><script aria-hidden="true">
+		(() => {
+			const scroller = document.getElementById('starlight__sidebar');
+			if (!window._starlightScrollRestore || !scroller) return;
+			scroller.scrollTop = window._starlightScrollRestore;
+			delete window._starlightScrollRestore;
+		})();
+	</script></sl-sidebar-state-persist><div class="md:sl-hidden"><div class="mobile-preferences sl-flex astro-p4azlveh"><div class="social-icons astro-p4azlveh"><a href="https://github.com/Cacsjep/mscp" rel="me" class="sl-flex astro-n2mnl6yq"><span class="sr-only astro-n2mnl6yq">GitHub</span><svg aria-hidden="true" class="astro-n2mnl6yq astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.08 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3Z"/></svg></a><a href="https://discord.gg/EU2HX4Qc" rel="me" class="sl-flex astro-n2mnl6yq"><span class="sr-only astro-n2mnl6yq">Discord</span><svg aria-hidden="true" class="astro-n2mnl6yq astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.93-1.51 13.78 13.78 0 0 0-.64 1.28 18.27 18.27 0 0 0-5.5 0 12.64 12.64 0 0 0-.64-1.28h-.05A19.74 19.74 0 0 0 3.64 4.4 20.26 20.26 0 0 0 .11 18.09l.02.02a19.9 19.9 0 0 0 6.04 3.03l.04-.02a14.24 14.24 0 0 0 1.23-2.03.08.08 0 0 0-.05-.07 13.1 13.1 0 0 1-1.9-.92.08.08 0 0 1 .02-.1 10.2 10.2 0 0 0 .41-.31h.04a14.2 14.2 0 0 0 12.1 0l.04.01a9.63 9.63 0 0 0 .4.32.08.08 0 0 1-.03.1 12.29 12.29 0 0 1-1.9.91.08.08 0 0 0-.02.1 15.97 15.97 0 0 0 1.27 2.01h.04a19.84 19.84 0 0 0 6.03-3.05v-.03a20.12 20.12 0 0 0-3.57-13.69ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42Zm7.97 0c-1.18 0-2.15-1.08-2.15-2.42 0-1.33.95-2.42 2.15-2.42 1.22 0 2.18 1.1 2.16 2.42 0 1.34-.94 2.42-2.16 2.42Z"/></svg></a><a href="https://www.linkedin.com/in/christoph-acs-70150795/" rel="me" class="sl-flex astro-n2mnl6yq"><span class="sr-only astro-n2mnl6yq">LinkedIn</span><svg aria-hidden="true" class="astro-n2mnl6yq astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M20.47 2H3.53a1.45 1.45 0 0 0-1.47 1.43v17.14A1.45 1.45 0 0 0 3.53 22h16.94a1.45 1.45 0 0 0 1.47-1.43V3.43A1.45 1.45 0 0 0 20.47 2ZM8.09 18.74h-3v-9h3v9ZM6.59 8.48a1.56 1.56 0 0 1 0-3.12 1.57 1.57 0 1 1 0 3.12Zm12.32 10.26h-3v-4.83c0-1.21-.43-2-1.52-2A1.65 1.65 0 0 0 12.85 13a2 2 0 0 0-.1.73v5h-3v-9h3V11a3 3 0 0 1 2.71-1.5c2 0 3.45 1.29 3.45 4.06v5.18Z"/></svg></a><a href="https://www.youtube.com/@blickholm" rel="me" class="sl-flex astro-n2mnl6yq"><span class="sr-only astro-n2mnl6yq">YouTube</span><svg aria-hidden="true" class="astro-n2mnl6yq astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M23.5 6.2A3 3 0 0 0 21.4 4c-1.9-.5-9.4-.5-9.4-.5s-7.5 0-9.4.5A3 3 0 0 0 .5 6.3C0 8 0 12 0 12s0 4 .5 5.8A3 3 0 0 0 2.6 20c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2c.5-2 .5-5.9.5-5.9s0-4-.5-5.8zm-14 9.4V8.4l6.3 3.6-6.3 3.6z"/></svg></a></div></div></div></div></sl-sidebar-pane></nav><div class="main-frame astro-yntsjkba"><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex astro-lrzkfocr"><aside class="right-sidebar-container print:hidden astro-lrzkfocr"><div class="right-sidebar astro-lrzkfocr"><div class="lg:sl-hidden astro-qok35upx"><mobile-starlight-toc data-min-h="2" data-max-h="3" class="astro-66cqc7ze"><nav aria-labelledby="starlight__on-this-page--mobile" class="astro-66cqc7ze"><details id="starlight__mobile-toc" class="astro-66cqc7ze"><summary id="starlight__on-this-page--mobile" class="sl-flex astro-66cqc7ze"><span class="toggle sl-flex astro-66cqc7ze">On this page<svg aria-hidden="true" class="caret astro-66cqc7ze astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1rem;"><path d="m14.83 11.29-4.24-4.24a1 1 0 1 0-1.42 1.41L12.71 12l-3.54 3.54a1 1 0 0 0 0 1.41 1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.24-4.24a1.002 1.002 0 0 0 0-1.42Z"/></svg></span><span class="display-current astro-66cqc7ze"></span></summary><div class="dropdown astro-66cqc7ze"><ul class="isMobile astro-jugkfwgx" style="--depth: 0;"><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#_top" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Overview</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#quick-start" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Quick Start</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#camera-selection" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Camera Selection</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#time-range" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Time Range</span></a><ul class="isMobile astro-jugkfwgx" style="--depth: 1;"><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#presets" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Presets</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#custom-range" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Custom Range</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#daily-window-time-of-day-filter" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Daily Window (time-of-day filter)</span></a></li></ul></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#modes" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Modes</span></a><ul class="isMobile astro-jugkfwgx" style="--depth: 1;"><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#continuous" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Continuous</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#event-based" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Event-based</span></a></li></ul></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#output-settings" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Output Settings</span></a><ul class="isMobile astro-jugkfwgx" style="--depth: 1;"><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#output-fps" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Output FPS</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#resolution" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Resolution</span></a></li></ul></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#recording-sequences-card" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Recording Sequences Card</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#output-estimate-card" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Output Estimate Card</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#multi-camera-timeline" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Multi-camera Timeline</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#timestamp-overlay" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Timestamp Overlay</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#playback" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Playback</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#advanced-settings" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Advanced Settings</span></a><ul class="isMobile astro-jugkfwgx" style="--depth: 1;"><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#max-workers" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Max Workers</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#batch-size" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Batch Size</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#event-merge-gap" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Event Merge Gap</span></a></li></ul></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#tooltips" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Tooltips</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#logging" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Logging</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#troubleshooting" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Troubleshooting</span></a></li></ul></div></details></nav></mobile-starlight-toc><script type="module" src="/_astro/MobileTableOfContents.astro_astro_type_script_index_0_lang.C3fM4Kra.js"></script></div><div class="right-sidebar-panel sl-hidden lg:sl-block astro-qok35upx"><div class="sl-container astro-qok35upx"><starlight-toc data-min-h="2" data-max-h="3"><nav aria-labelledby="starlight__on-this-page"><h2 id="starlight__on-this-page">On this page</h2><ul class="astro-jugkfwgx" style="--depth: 0;"><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#_top" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Overview</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#quick-start" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Quick Start</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#camera-selection" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Camera Selection</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#time-range" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Time Range</span></a><ul class="astro-jugkfwgx" style="--depth: 1;"><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#presets" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Presets</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#custom-range" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Custom Range</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#daily-window-time-of-day-filter" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Daily Window (time-of-day filter)</span></a></li></ul></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#modes" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Modes</span></a><ul class="astro-jugkfwgx" style="--depth: 1;"><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#continuous" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Continuous</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#event-based" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Event-based</span></a></li></ul></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#output-settings" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Output Settings</span></a><ul class="astro-jugkfwgx" style="--depth: 1;"><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#output-fps" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Output FPS</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#resolution" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Resolution</span></a></li></ul></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#recording-sequences-card" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Recording Sequences Card</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#output-estimate-card" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Output Estimate Card</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#multi-camera-timeline" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Multi-camera Timeline</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#timestamp-overlay" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Timestamp Overlay</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#playback" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Playback</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#advanced-settings" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Advanced Settings</span></a><ul class="astro-jugkfwgx" style="--depth: 1;"><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#max-workers" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Max Workers</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#batch-size" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Batch Size</span></a></li><li style="--depth: 1;" class="astro-jugkfwgx"><a href="#event-merge-gap" style="--depth: 1;" class="astro-jugkfwgx"><span style="--depth: 1;" class="astro-jugkfwgx">Event Merge Gap</span></a></li></ul></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#tooltips" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Tooltips</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#logging" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Logging</span></a></li><li style="--depth: 0;" class="astro-jugkfwgx"><a href="#troubleshooting" style="--depth: 0;" class="astro-jugkfwgx"><span style="--depth: 0;" class="astro-jugkfwgx">Troubleshooting</span></a></li></ul></nav></starlight-toc><script type="module" src="/_astro/TableOfContents.astro_astro_type_script_index_0_lang.BpJaGz7G.js"></script></div></div></div></aside><div class="main-pane astro-lrzkfocr"><main data-pagefind-body class="astro-g5ptsecz" lang="en" dir="ltr"><div class="content-panel astro-a7po4psb"><div class="sl-container astro-a7po4psb"><h1 id="_top" class="astro-bebwqqxs">Timelapse</h1></div></div><div class="content-panel astro-a7po4psb"><div class="sl-container astro-a7po4psb"><div class="sl-markdown-content"><div class="show-title">
+<p>A Smart Client workspace plugin that generates timelapse videos from recorded camera footage. Select one or more cameras, pick a time range, choose between <strong>Continuous</strong> or <strong>Event-based</strong> sampling, and the plugin encodes the result into an MP4 and plays it back inside the Smart Client. Supports stitching up to 9 cameras into a single grid.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="quick-start">Quick Start</h2><a class="sl-anchor-link" href="#quick-start"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Quick Start”</span></a></div>
+<ol>
+<li>Open XProtect Smart Client</li>
+<li>Navigate to the <strong>Timelapse</strong> workspace tab</li>
+<li>Click <strong>+ Add Camera</strong> to select cameras (up to 9)</li>
+<li>Choose a time range using a preset or set custom start/end dates and times</li>
+<li>Pick a <strong>Mode</strong>. Continuous for permanent recordings, Event-based for motion or trigger-driven recordings</li>
+<li>Adjust the mode-specific sampling settings, plus Output FPS and Resolution</li>
+<li>Review the <strong>Recording Sequences</strong> and <strong>Output Estimate</strong> cards in the center panel</li>
+<li>Click <strong>Generate Timelapse</strong></li>
+<li>Watch the progress as frames are fetched and encoded</li>
+<li>The video plays back automatically when complete; <strong>Save As…</strong> exports the MP4</li>
+</ol>
+<video controls width="100%">
+  <source src="../vids/timelaps_usage.mp4" type="video/mp4">
+</video>
+<div class="sl-heading-wrapper level-h2"><h2 id="camera-selection">Camera Selection</h2><a class="sl-anchor-link" href="#camera-selection"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Camera Selection”</span></a></div>
+<p>Click <strong>+ Add Camera</strong> to open the standard Milestone camera picker. Up to 9 cameras are supported. Multiple cameras are stitched into a grid:</p>
+<table>
+<thead>
+<tr>
+<th>Cameras</th>
+<th>Layout</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1x1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2x1 (side by side)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3x1</td>
+</tr>
+<tr>
+<td>4</td>
+<td>2x2</td>
+</tr>
+<tr>
+<td>5-6</td>
+<td>3x2</td>
+</tr>
+<tr>
+<td>7-9</td>
+<td>3x3</td>
+</tr>
+</tbody>
+</table>
+<p>Use <strong>Clear</strong> to remove all cameras at once.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="time-range">Time Range</h2><a class="sl-anchor-link" href="#time-range"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Time Range”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="presets">Presets</h3><a class="sl-anchor-link" href="#presets"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Presets”</span></a></div>
+<p>The preset dropdown provides quick time range selection:</p>
+<ul>
+<li>Last 4 Hours, Last 8 Hours, Last 24 Hours</li>
+<li>Last 2 Days, Last 4 Days, Last 6 Days</li>
+<li>Last Week, Last 2 Weeks, Last 3 Weeks, Last 4 Weeks</li>
+</ul>
+<p>Selecting a preset automatically fills in the start/end date and time fields.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="custom-range">Custom Range</h3><a class="sl-anchor-link" href="#custom-range"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Custom Range”</span></a></div>
+<p>Set the start and end date/time manually using the date pickers and hour/minute dropdowns. Start and end are shown side by side for easy comparison.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="daily-window-time-of-day-filter">Daily Window (time-of-day filter)</h3><a class="sl-anchor-link" href="#daily-window-time-of-day-filter"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Daily Window (time-of-day filter)”</span></a></div>
+<p>Tick <strong>Apply time window per day</strong> to restrict frames to a time-of-day window that repeats every day across the selected date range. The full range still bounds the outer span (start date to end date), but only segments whose wall-clock time falls inside <strong>Daily Start</strong> to <strong>Daily End</strong> contribute frames.</p>
+<p>Typical uses:</p>
+<ul>
+<li><strong>Daylight-only timelapse over weeks</strong>: 2026-04-15 to 2026-04-29, Daily Start 08:00, Daily End 17:00. The plugin samples 9 hours per day across 14 days and skips nights entirely. The frame estimate, recorded total, and coverage all reflect the clipped windows.</li>
+<li><strong>Night-only timelapse</strong>: Daily Start 22:00, Daily End 06:00. When the end is at or before the start, the window wraps midnight, so each “day” runs from 22:00 to 06:00 the next morning.</li>
+<li><strong>Working-hours-only review</strong>: Daily Start 09:00, Daily End 18:00 across a month, to skim everything that happened during business hours.</li>
+</ul>
+<div class="sl-heading-wrapper level-h2"><h2 id="modes">Modes</h2><a class="sl-anchor-link" href="#modes"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Modes”</span></a></div>
+<p>Both modes use Milestone’s native <code dir="auto">RecordingSequence</code> data source as the ground truth. Only time ranges that actually contain recorded video on disk are sampled, so gaps never produce wasted frames.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="continuous">Continuous</h3><a class="sl-anchor-link" href="#continuous"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Continuous”</span></a></div>
+<p><strong>Use this for permanent recordings</strong>, e.g. a construction site camera recording 24/7. The plugin walks each recording segment at a fixed spacing (<strong>Frame Interval</strong>). Gaps without recording are skipped automatically, so a range that contains partial coverage produces a shorter, dense timelapse rather than a long video padded with black frames.</p>
+<p>Settings shown in Continuous mode:</p>
+<ul>
+<li><strong>Frame Interval</strong>: spacing between sampled frames, from 10 s to 1 h</li>
+</ul>
+<div class="sl-heading-wrapper level-h3"><h3 id="event-based">Event-based</h3><a class="sl-anchor-link" href="#event-based"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Event-based”</span></a></div>
+<p><strong>Use this for motion- or trigger-driven recordings.</strong> Each <code dir="auto">RecordingSequence</code> block is treated as one event. Per event the plugin always includes the first frame, then samples additional frames at <strong>Interval per event</strong> until it reaches <strong>Max frames / event</strong>. Very short events fall back to evenly distributing <strong>Min frames / event</strong> across the event’s duration.</p>
+<p>Adjacent events separated by less than the <strong>Event Merge Gap</strong> (Advanced) are merged into a single event, so server-side fragmentation (e.g. a continuous motion stored as three back-to-back clips) does not produce duplicate “first frames” in the output.</p>
+<p>Settings shown in Event-based mode:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Interval per event</td>
+<td>10 s</td>
+<td>Spacing between frames inside one event</td>
+</tr>
+<tr>
+<td>Max frames / event</td>
+<td>10</td>
+<td>Cap that prevents one long event from dominating</td>
+</tr>
+<tr>
+<td>Min frames / event</td>
+<td>1</td>
+<td>Floor for very short events</td>
+</tr>
+<tr>
+<td>Event Merge Gap (Advanced)</td>
+<td>2 s</td>
+<td>Adjacent events merged below this threshold</td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="output-settings">Output Settings</h2><a class="sl-anchor-link" href="#output-settings"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Output Settings”</span></a></div>
+<div class="sl-heading-wrapper level-h3"><h3 id="output-fps">Output FPS</h3><a class="sl-anchor-link" href="#output-fps"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Output FPS”</span></a></div>
+<p>Playback speed of the generated video (5, 10, 15, 24, or 30 FPS). Total frames ÷ FPS = video length. Lower FPS plays better for short frame counts; 24-30 feels like a normal video but requires more frames.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="resolution">Resolution</h3><a class="sl-anchor-link" href="#resolution"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Resolution”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Original</td>
+<td>Full camera resolution per tile</td>
+</tr>
+<tr>
+<td>Half (50%)</td>
+<td>Each tile scaled to 50%</td>
+</tr>
+<tr>
+<td>Quarter (25%)</td>
+<td>Each tile scaled to 25%</td>
+</tr>
+</tbody>
+</table>
+<aside aria-label="Note" class="starlight-aside starlight-aside--note"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 11a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0v-4a1 1 0 0 0-1-1Zm.38-3.92a1 1 0 0 0-.76 0 1 1 0 0 0-.33.21 1.15 1.15 0 0 0-.21.33 1 1 0 0 0 .21 1.09c.097.088.209.16.33.21A1 1 0 0 0 13 8a1.05 1.05 0 0 0-.29-.71 1 1 0 0 0-.33-.21ZM12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16.001A8 8 0 0 1 12 20Z"/></svg>Note</p><div class="starlight-aside__content"><p>For multi-camera stitch, the total video resolution is per-tile resolution multiplied by the grid dimensions. Use Half or Quarter to keep file sizes manageable with many cameras.</p></div></aside>
+<div class="sl-heading-wrapper level-h2"><h2 id="recording-sequences-card">Recording Sequences Card</h2><a class="sl-anchor-link" href="#recording-sequences-card"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Recording Sequences Card”</span></a></div>
+<p>Whenever cameras or the time range change, the plugin queries the server for the actual recording blocks in the selected window (debounced, 300 ms). The <strong>Recording Sequences</strong> card in the center panel shows three headline metrics:</p>
+<ul>
+<li><strong>Sequences</strong>: total recording blocks across all selected cameras</li>
+<li><strong>Recorded</strong>: sum of all block durations</li>
+<li><strong>Coverage (max)</strong>: highest per-camera <code dir="auto">recorded ÷ window</code> ratio, so you can see at a glance whether any camera covered the full range</li>
+</ul>
+<p>Expand <strong>Per-camera breakdown</strong> for a row per camera. Cameras with zero sequences are shown in red. They are not a hard failure (they appear as placeholder cells in the final video), but you usually want to either remove them or extend the range.</p>
+<p>While the query is running a small loading row appears inside the card, and the hero clock icon turns into a spinner, so long queries (multi-day ranges on busy servers) are clearly visible instead of looking frozen.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="output-estimate-card">Output Estimate Card</h2><a class="sl-anchor-link" href="#output-estimate-card"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Output Estimate Card”</span></a></div>
+<p>The <strong>Output Estimate</strong> card updates live based on preflight data plus the current mode and sampling settings:</p>
+<ul>
+<li><strong>Cameras</strong>: number of selected cameras</li>
+<li><strong>Layout</strong>: stitch grid, e.g. 2x2</li>
+<li><strong>Resolution</strong>: selected resolution option</li>
+<li><strong>Time Span</strong>: total window and the effective interval label</li>
+<li><strong>Frames</strong>: estimated total frame count after segment filtering</li>
+<li><strong>Video</strong>: estimated output video duration at the selected FPS</li>
+</ul>
+<p>Numbers here are real, not naive. They reflect the segments returned by the server, so “Frames” is the actual count you will get, not window ÷ interval.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="multi-camera-timeline">Multi-camera Timeline</h2><a class="sl-anchor-link" href="#multi-camera-timeline"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Multi-camera Timeline”</span></a></div>
+<p>When more than one camera is selected, the plugin builds a <strong>union timeline</strong> of all cameras’ recording segments. Every generated frame is a single wall-clock moment, so all grid cells show the same time. A camera that was not recording at that moment renders one of two fallbacks depending on mode:</p>
+<ul>
+<li><strong>Continuous</strong>: the cell shows that camera’s last known frame, dimmed with a small “no recording” badge. Preserves the “scene continues” feel of continuous timelapse.</li>
+<li><strong>Event-based</strong>: the cell is a black placeholder with the camera name and “no event” text. Makes it unambiguous that the cell has no footage for this moment rather than a frozen scene being current.</li>
+</ul>
+<p>A camera with zero sequences in the range is not a hard failure. It simply shows the mode-appropriate fallback throughout the video.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="timestamp-overlay">Timestamp Overlay</h2><a class="sl-anchor-link" href="#timestamp-overlay"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Timestamp Overlay”</span></a></div>
+<p>Expand the <strong>Timestamp Overlay</strong> section to burn a date/time stamp onto the whole canvas (not per cell). Disabled by default.</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Options</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Show Timestamp</td>
+<td>On / Off</td>
+<td>Off</td>
+</tr>
+<tr>
+<td>Position</td>
+<td>Top-Left, Top-Right, Bottom-Left, Bottom-Right</td>
+<td>Bottom-Left</td>
+</tr>
+<tr>
+<td>Format</td>
+<td>Date + Time, Time only, Date only</td>
+<td>Date + Time</td>
+</tr>
+<tr>
+<td>Color</td>
+<td>White, Black, Yellow, Red</td>
+<td>White</td>
+</tr>
+<tr>
+<td>Background</td>
+<td>Dark shadow, Light shadow, None</td>
+<td>Dark shadow</td>
+</tr>
+<tr>
+<td>Font Size</td>
+<td>Small, Medium, Large, Extra Large</td>
+<td>Medium</td>
+</tr>
+</tbody>
+</table>
+<p>The semi-transparent background ensures readability regardless of scene content.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="playback">Playback</h2><a class="sl-anchor-link" href="#playback"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Playback”</span></a></div>
+<p>After generation completes, the video plays automatically in the center panel with transport controls:</p>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Play / Pause</td>
+<td>Toggle playback</td>
+</tr>
+<tr>
+<td>Stop</td>
+<td>Stop and reset to beginning</td>
+</tr>
+<tr>
+<td>Seek slider</td>
+<td>Drag to scrub; pauses during drag and resumes playback from new position</td>
+</tr>
+<tr>
+<td>Time display</td>
+<td>Shows current position and total duration</td>
+</tr>
+<tr>
+<td>✕ (Close)</td>
+<td>Close the preview, release the temp MP4, and return to the configuration/estimate view</td>
+</tr>
+</tbody>
+</table>
+<p>Click <strong>Save As…</strong> to export the MP4 file to any location. You can optionally open it in your default video player.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="advanced-settings">Advanced Settings</h2><a class="sl-anchor-link" href="#advanced-settings"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Advanced Settings”</span></a></div>
+<p>Expand the <strong>Advanced</strong> section:</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="max-workers">Max Workers</h3><a class="sl-anchor-link" href="#max-workers"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Max Workers”</span></a></div>
+<p>Number of parallel threads used to fetch frames from the recording server (1-10). More workers fetch frames faster but increase load on the recording server. Default: 5.</p>
+<div class="sl-heading-wrapper level-h3"><h3 id="batch-size">Batch Size</h3><a class="sl-anchor-link" href="#batch-size"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Batch Size”</span></a></div>
+<p>Number of frames fetched per batch before encoding (10-200). Larger batches improve throughput but use more memory. Default: 50.</p>
+<aside aria-label="Note" class="starlight-aside starlight-aside--note"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 11a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0v-4a1 1 0 0 0-1-1Zm.38-3.92a1 1 0 0 0-.76 0 1 1 0 0 0-.33.21 1.15 1.15 0 0 0-.21.33 1 1 0 0 0 .21 1.09c.097.088.209.16.33.21A1 1 0 0 0 13 8a1.05 1.05 0 0 0-.29-.71 1 1 0 0 0-.33-.21ZM12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16.001A8 8 0 0 1 12 20Z"/></svg>Note</p><div class="starlight-aside__content"><p>Memory usage is bounded to approximately <code dir="auto">batch size × frame size</code> at any time. With a batch size of 200 and 1080p frames, peak memory is roughly 1-1.5 GB. Reduce batch size if memory is a concern.</p></div></aside>
+<div class="sl-heading-wrapper level-h3"><h3 id="event-merge-gap">Event Merge Gap</h3><a class="sl-anchor-link" href="#event-merge-gap"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Event Merge Gap”</span></a></div>
+<p>Event-based mode only. Two recording blocks separated by less than this gap are merged into one event, so you don’t get duplicate first frames when the server fragments a continuous motion into several short sequences. Default: 2 s.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="tooltips">Tooltips</h2><a class="sl-anchor-link" href="#tooltips"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Tooltips”</span></a></div>
+<p>Every non-obvious field has a hover tooltip explaining what it does and how it interacts with the other settings. Tooltips stay open while the cursor is over the field, so you can read them comfortably.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="logging">Logging</h2><a class="sl-anchor-link" href="#logging"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Logging”</span></a></div>
+<p>The plugin writes to <code dir="auto">C:\ProgramData\Milestone\XProtect Smart Client\MIPLog.txt</code> under the categories <code dir="auto">Timelapse</code> and <code dir="auto">Timelapse.SequenceQuery</code>. Useful entries during generation:</p>
+<ul>
+<li><code dir="auto">Preflight start</code>: time range and camera count for the sequence query</li>
+<li><code dir="auto">GetData returned N raw entries</code>: how many sequences the server returned per camera</li>
+<li><code dir="auto">Preflight done: totalSeq=N totalRecorded=… coverageMax=…%</code>: summary posted to the UI</li>
+<li><code dir="auto">Generate: mode=… unionSegments=… timestamps=…</code>: sampling decision before encoding</li>
+<li><code dir="auto">Generate complete: output='…'</code> or <code dir="auto">Generate failed</code>: final state</li>
+</ul>
+<p>When reporting issues, attach the relevant window from this log.</p>
+<div class="sl-heading-wrapper level-h2"><h2 id="troubleshooting">Troubleshooting</h2><a class="sl-anchor-link" href="#troubleshooting"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Troubleshooting”</span></a></div>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Timelapse tab not visible</td>
+<td>Check role permissions in Management Client. Unblock the ZIP if installed manually.</td>
+</tr>
+<tr>
+<td>Preflight shows 0 sequences</td>
+<td>The selected range has no recorded video for that camera. Extend the range or pick a different camera. Also verify the Smart Client clock and the server are in sync.</td>
+</tr>
+<tr>
+<td>“No recordings found in the selected time range for any camera”</td>
+<td>Every camera returned zero segments. Same causes as above.</td>
+</tr>
+<tr>
+<td>Output video is very short / looks still</td>
+<td>Frame count is too low for the selected FPS (e.g. 10 frames ÷ 24 FPS ≈ 0.4 s). Lower FPS, raise Max frames / event, shorten the event interval, or pick a range with more recorded content.</td>
+</tr>
+<tr>
+<td>Output video will not play</td>
+<td>MediaElement struggles with sub-1-second MP4s. Produce a longer clip (see above).</td>
+</tr>
+<tr>
+<td>Sample frame fetch fails</td>
+<td>Verify the camera is accessible and has recordings at the start time.</td>
+</tr>
+<tr>
+<td>Generation is slow</td>
+<td>Increase Max Workers in Advanced settings. Shorten the time range, raise the frame interval, or reduce resolution.</td>
+</tr>
+<tr>
+<td>High memory usage</td>
+<td>Reduce Batch Size in Advanced settings. Use Half or Quarter resolution.</td>
+</tr>
+<tr>
+<td>Playback not working</td>
+<td>The generated MP4 requires a compatible codec. Windows 10+ includes H.264 support by default.</td>
+</tr>
+<tr>
+<td>Build of the plugin hangs</td>
+<td>Close any running Smart Client. It holds <code dir="auto">Timelapse.dll</code> open and prevents IL-repack from overwriting it.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div><footer class="sl-flex astro-ddtxxk7k"><div class="meta sl-flex astro-ddtxxk7k"><a href="https://github.com/Cacsjep/mscp/edit/main/website/src/content/docs/plugins/smart-client/timelapse.md" class="sl-flex print:hidden astro-qlekgd3o"><svg aria-hidden="true" class="astro-qlekgd3o astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.2em;"><path d="M22 7.24a1 1 0 0 0-.29-.71l-4.24-4.24a1 1 0 0 0-1.1-.22 1 1 0 0 0-.32.22l-2.83 2.83L2.29 16.05a1 1 0 0 0-.29.71V21a1 1 0 0 0 1 1h4.24a1 1 0 0 0 .76-.29l10.87-10.93L21.71 8c.1-.1.17-.2.22-.33a1 1 0 0 0 0-.24v-.14l.07-.05ZM6.83 20H4v-2.83l9.93-9.93 2.83 2.83L6.83 20ZM18.17 8.66l-2.83-2.83 1.42-1.41 2.82 2.82-1.41 1.42Z"/></svg>Edit page</a></div><div class="pagination-links print:hidden astro-b5raizh3" dir="ltr"></div></footer><footer class="cl-footer not-content compact"><div class="cl-bottom"><div class="cl-container"><div class="cl-legal"><span class="cl-powered"><svg viewBox="-6 -6 90 125" aria-hidden="true"><g fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="39,1.3 56.32,11.3 56.32,31.3 39,41.3 21.68,31.3 21.68,11.3"></polygon><polygon points="18.7,36.5 36.02,46.5 36.02,66.5 18.7,76.5 1.38,66.5 1.38,46.5"></polygon><polygon points="59.3,36.5 76.62,46.5 76.62,66.5 59.3,76.5 41.98,66.5 41.98,46.5"></polygon><polygon points="39,71.7 56.32,81.7 56.32,101.7 39,111.7 21.68,101.7 21.68,81.7"></polygon></g></svg>An open-source project powered by Blickholm GmbH</span><div class="cl-links"><a class="cl-flink small" href="https://github.com/Cacsjep/mscp">GitHub</a><a class="cl-flink small" href="https://www.youtube.com/@blickholm">YouTube</a><a class="cl-flink small" href="https://blickholm.com/imprint">Imprint</a><a class="cl-flink small" href="https://blickholm.com/privacy">Privacy</a><span class="cl-flink small">MIT licensed</span></div></div><p class="cl-tm">Not affiliated with or supported by Milestone Systems · XProtect™ is a trademark of Milestone Systems A/S</p></div></div></footer></div></div></main></div></div></div></div><div class="cl-frame" aria-hidden="true"></div></body></html>

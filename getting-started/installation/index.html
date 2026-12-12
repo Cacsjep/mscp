@@ -1,0 +1,140 @@
+<!DOCTYPE html><html lang="en" dir="ltr" data-theme="dark" class="astro-g5ptsecz"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Download and Install Milestone XProtect Plugins</title><link rel="canonical" href="https://xmscp.com/getting-started/installation/"/><link rel="sitemap" href="/sitemap-index.xml"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"MS Community Plugins","description":"Free open-source Milestone XProtect plugins, Smart Client extensions, device drivers, and VMS tools - community-built add-ons for video surveillance and security management","url":"https://xmscp.com//","applicationCategory":"SecurityApplication","operatingSystem":"Windows","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"sourceOrganization":{"@type":"Organization","name":"MS Community Plugins","url":"https://github.com/Cacsjep/mscp"}}</script><link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml"/><meta name="generator" content="Astro v7.4.12"/><meta name="generator" content="Starlight v0.42.6"/><meta property="og:title" content="Download"/><meta property="og:type" content="article"/><meta property="og:url" content="https://xmscp.com/getting-started/installation/"/><meta property="og:locale" content="en"/><meta property="og:description" content="Download and install free community plugins for Milestone XProtect. System requirements, setup instructions, and MSI installer."/><meta property="og:site_name" content="MS Community Plugins"/><meta name="twitter:card" content="summary_large_image"/><meta name="description" content="Download and install free community plugins for Milestone XProtect. System requirements, setup instructions, and MSI installer."/><script>
+	window.StarlightThemeProvider = (() => {
+		const storedTheme =
+			typeof localStorage !== 'undefined' && localStorage.getItem('starlight-theme');
+		const theme =
+			storedTheme ||
+			(window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+		return {
+			updatePickers(theme = storedTheme || 'auto') {
+				document.querySelectorAll('starlight-theme-select').forEach((picker) => {
+					const select = picker.querySelector('select');
+					if (select) select.value = theme;
+					/** @type {HTMLTemplateElement | null} */
+					const tmpl = document.querySelector(`#theme-icons`);
+					const newIcon = tmpl && tmpl.content.querySelector('.' + theme);
+					if (newIcon) {
+						const oldIcon = picker.querySelector('svg.label-icon');
+						if (oldIcon) {
+							oldIcon.replaceChildren(...newIcon.cloneNode(true).childNodes);
+						}
+					}
+				});
+			},
+		};
+	})();
+</script><template id="theme-icons"><svg aria-hidden="true" class="light astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M5 12a1 1 0 0 0-1-1H3a1 1 0 0 0 0 2h1a1 1 0 0 0 1-1Zm.64 5-.71.71a1 1 0 0 0 0 1.41 1 1 0 0 0 1.41 0l.71-.71A1 1 0 0 0 5.64 17ZM12 5a1 1 0 0 0 1-1V3a1 1 0 0 0-2 0v1a1 1 0 0 0 1 1Zm5.66 2.34a1 1 0 0 0 .7-.29l.71-.71a1 1 0 1 0-1.41-1.41l-.66.71a1 1 0 0 0 0 1.41 1 1 0 0 0 .66.29Zm-12-.29a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.71-.71a1.004 1.004 0 1 0-1.43 1.41l.73.71ZM21 11h-1a1 1 0 0 0 0 2h1a1 1 0 0 0 0-2Zm-2.64 6A1 1 0 0 0 17 18.36l.71.71a1 1 0 0 0 1.41 0 1 1 0 0 0 0-1.41l-.76-.66ZM12 6.5a5.5 5.5 0 1 0 5.5 5.5A5.51 5.51 0 0 0 12 6.5Zm0 9a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Zm0 3.5a1 1 0 0 0-1 1v1a1 1 0 0 0 2 0v-1a1 1 0 0 0-1-1Z"/></svg><svg aria-hidden="true" class="dark astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.64 13a1 1 0 0 0-1.05-.14 8.049 8.049 0 0 1-3.37.73 8.15 8.15 0 0 1-8.14-8.1 8.59 8.59 0 0 1 .25-2A1 1 0 0 0 8 2.36a10.14 10.14 0 1 0 14 11.69 1 1 0 0 0-.36-1.05Zm-9.5 6.69A8.14 8.14 0 0 1 7.08 5.22v.27a10.15 10.15 0 0 0 10.14 10.14 9.784 9.784 0 0 0 2.1-.22 8.11 8.11 0 0 1-7.18 4.32v-.04Z"/></svg><svg aria-hidden="true" class="auto astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21 14h-1V7a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v7H3a1 1 0 0 0-1 1v2a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-2a1 1 0 0 0-1-1ZM6 7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v7H6V7Zm14 10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-1h16v1Z"/></svg></template><link rel="stylesheet" href="/_astro/print.ehPL0gv-.css" media="print"><link rel="stylesheet" href="/_astro/common.BpzEDGWs.css"><script type="module" src="/_astro/page.cNngjUgL.js"></script></head><body class="astro-g5ptsecz"><a class="sl-skip-link astro-qb7clj6f" href="#_top">Skip to content</a><div class="page sl-flex astro-yntsjkba"><header class="header astro-yntsjkba"><div class="cl-head"><div class="cl-notch tl cl-brand"><a href="/" class="site-title sl-flex astro-6rvad3va"><img class="astro-6rvad3va" alt src="/_astro/logo.MYWJlj9H.svg" width="32" height="32"><span class="astro-6rvad3va" translate="no">MS Community Plugins</span></a></div><nav class="cl-notch tc" aria-label="Main"><a href="/plugins/" class="pill">Plugins</a><a href="/getting-started/installation/" class="pill" aria-current="page">Download</a><a href="/support/changelog/" class="pill">Changelog</a><a href="/support/reporting-bugs/" class="pill">Support</a></nav><div class="cl-notch tr"><site-search class=" astro-b5kgnn7o" data-translations="{&quot;placeholder&quot;:&quot;Search&quot;}"><button data-open-modal disabled aria-label="Search" aria-keyshortcuts="Control+K" class="astro-b5kgnn7o"><svg aria-hidden="true" class="astro-b5kgnn7o astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1em;"><path d="M21.71 20.29 18 16.61A9 9 0 1 0 16.61 18l3.68 3.68a.999.999 0 0 0 1.42 0 1 1 0 0 0 0-1.39ZM11 18a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg><span class="sl-hidden md:sl-block astro-b5kgnn7o" aria-hidden="true">Search</span><kbd class="sl-hidden md:sl-flex astro-b5kgnn7o" style="display: none;"><kbd class="astro-b5kgnn7o">Ctrl</kbd><kbd class="astro-b5kgnn7o">K</kbd></kbd></button><dialog style="padding:0" aria-label="Search" class="astro-b5kgnn7o"><div class="dialog-frame sl-flex astro-b5kgnn7o"><button data-close-modal class="sl-flex md:sl-hidden astro-b5kgnn7o">Cancel</button><div class="search-container astro-b5kgnn7o"><div id="starlight__search" class="astro-b5kgnn7o"></div></div></div></dialog></site-search><script>
+	(() => {
+		const openBtn = document.querySelector('button[data-open-modal]');
+		const shortcut = openBtn?.querySelector('kbd');
+		if (!openBtn || !(shortcut instanceof HTMLElement)) return;
+		const platformKey = shortcut.querySelector('kbd');
+		if (platformKey && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)) {
+			platformKey.textContent = '⌘';
+			openBtn.setAttribute('aria-keyshortcuts', 'Meta+K');
+		}
+		shortcut.style.display = '';
+	})();
+</script><script type="module" src="/_astro/Search.astro_astro_type_script_index_0_lang.Cgt4aObc.js"></script><a href="/getting-started/installation/" class="pill cl-dl">Download</a><a href="https://github.com/Cacsjep/mscp" class="pill cl-wide">GitHub</a><button type="button" class="pill icon cl-theme" aria-label="Switch to light theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg></button></div></div><script type="module">var e=document.documentElement,t=()=>{let t=e.dataset.theme===`light`;document.querySelectorAll(`.cl-theme`).forEach(e=>e.setAttribute(`aria-label`,t?`Switch to dark theme`:`Switch to light theme`))};t(),document.querySelectorAll(`.cl-theme`).forEach(n=>n.addEventListener(`click`,()=>{let n=e.dataset.theme===`light`?`dark`:`light`;matchMedia(`(prefers-reduced-motion: reduce)`).matches||(e.classList.add(`cl-theming`),setTimeout(()=>e.classList.remove(`cl-theming`),260)),e.dataset.theme=n;try{localStorage.setItem(`starlight-theme`,n)}catch{}t(),document.dispatchEvent(new CustomEvent(`cl-theme`,{detail:n}))}));</script></header><div class="main-frame astro-yntsjkba"><script type="module">var e=document.getElementById(`starlight__sidebar`),t=e?.querySelector(`sl-sidebar-state-persist`),n=`sl-sidebar-state`,r=()=>{let r=[],i=t?.dataset.hash||``;try{let e=sessionStorage.getItem(n),t=JSON.parse(e||`{}`);Array.isArray(t.open)&&t.hash===i&&(r=t.open)}catch{}return{hash:i,open:r,scroll:e?.scrollTop||0}},i=e=>{try{sessionStorage.setItem(n,JSON.stringify(e))}catch{}},a=()=>i(r()),o=(e,t)=>{let n=r();n.open[t]=e,i(n)};t?.addEventListener(`click`,e=>{if(!(e.target instanceof Element))return;let t=e.target.closest(`summary`)?.closest(`details`);if(!t)return;let n=t.querySelector(`sl-sidebar-restore`),r=parseInt(n?.dataset.index||``);isNaN(r)||o(!t.open,r)}),addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`&&a()});</script><div class="lg:sl-flex astro-lrzkfocr"><div class="main-pane astro-lrzkfocr"><main data-pagefind-body class="astro-g5ptsecz" lang="en" dir="ltr"><div class="content-panel astro-a7po4psb"><div class="sl-container astro-a7po4psb"><h1 id="_top" class="astro-bebwqqxs">Download</h1></div></div><div class="content-panel astro-a7po4psb"><div class="sl-container astro-a7po4psb"><div class="sl-markdown-content"><div class="download-grid">
+  <div class="download-card">
+    <h3>Installer <span class="ms-badge added">Recommended</span></h3>
+    <small>Single installer with component selection.</small>
+    <a id="installer-download" href="https://github.com/Cacsjep/mscp/releases/latest" class="md-button md-button--primary"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3" /><path d="m7 10 5 5 5-5" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /></svg><span class="label">Download MSCPlugins-Setup.msi</span></a>
+    <small>Minimum Version: Milestone XProtect 2023 R3. Smart Client plugins, and the Smart Client parts of Certificate Watchdog and Colored Timeline, need 2024 R1.</small>
+  </div>
+  <div class="download-card">
+    <h3>Plugins ZIPs</h3>
+    <small>A la carte plugin downloads, please read below Manual Installation info.</small>
+    <a href="https://github.com/Cacsjep/mscp/releases/latest" class="md-button">Browse Releases</a>
+    <small>Minimum Version: Milestone XProtect 2023 R3. Smart Client plugins, and the Smart Client parts of Certificate Watchdog and Colored Timeline, need 2024 R1.</small>
+  </div>
+</div>
+<div class="download-card">
+  <h3>Auto Exporter <span class="ms-badge accent">Standalone App</span></h3>
+  <small>Scheduled and rule-triggered video exports. A separate standalone application with its own installer and release feed.</small>
+  <a id="autoexp-download" href="https://github.com/Cacsjep/mscp-auto-exporter/releases/latest" class="md-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3" /><path d="m7 10 5 5 5-5" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /></svg><span class="label">Download MSCPAutoExport-Setup.msi</span></a>
+  <small>Minimum Version: Milestone XProtect&trade; 2023 R3 &middot; <a href="../../standalone-applications/auto-exporter/">Documentation &amp; setup</a></small>
+</div>
+<aside aria-label="Windows SmartScreen" class="starlight-aside starlight-aside--note"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 11a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0v-4a1 1 0 0 0-1-1Zm.38-3.92a1 1 0 0 0-.76 0 1 1 0 0 0-.33.21 1.15 1.15 0 0 0-.21.33 1 1 0 0 0 .21 1.09c.097.088.209.16.33.21A1 1 0 0 0 13 8a1.05 1.05 0 0 0-.29-.71 1 1 0 0 0-.33-.21ZM12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16.001A8 8 0 0 1 12 20Z"/></svg>Windows SmartScreen</p><div class="starlight-aside__content"><p>The installer is not code-signed, so Windows SmartScreen may show a <strong>“Windows protected your PC”</strong> dialog when you run it. This is normal for unsigned open-source software. Click <strong>More info</strong> and then <strong>Run anyway</strong> to proceed with the installation.</p></div></aside>
+<div class="sl-heading-wrapper level-h2"><h2 id="installation-video">Installation Video</h2><a class="sl-anchor-link" href="#installation-video"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Installation Video”</span></a></div>
+<p><strong>Since V3.4.16 you need to enable what you want to install.</strong>
+<video controls width="100%">
+<source src="../vids/installation.mp4" type="video/mp4">
+</video></p>
+<hr>
+<div class="sl-heading-wrapper level-h2"><h2 id="installer">Installer</h2><a class="sl-anchor-link" href="#installer"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Installer”</span></a></div>
+<ol>
+<li>Download <code dir="auto">MSCPlugins-vX.X-Setup.msi</code> from the <a href="https://github.com/Cacsjep/mscp/releases">Releases</a> page</li>
+<li>Run as <strong>Administrator</strong></li>
+<li>Select the plugins and drivers you want to install, <strong>since V3.4.16 you need to enable what you want to install.</strong></li>
+</ol>
+<aside aria-label="Note" class="starlight-aside starlight-aside--note"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 11a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0v-4a1 1 0 0 0-1-1Zm.38-3.92a1 1 0 0 0-.76 0 1 1 0 0 0-.33.21 1.15 1.15 0 0 0-.21.33 1 1 0 0 0 .21 1.09c.097.088.209.16.33.21A1 1 0 0 0 13 8a1.05 1.05 0 0 0-.29-.71 1 1 0 0 0-.33-.21ZM12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16.001A8 8 0 0 1 12 20Z"/></svg>Note</p><div class="starlight-aside__content"><p>The installer handles stopping/starting the required Milestone services automatically. It only stops the Recording Server when device drivers are being installed or removed, and only stops the Event Server when admin plugins are being installed or removed. Smart Client-only or driver-only installs leave the other service untouched.</p></div></aside>
+<hr>
+<div class="sl-heading-wrapper level-h2"><h2 id="plugins-zips---manual-installation">Plugins ZIPs - Manual Installation</h2><a class="sl-anchor-link" href="#plugins-zips---manual-installation"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Plugins ZIPs - Manual Installation”</span></a></div>
+<p>Individual ZIPs for each plugin/driver are available on the <a href="https://github.com/Cacsjep/mscp/releases">Releases</a> page.</p>
+<aside aria-label="Unblock ZIPs first" class="starlight-aside starlight-aside--caution"><p class="starlight-aside__title" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="starlight-aside__icon"><path d="M12 16a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm10.67 1.47-8.05-14a3 3 0 0 0-5.24 0l-8 14A3 3 0 0 0 3.94 22h16.12a3 3 0 0 0 2.61-4.53Zm-1.73 2a1 1 0 0 1-.88.51H3.94a1 1 0 0 1-.88-.51 1 1 0 0 1 0-1l8-14a1 1 0 0 1 1.78 0l8.05 14a1 1 0 0 1 .05 1.02v-.02ZM12 8a1 1 0 0 0-1 1v4a1 1 0 0 0 2 0V9a1 1 0 0 0-1-1Z"/></svg>Unblock ZIPs first</p><div class="starlight-aside__content"><p>Always <strong>unblock</strong> downloaded ZIP files before extracting: right-click the <code dir="auto">.zip</code> → Properties → Unblock → OK. Windows marks downloaded files as untrusted and will prevent the DLLs from loading.</p></div></aside>
+<div class="sl-heading-wrapper level-h3"><h3 id="services">Services</h3><a class="sl-anchor-link" href="#services"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Services”</span></a></div>
+<p>After manual installation, restart the relevant service, if you update, you need to stop the services before.</p>
+<table>
+<thead>
+<tr>
+<th>Plugin Type</th>
+<th>Restart</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Smart Client Plugins</td>
+<td>Restart the <strong>Smart Client</strong></td>
+</tr>
+<tr>
+<td>Device Drivers</td>
+<td>Restart the <strong>Recording Server</strong> service</td>
+</tr>
+<tr>
+<td>Admin Plugins</td>
+<td>Restart the <strong>Event Server</strong> service, then the <strong>Management Client</strong> and <strong>Smart Client</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="sl-heading-wrapper level-h2"><h2 id="local-download-page">Local Download Page</h2><a class="sl-anchor-link" href="#local-download-page"><span aria-hidden="true" class="sl-anchor-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="m12.11 15.39-3.88 3.88a2.52 2.52 0 0 1-3.5 0 2.47 2.47 0 0 1 0-3.5l3.88-3.88a1 1 0 1 0-1.42-1.42l-3.88 3.89a4.48 4.48 0 0 0 6.33 6.33l3.89-3.88a1 1 0 0 0-1.42-1.42m8.58-12.08a4.49 4.49 0 0 0-6.33 0l-3.89 3.88a1 1 0 1 0 1.42 1.42l3.88-3.88a2.52 2.52 0 0 1 3.5 0 2.47 2.47 0 0 1 0 3.5l-3.88 3.88a1 1 0 0 0 0 1.42 1 1 0 0 0 1.42 0l3.88-3.89a4.49 4.49 0 0 0 0-6.33M8.83 15.17a1 1 0 0 0 .71.29 1 1 0 0 0 .71-.29l4.92-4.92a1 1 0 1 0-1.42-1.42l-4.92 4.92a1 1 0 0 0 0 1.42"></path></svg></span><span class="sr-only" data-pagefind-ignore>Section titled “Local Download Page”</span></a></div>
+<p>When you install on a machine that has IIS (Management Server), the installer offers an optional feature called <strong>Local download page on this server</strong> that publishes the MSI, every per-plugin ZIP, the PKI Cert Installer, and an admin-managed extras folder to <code dir="auto">http://&lt;this-server&gt;/mscp/</code>. The feature is off by default and hidden on machines without IIS.</p>
+<p>See <a href="/getting-started/local-download-page/">Local Download Page</a> for the full reference: what gets published, the extras drop folder, security notes, and troubleshooting.</p>
+<script>
+fetch("https://api.github.com/repos/Cacsjep/mscp/releases/latest")
+  .then(function(r) { return r.json(); })
+  .then(function(data) {
+    var btn = document.getElementById("installer-download");
+    if (!btn) return;
+    var asset = data.assets.find(function(a) {
+      return a.name.match(/MSCPlugins.*\.msi$/i);
+    });
+    if (asset) {
+      btn.href = asset.browser_download_url;
+      (btn.querySelector(".label") || btn).textContent = "Download " + asset.name;
+    } else {
+      btn.href = data.html_url;
+      (btn.querySelector(".label") || btn).textContent = "Go to " + data.tag_name + " Release";
+    }
+  });
+
+fetch("https://api.github.com/repos/Cacsjep/mscp-auto-exporter/releases/latest")
+  .then(function(r) { return r.json(); })
+  .then(function(data) {
+    var btn = document.getElementById("autoexp-download");
+    if (!btn || !data) return;
+    var asset = (data.assets || []).find(function(a) {
+      return /MSCPAutoExport.*\.msi$/i.test(a.name);
+    });
+    if (asset) {
+      btn.href = asset.browser_download_url;
+      (btn.querySelector(".label") || btn).textContent = "Download " + asset.name;
+    } else if (data.html_url) {
+      btn.href = data.html_url;
+      (btn.querySelector(".label") || btn).textContent = data.tag_name ? ("Go to " + data.tag_name + " Release") : "Browse Releases";
+    }
+  })
+  .catch(function() {});
+</script>
+</div><footer class="sl-flex astro-ddtxxk7k"><div class="meta sl-flex astro-ddtxxk7k"><a href="https://github.com/Cacsjep/mscp/edit/main/website/src/content/docs/getting-started/installation.md" class="sl-flex print:hidden astro-qlekgd3o"><svg aria-hidden="true" class="astro-qlekgd3o astro-hkc32dio" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="--sl-icon-size: 1.2em;"><path d="M22 7.24a1 1 0 0 0-.29-.71l-4.24-4.24a1 1 0 0 0-1.1-.22 1 1 0 0 0-.32.22l-2.83 2.83L2.29 16.05a1 1 0 0 0-.29.71V21a1 1 0 0 0 1 1h4.24a1 1 0 0 0 .76-.29l10.87-10.93L21.71 8c.1-.1.17-.2.22-.33a1 1 0 0 0 0-.24v-.14l.07-.05ZM6.83 20H4v-2.83l9.93-9.93 2.83 2.83L6.83 20ZM18.17 8.66l-2.83-2.83 1.42-1.41 2.82 2.82-1.41 1.42Z"/></svg>Edit page</a></div><div class="pagination-links print:hidden astro-b5raizh3" dir="ltr"></div></footer><footer class="cl-footer not-content compact"><div class="cl-bottom"><div class="cl-container"><div class="cl-legal"><span class="cl-powered"><svg viewBox="-6 -6 90 125" aria-hidden="true"><g fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="39,1.3 56.32,11.3 56.32,31.3 39,41.3 21.68,31.3 21.68,11.3"></polygon><polygon points="18.7,36.5 36.02,46.5 36.02,66.5 18.7,76.5 1.38,66.5 1.38,46.5"></polygon><polygon points="59.3,36.5 76.62,46.5 76.62,66.5 59.3,76.5 41.98,66.5 41.98,46.5"></polygon><polygon points="39,71.7 56.32,81.7 56.32,101.7 39,111.7 21.68,101.7 21.68,81.7"></polygon></g></svg>An open-source project powered by Blickholm GmbH</span><div class="cl-links"><a class="cl-flink small" href="https://github.com/Cacsjep/mscp">GitHub</a><a class="cl-flink small" href="https://www.youtube.com/@blickholm">YouTube</a><a class="cl-flink small" href="https://blickholm.com/imprint">Imprint</a><a class="cl-flink small" href="https://blickholm.com/privacy">Privacy</a><span class="cl-flink small">MIT licensed</span></div></div><p class="cl-tm">Not affiliated with or supported by Milestone Systems · XProtect™ is a trademark of Milestone Systems A/S</p></div></div></footer></div></div></main></div></div></div></div><div class="cl-frame" aria-hidden="true"></div></body></html>
