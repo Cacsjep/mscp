@@ -2,7 +2,8 @@
 // Community look for Starlight (copied by ax-library's design/sync.mjs; do not edit here): the head of the start page
 // (Starlight's Hero). The dotted grid, the page's hero title and tagline as a bold title and a grey lead, the one row
 // of buttons and a line of numbers from GitHub, each with its value first, bold: release downloads over every release, the latest version, stars,
-// the day of the last successful security scan on main (site.scan: the path of its workflow, linked to its runs) and
+// the day of the last successful security scan and dependency check on main (site.scan, site.deps: the path of each
+// workflow, linked to its runs) and
 // the licence. The numbers of src/community.config.mjs ("stats") show first; the browser reads GitHub's and keeps them
 // for an hour.
 import Actions from './Actions.astro';
@@ -12,15 +13,18 @@ const data = Astro.locals.starlightRoute.entry.data;
 const title = data.hero?.title ?? data.title;
 const tagline = data.hero?.tagline;
 const stats = site.stats ?? { total: 0, version: '', stars: 0 };
-// When this page was built: a number the browser kept from before (cl-stats-v2) is older than the page's own and is not shown.
+// When this page was built: a number the browser kept from before (cl-stats-v3) is older than the page's own and is not shown.
 const built = Date.now();
-// The scan's workflow page on GitHub, its runs on main: the page is titled with the workflow (CodeQL), not with a commit.
+// A check's workflow page on GitHub, its runs on main: the page is titled with the workflow, not with a commit.
 // ".github/workflows/codeql.yml" -> actions/workflows/codeql.yml; GitHub's default setup "dynamic/github-code-scanning/codeql"
 // -> actions/workflows/github-code-scanning/codeql.
-const scanPage = site.scan
-	? `https://github.com/${site.repo}/actions/workflows/${site.scan.replace(/^\.github\/workflows\//, '').replace(/^dynamic\//, '')}?query=branch%3Amain`
-	: '';
-// The scan is only known once the browser read GitHub's runs: hidden until then.
+const runsPage = (path) =>
+	`https://github.com/${site.repo}/actions/workflows/${path.replace(/^\.github\/workflows\//, '').replace(/^dynamic\//, '')}?query=branch%3Amain`;
+// Each check is only known once the browser read GitHub's runs: hidden until then.
+const checks = [
+	{ key: 'scan', path: site.scan, label: 'security scan' },
+	{ key: 'deps', path: site.deps, label: 'dependency check' },
+].filter((c) => c.path);
 const fmt = (n) => n.toLocaleString('en-US');
 const plus = (n) => (n >= 1000 ? `${fmt(Math.floor(n / 100) * 100)}+` : fmt(n));
 ---
@@ -37,7 +41,7 @@ const plus = (n) => (n >= 1000 ? `${fmt(Math.floor(n / 100) * 100)}+` : fmt(n));
 			<span><b data-stat="version">{stats.version}</b> release</span>
 			<span class="sep"></span>
 			<span><b data-stat="stars">{fmt(stats.stars)}</b> stars</span>
-			{site.scan && <span class="cl-scan" data-cl-scan={site.scan} hidden><span class="sep"></span><a href={scanPage}><b data-scan-day></b> security scan</a></span>}
+			{checks.map((c) => <span class="cl-scan" data-cl-check={c.key} data-cl-path={c.path} hidden><span class="sep"></span><a href={runsPage(c.path)}><b data-check-day></b> {c.label}</a></span>)}
 			{site.license && <span class="sep"></span><span><b>{site.license}</b> licence</span>}
 		</p>
 	</div>
@@ -48,7 +52,7 @@ const plus = (n) => (n >= 1000 ? `${fmt(Math.floor(n / 100) * 100)}+` : fmt(n));
 	const head = document.querySelector<HTMLElement>('[data-cl-repo]');
 
 	// Numbers: every release's asset downloads, the latest release (not a pre-release), stars. Cached for an hour.
-	type Stats = { total: number; version: string; stars: number; scan?: { day: string } | null; t?: number };
+	type Stats = { total: number; version: string; stars: number; checks?: Record<string, { day: string } | null>; t?: number };
 	const fmt = (n: number) => n.toLocaleString('en-US');
 	const plus = (n: number) => (n >= 1000 ? `${fmt(Math.floor(n / 100) * 100)}+` : fmt(n));
 	// "12 Dec", with the year when it is not this year.
@@ -59,11 +63,12 @@ const plus = (n) => (n >= 1000 ? `${fmt(Math.floor(n / 100) * 100)}+` : fmt(n));
 		return d.toLocaleDateString('en-GB', o);
 	};
 	const show = (s: Stats, animate: boolean) => {
-		const scan = document.querySelector<HTMLElement>('[data-cl-scan]');
-		if (scan && s.scan) {
-			scan.querySelector<HTMLElement>('[data-scan-day]')!.textContent = day(s.scan.day);
-			scan.hidden = false;
-		}
+		document.querySelectorAll<HTMLElement>('[data-cl-check]').forEach((el) => {
+			const run = s.checks?.[el.dataset.clCheck!];
+			if (!run) return;
+			el.querySelector<HTMLElement>('[data-check-day]')!.textContent = day(run.day);
+			el.hidden = false;
+		});
 		document.querySelectorAll<HTMLElement>('[data-stat]').forEach((el) => {
 			const key = el.dataset.stat as keyof Stats;
 			const value = s[key];
@@ -88,8 +93,8 @@ const plus = (n) => (n >= 1000 ? `${fmt(Math.floor(n / 100) * 100)}+` : fmt(n));
 	};
 	if (head?.dataset.clRepo) {
 		const repo = head.dataset.clRepo;
-		const scanPath = document.querySelector<HTMLElement>('[data-cl-scan]')?.dataset.clScan;
-		const key = `cl-stats-v2-${repo}`;
+		const checkEls = [...document.querySelectorAll<HTMLElement>('[data-cl-check]')];
+		const key = `cl-stats-v3-${repo}`;
 		const get = (url: string) =>
 			fetch(url, { headers: { Accept: 'application/vnd.github+json' } }).then((r) => {
 				if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
@@ -108,23 +113,28 @@ const plus = (n) => (n >= 1000 ? `${fmt(Math.floor(n / 100) * 100)}+` : fmt(n));
 					releases.push(...list);
 					if (list.length === 100 && n < 10) return page(n + 1);
 				});
-			// The last successful run of the scan's workflow on main, among the latest 100 successful runs there.
+			// The last successful run on main of each check's workflow, among the latest 100 successful runs there.
 			type Run = { path: string; created_at: string };
-			const lastScan = (): Promise<Stats['scan']> =>
-				scanPath
+			const lastRuns = (): Promise<Stats['checks']> =>
+				checkEls.length
 					? get(`https://api.github.com/repos/${repo}/actions/runs?branch=main&status=success&per_page=100`)
-							.then((r: { workflow_runs: Run[] }) => {
-								const run = r.workflow_runs.find((w) => w.path === scanPath || w.path.startsWith(`${scanPath}@`));
-								return run ? { day: run.created_at } : null;
-							})
-							.catch(() => null)
-					: Promise.resolve(null);
-			Promise.all([page(1), get(`https://api.github.com/repos/${repo}`), lastScan()])
-				.then(([, info, scan]) => {
+							.then((r: { workflow_runs: Run[] }) =>
+								Object.fromEntries(
+									checkEls.map((el) => {
+										const path = el.dataset.clPath!;
+										const run = r.workflow_runs.find((w) => w.path === path || w.path.startsWith(`${path}@`));
+										return [el.dataset.clCheck!, run ? { day: run.created_at } : null];
+									}),
+								),
+							)
+							.catch(() => ({}))
+					: Promise.resolve({});
+			Promise.all([page(1), get(`https://api.github.com/repos/${repo}`), lastRuns()])
+				.then(([, info, checks]) => {
 					const published = releases.filter((r) => !r.draft);
 					const latest = published.find((r) => !r.prerelease) ?? published[0];
 					const total = published.reduce((sum, r) => sum + (r.assets ?? []).reduce((a, b) => a + (b.download_count ?? 0), 0), 0);
-					const s: Stats = { total, version: (latest?.tag_name ?? '').replace(/^v/, ''), stars: info.stargazers_count ?? 0, scan, t: Date.now() };
+					const s: Stats = { total, version: (latest?.tag_name ?? '').replace(/^v/, ''), stars: info.stargazers_count ?? 0, checks, t: Date.now() };
 					if (!s.version) return;
 					try {
 						localStorage.setItem(key, JSON.stringify(s));

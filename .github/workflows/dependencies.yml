@@ -1,0 +1,57 @@
+name: dependencies
+
+# Daily: are any of the packages MSCP uses known to be vulnerable? The NuGet packages of every project (also the
+# transitive ones, such as those the Milestone SDK brings) and the website's npm packages, checked against the GitHub
+# Advisory Database. Fails on any finding. xmscp.com shows the day of the last successful run on main as
+# "dependency check" (website/src/community.config.mjs).
+on:
+  schedule:
+    - cron: '47 4 * * *' # every day 04:47 UTC
+  push:
+    branches: [main]
+    paths:
+      - '**/*.csproj'
+      - '**/*.props'
+      - '**/*.targets'
+      - 'website/package-lock.json'
+      - '.github/workflows/dependencies.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  nuget:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: NuGet/setup-nuget@b26b823c478ee115be5c9403e62c90b0bf943843 # v3.1.0
+      - run: nuget restore MSCPlugins.sln
+      - name: vulnerable packages
+        shell: bash
+        run: |
+          dotnet list MSCPlugins.sln package --vulnerable --include-transitive | tee list.txt
+          if grep -q "has the following vulnerable packages" list.txt; then
+            { echo '## Vulnerable NuGet packages'; echo '```'; grep -E "has the following|^\s+>" list.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          echo "No vulnerable NuGet packages." >> "$GITHUB_STEP_SUMMARY"
+
+  npm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: website
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - name: npm audit (website)
+        run: npm audit --audit-level=low

@@ -1,4 +1,4 @@
-/* Community look: a copy of ax-library's design folder (design/sync.mjs, source commit 4c58bdc).
+/* Community look: a copy of ax-library's design folder (design/sync.mjs, source commit 7bbba49).
    Do not edit: change the source and sync again. Primary colour: blue. */
 
 /* ==== tokens ==== */
@@ -326,7 +326,7 @@ dialog[aria-label] { border-radius: calc(var(--r) + 6px); }
 .cl-landing .cl-stats { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 28px; font-size: 0.92rem; color: var(--bh-text-2); }
 .cl-stats b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
 .cl-stats .sep { width: 1px; height: 13px; background: var(--bh-line-strong); }
-/* The security scan: its separator and link sit in the row like the other numbers; a quiet link, underlined on hover. */
+/* The security scan and the dependency check: separator and link sit in the row like the other numbers; a quiet link, underlined on hover. */
 .cl-stats .cl-scan:not([hidden]) { display: contents; }
 .cl-stats .cl-scan a { color: inherit; text-decoration: none; }
 .cl-stats .cl-scan a:hover { text-decoration: underline; text-underline-offset: 3px; }
