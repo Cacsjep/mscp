@@ -31,6 +31,13 @@ Use at your own risk. These plugins and drivers interact directly with your
 Milestone installation. Always test in a non-production environment first.
 
 
+SUPPORT
+
+MS Community Plugins is made with the support of Blickholm GmbH. Support
+plans (SLA) are available from Blickholm GmbH (https://blickholm.com,
+contact@blickholm.com).
+
+
 THIRD-PARTY SOFTWARE
 
 This software includes FFmpeg libraries (GPL-3.0) and the x264 encoder
