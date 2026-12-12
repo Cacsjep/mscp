@@ -42,6 +42,16 @@ export default defineConfig({
 				Footer: './src/community/Footer.astro',
 			},
 			head: [
+				// The card a shared link shows (LinkedIn, X, WhatsApp, Slack, Teams, Discord): public/og/mscp.png, 1200 x 630,
+				// absolute URL. Starlight writes og:title, og:description and og:url per page.
+				{ tag: 'meta', attrs: { property: 'og:image', content: `${site}/og/mscp.png` } },
+				{ tag: 'meta', attrs: { property: 'og:image:type', content: 'image/png' } },
+				{ tag: 'meta', attrs: { property: 'og:image:width', content: '1200' } },
+				{ tag: 'meta', attrs: { property: 'og:image:height', content: '630' } },
+				{ tag: 'meta', attrs: { property: 'og:image:alt', content: 'MS Community Plugins: free open-source plugins for Milestone XProtect' } },
+				{ tag: 'meta', attrs: { name: 'twitter:card', content: 'summary_large_image' } },
+				{ tag: 'meta', attrs: { name: 'twitter:image', content: `${site}/og/mscp.png` } },
+				{ tag: 'meta', attrs: { name: 'twitter:image:alt', content: 'MS Community Plugins: free open-source plugins for Milestone XProtect' } },
 				{
 					tag: 'script',
 					attrs: { type: 'application/ld+json' },
