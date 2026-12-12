@@ -27,6 +27,7 @@ export default defineConfig({
 				{ icon: 'github', label: 'GitHub', href: 'https://github.com/Cacsjep/mscp' },
 				{ icon: 'discord', label: 'Discord', href: 'https://discord.gg/EU2HX4Qc' },
 				{ icon: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/christoph-acs-70150795/' },
+				{ icon: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/@blickholm' },
 			],
 			editLink: { baseUrl: 'https://github.com/Cacsjep/mscp/edit/main/website/' },
 			lastUpdated: false,
