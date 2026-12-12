@@ -1,4 +1,4 @@
-/* Community look: a copy of ax-library's design folder (design/sync.mjs, source commit 38f2c03).
+/* Community look: a copy of ax-library's design folder (design/sync.mjs, source commit 4c12a60).
    Do not edit: change the source and sync again. Primary colour: blue. */
 
 /* ==== tokens ==== */
@@ -301,10 +301,13 @@ dialog[aria-label] { border-radius: calc(var(--r) + 6px); }
   .notch.cl.bl { display: none; }
   .cl-foot .footnote { display: inline; }
 }
+/* Below 1300px the bottom-right note would meet the tab bar: it moves under the page. */
 @media (max-width: 1299px) {
-  :root[data-has-sidebar] .notch.cl.br { display: none; }
-  :root[data-has-sidebar] .cl-foot .footlinks { display: block; }
+  .notch.cl.br { display: none; }
+  .cl-foot .footlinks { display: block; }
 }
 /* The page keeps clear of the frame on the sides where Starlight puts no sidebar. */
 :root:not([data-has-sidebar]) .main-frame { padding-inline: var(--gap); }
 @media (max-width: 49.99rem) { .main-frame { padding-inline: var(--gap); } }
+/* The table of contents scrolls on its own: its last entries also clear the tab bar and the corner notes. */
+.right-sidebar { padding-bottom: calc(var(--gap) + 76px); }

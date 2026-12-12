@@ -397,3 +397,8 @@ a.md-button {
 .sl-markdown-content .download-card h3 {
 	margin-top: 0 !important;
 }
+
+/* Start page: short enough that the footer line clears the tab bar without scrolling on a laptop screen. */
+.hero {
+	padding-bottom: 1rem;
+}
