@@ -1,6 +1,6 @@
 ---
 title: "Notepad"
-description: "Notepad plugin for Milestone XProtect Smart Client — simple text editor for operator notes that persists across restarts."
+description: "Notepad plugin for Milestone XProtect Smart Client: simple text editor for operator notes that persists across restarts."
 head:
   - tag: title
     content: "Notepad Plugin for Milestone XProtect"

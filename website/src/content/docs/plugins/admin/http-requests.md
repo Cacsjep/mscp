@@ -1,6 +1,6 @@
 ---
 title: "HTTP Requests"
-description: "HTTP Requests plugin for Milestone XProtect — send flexible HTTP requests as event-driven actions for automation and integration."
+description: "HTTP Requests plugin for Milestone XProtect: send flexible HTTP requests as event-driven actions for automation and integration."
 head:
   - tag: title
     content: "HTTP Requests Plugin for Milestone XProtect"

@@ -1,6 +1,6 @@
 ---
 title: "Certificate Watchdog"
-description: "Certificate Watchdog plugin for Milestone XProtect — monitor SSL/TLS certificate expiry on HTTPS endpoints with event triggers and dashboard."
+description: "Certificate Watchdog plugin for Milestone XProtect: monitor SSL/TLS certificate expiry on HTTPS endpoints with event triggers and dashboard."
 head:
   - tag: title
     content: "Certificate Watchdog Plugin for Milestone XProtect"

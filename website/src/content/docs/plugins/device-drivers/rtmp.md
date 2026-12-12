@@ -1,6 +1,6 @@
 ---
 title: "RTMP Push Driver"
-description: "RTMP Push Driver for Milestone XProtect — receive RTMP streams from OBS, FFmpeg, drones, and other sources directly into XProtect without a media server."
+description: "RTMP Push Driver for Milestone XProtect: receive RTMP streams from OBS, FFmpeg, drones, and other sources directly into XProtect without a media server."
 head:
   - tag: title
     content: "RTMP Push Driver for Milestone XProtect"

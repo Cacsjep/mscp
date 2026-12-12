@@ -1,6 +1,6 @@
 ---
 title: "View Carousel"
-description: "View Carousel plugin for Milestone XProtect Smart Client — automatically cycle through entire view layouts on a timer."
+description: "View Carousel plugin for Milestone XProtect Smart Client: automatically cycle through entire view layouts on a timer."
 head:
   - tag: title
     content: "View Carousel Plugin for Milestone XProtect"

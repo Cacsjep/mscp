@@ -1,6 +1,6 @@
 ---
 title: "Weather"
-description: "Weather plugin for Milestone XProtect Smart Client — display live weather conditions powered by the free Open-Meteo API."
+description: "Weather plugin for Milestone XProtect Smart Client: display live weather conditions powered by the free Open-Meteo API."
 head:
   - tag: title
     content: "Weather Display Plugin for Milestone XProtect"
@@ -41,8 +41,8 @@ Use the **Search** button in Properties to find a city by name. The geocoding AP
 
 When enabled, forecasts appear below the current conditions:
 
-- **Hourly** — next 12 hours, showing time, weather icon, and temperature
-- **Daily** — next 7 days, showing day name, weather icon, high and low temperature
+- **Hourly**: next 12 hours, showing time, weather icon, and temperature
+- **Daily**: next 7 days, showing day name, weather icon, high and low temperature
 
 Forecast sections automatically hide when the view item is too small and reappear when there is enough space.
 

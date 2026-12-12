@@ -1,6 +1,6 @@
 ---
 title: "RTMP Streamer"
-description: "RTMP Streamer plugin for Milestone XProtect — stream live cameras to YouTube, Twitch, or any RTMP destination with H.264 passthrough."
+description: "RTMP Streamer plugin for Milestone XProtect: stream live cameras to YouTube, Twitch, or any RTMP destination with H.264 passthrough."
 head:
   - tag: title
     content: "RTMP Streamer Plugin for Milestone XProtect"

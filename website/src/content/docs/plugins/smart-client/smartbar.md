@@ -1,6 +1,6 @@
 ---
 title: "Smart Bar"
-description: "Smart Bar plugin for Milestone XProtect — hotkey command palette to quickly find and launch cameras, views, and commands."
+description: "Smart Bar plugin for Milestone XProtect: hotkey command palette to quickly find and launch cameras, views, and commands."
 head:
   - tag: title
     content: "Smart Bar Command Palette for Milestone XProtect"

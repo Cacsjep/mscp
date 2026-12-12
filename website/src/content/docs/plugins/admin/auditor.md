@@ -1,6 +1,6 @@
 ---
 title: "Auditor"
-description: "Auditor plugin for Milestone XProtect — audit user access to recorded video with configurable per-user rules, playback tracking, and export monitoring."
+description: "Auditor plugin for Milestone XProtect: audit user access to recorded video with configurable per-user rules, playback tracking, and export monitoring."
 head:
   - tag: title
     content: "Auditor Plugin for Milestone XProtect"
