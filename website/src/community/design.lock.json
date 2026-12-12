@@ -1,8 +1,8 @@
 {
 	"source": "ax-library design folder (design/sync.mjs)",
-	"commit": "b26a601",
+	"commit": "b3908d3",
 	"files": {
-		"community.css": "3ffa806f20eccfb262fc597d5a82f9b7d0a22604fcd4b566caee6724f5d254cc",
+		"community.css": "9a737b5ed19fe8b2972a48bc72c1180b306f4e1b4be1082f45040d9d498fdee8",
 		"Actions.astro": "4920b784aa07d17432bae0e69aeee74a0e53b574b3caa594c5914ccf04938b5a",
 		"Catalog.astro": "825816ec2010b9a9fe37509dbd6fbcb1fb6a60b889fab7131276e471e8bcc38d",
 		"Footer.astro": "e29ee79804312c658cc552fb86a10f92cace333f49b676ac5b7a37a4667b82cc",

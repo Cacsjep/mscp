@@ -1,4 +1,4 @@
-/* Community look: a copy of ax-library's design folder (design/sync.mjs, source commit b26a601).
+/* Community look: a copy of ax-library's design folder (design/sync.mjs, source commit b3908d3).
    Do not edit: change the source and sync again. Primary colour: blue. */
 
 /* ==== tokens ==== */
@@ -202,7 +202,7 @@ body { letter-spacing: -0.01em; -webkit-font-smoothing: antialiased; -moz-osx-fo
 .cl-head .pill.icon { width: 32px; padding: 0; border: 0; cursor: pointer; }
 .cl-head .pill svg { width: 18px; height: 18px; }
 .cl-brand .site-title {
-  height: 32px; padding: 0 14px 0 8px; border-radius: 16px; gap: 9px; color: var(--text);
+  display: flex; align-items: center; height: 32px; padding: 0 14px 0 8px; border-radius: 16px; gap: 9px; color: var(--text);
   font-size: 15.5px; font-weight: 650; letter-spacing: -0.02em; transition: background var(--t1) var(--ease); text-decoration: none;
 }
 .cl-brand .site-title:hover { background: var(--surface); }
