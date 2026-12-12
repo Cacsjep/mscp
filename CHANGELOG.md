@@ -1,5 +1,10 @@
 # Changelog
 
+## [3.8.1] - 2026-12-12
+- Fix Barcode Reader, RTMP Streamer: Updated System.Text.Encodings.Web to 4.7.2 and System.IdentityModel.Tokens.Jwt / Microsoft.IdentityModel.JsonWebTokens to 6.34.0. The versions the Milestone SDK brings in have known vulnerabilities (GHSA-ghhp-997w-qr28, GHSA-59j7-ghrg-fj52).
+- Fix Snapshot Report: Updated System.Security.Cryptography.Pkcs to 8.0.2 (GHSA-846f-f764-76mx).
+- Improve Project: A daily dependency check lists any package with a known vulnerability; xmscp.com shows the day of its last run.
+
 ## [3.8.0] - 2026-12-12
 - Improve Project: MS Community Plugins is made with the support of Blickholm GmbH. The installer's license page names it, and support plans with an SLA are available from Blickholm GmbH.
 - Improve Remote Manager, Web Viewer: Updated WebView2 to 1.0.4370.26.

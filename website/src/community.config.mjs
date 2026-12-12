@@ -23,7 +23,7 @@ export default {
 	deps: '.github/workflows/dependencies.yml',
 	about: 'A free, open-source collection of plugins and device drivers for Milestone XProtect™, made with the support of Blickholm GmbH.',
 	// The numbers the start page shows until the browser has read GitHub's (GitHub API, 2026-12-12).
-	stats: { total: 5510, version: '3.8.0', stars: 18 },
+	stats: { total: 5510, version: '3.8.1', stars: 18 },
 	requirements: 'Milestone XProtect 2023 R3 or newer · Smart Client plugins 2024 R1',
 	note: 'Not affiliated with or supported by Milestone Systems · XProtect™ is a trademark of Milestone Systems A/S',
 	// The start page: sections in this order, the entries of each in natural order.
