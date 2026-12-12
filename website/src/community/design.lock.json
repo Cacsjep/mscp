@@ -1,13 +1,13 @@
 {
 	"source": "ax-library design folder (design/sync.mjs)",
-	"commit": "9e0a23e with changes not committed",
+	"commit": "4c58bdc",
 	"files": {
-		"community.css": "bde383d8ccc26e67224fd75f03700539b4412912b95c90f2b583a45788bb28dd",
+		"community.css": "362c5f55211776a47be06ef67bbb047a5208934aabc7ea94096d670174b60dbc",
 		"Actions.astro": "4920b784aa07d17432bae0e69aeee74a0e53b574b3caa594c5914ccf04938b5a",
 		"Catalog.astro": "825816ec2010b9a9fe37509dbd6fbcb1fb6a60b889fab7131276e471e8bcc38d",
 		"Footer.astro": "e29ee79804312c658cc552fb86a10f92cace333f49b676ac5b7a37a4667b82cc",
 		"Header.astro": "365d13a9c6ae327e59b86c7431c816eb151cfdd8fb4d5b7c7d8add13662f4683",
-		"Hero.astro": "d02188c389162a54f01c3b77bdf68fc5247c41de33f0f4b9fb0df519c486df50",
+		"Hero.astro": "c022b10ce6471635f20a375be7b64a5236fae613e8e9652d3cd6d2c7155820f5",
 		"PageFrame.astro": "a34c6d7bff72da7808182961fc0911d7bc5d2b5d623ea4f01c6ac02c60fdef6f",
 		"check.mjs": "c56ac4a54174f3c2b60ad082b6218a391cade1b929d4718cd631005f19c50007"
 	}

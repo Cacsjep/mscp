@@ -12,6 +12,8 @@ const data = Astro.locals.starlightRoute.entry.data;
 const title = data.hero?.title ?? data.title;
 const tagline = data.hero?.tagline;
 const stats = site.stats ?? { total: 0, version: '', stars: 0 };
+// When this page was built: a number the browser kept from before (cl-stats-v2) is older than the page's own and is not shown.
+const built = Date.now();
 // The scan's workflow page on GitHub, its runs on main: the page is titled with the workflow (CodeQL), not with a commit.
 // ".github/workflows/codeql.yml" -> actions/workflows/codeql.yml; GitHub's default setup "dynamic/github-code-scanning/codeql"
 // -> actions/workflows/github-code-scanning/codeql.
@@ -23,7 +25,7 @@ const fmt = (n) => n.toLocaleString('en-US');
 const plus = (n) => (n >= 1000 ? `${fmt(Math.floor(n / 100) * 100)}+` : fmt(n));
 ---
 
-<section class="cl-hero cl-landing not-content" data-cl-repo={site.repo} data-cl-stats={JSON.stringify(stats)}>
+<section class="cl-hero cl-landing not-content" data-cl-repo={site.repo} data-cl-stats={JSON.stringify(stats)} data-cl-built={built}>
 	<div class="cl-dots" aria-hidden="true"><canvas></canvas></div>
 	<div class="cl-container">
 		<h1 class="cl-title" id="_top" set:html={title} />
@@ -97,7 +99,8 @@ const plus = (n) => (n >= 1000 ? `${fmt(Math.floor(n / 100) * 100)}+` : fmt(n));
 		try {
 			cached = JSON.parse(localStorage.getItem(key) ?? 'null');
 		} catch {}
-		if (cached && cached.t && Date.now() - cached.t < 3600000) show(cached, false);
+		const built = Number(head.dataset.clBuilt) || 0;
+		if (cached && cached.t && cached.t > built && Date.now() - cached.t < 3600000) show(cached, false);
 		else {
 			const releases: { draft: boolean; prerelease: boolean; tag_name: string; assets?: { download_count?: number }[] }[] = [];
 			const page = (n: number): Promise<void> =>
