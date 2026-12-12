@@ -1,9 +1,7 @@
 ---
-// The changelog page's rows: a badge for the kind of change (Add, Fix, Improve ...), a chip for the component, then
-// the text; the version headings as "v3.7.3  2026-12-10". Moved as it was from the MkDocs page.
+// The changelog page's rows: a badge for the kind of change (Added, Fixed, Improved ...: acapkit's badge, a neutral pill
+// with an arc in its tone), a chip for the component, then the text; the version headings as "v3.7.3  2026-12-10".
 ---
-
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mdi/font@7/css/materialdesignicons.min.css" />
 
 <script is:inline>
 (function () {
@@ -21,12 +19,6 @@
     security: 'security', change: 'other', update: 'other',
     maintenance: 'other', bump: 'other', deprecate: 'other'
   };
-  var ICON = {
-    add: 'mdi-test-tube', fix: 'mdi-bug', improve: 'mdi-auto-fix',
-    remove: 'mdi-minus-circle', security: 'mdi-shield-lock',
-    change: 'mdi-swap-horizontal', update: 'mdi-update',
-    maintenance: 'mdi-cog', bump: 'mdi-cog', deprecate: 'mdi-cancel'
-  };
   var RE = /^\s*(Add|Fix|Improve|Remove|Security|Change|Update|Maintenance|Bump|Deprecate)\b[ \t]*([^:<]*?):[ \t]*/;
 
   root.querySelectorAll('li').forEach(function (li) {
@@ -37,9 +29,8 @@
     var comp = m ? (m[2] || '').trim() : '';
     var rest = m ? html.slice(m[0].length) : html;
 
-    var icon = (verb && ICON[verb]) || 'mdi-circle-medium';
     var title = verb ? LABEL[verb] : 'Note';
-    var badge = '<span class="cl-badge ' + bucket + '" title="' + title + '"><i class="mdi ' + icon + '"></i></span>';
+    var badge = '<span class="ms-badge ' + bucket + '">' + title + '</span>';
     var chip = comp ? '<span class="cl-comp">' + comp + '</span>' : '';
     li.innerHTML = badge + chip + '<span class="cl-text">' + rest + '</span>';
   });

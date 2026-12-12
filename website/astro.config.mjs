@@ -23,7 +23,8 @@ export default defineConfig({
 			title: 'MS Community Plugins',
 			description,
 			logo: { src: './src/assets/logo.svg', alt: '' },
-			customCss: ['./src/community/community.css', './src/styles/mscp.css'],
+			// Inter (as on blickholm.com), the community look (src/community, copied from ax-library's design folder), then MSCP's own.
+			customCss: ['@fontsource-variable/inter', './src/community/community.css', './src/styles/mscp.css'],
 			social: [
 				{ icon: 'github', label: 'GitHub', href: 'https://github.com/Cacsjep/mscp' },
 				{ icon: 'discord', label: 'Discord', href: 'https://discord.gg/EU2HX4Qc' },
@@ -33,10 +34,11 @@ export default defineConfig({
 			editLink: { baseUrl: 'https://github.com/Cacsjep/mscp/edit/main/website/' },
 			lastUpdated: false,
 			components: {
-				ThemeProvider: './src/components/DarkTheme.astro',
+				// Light and dark: Starlight's ThemeProvider sets the stored choice before the first paint; the header's
+				// switch (src/community/Header.astro) replaces Starlight's theme select.
 				ThemeSelect: './src/components/NoThemeSelect.astro',
 				Header: './src/community/Header.astro',
-				Hero: './src/components/Hero.astro',
+				Hero: './src/community/Hero.astro',
 				PageFrame: './src/community/PageFrame.astro',
 				Footer: './src/community/Footer.astro',
 			},

@@ -12,132 +12,48 @@ tableOfContents: false
 
 ### Smart Client Plugins
 
-<div class="plugin-list">
-  <a class="pr" href="smart-client/flexview/">
-    <div class="pi sc"><i class="mdi mdi-grid"></i></div>
-    <div class="pt"><span class="pn">Flex View</span><span class="pd">Design custom view layouts beyond the standard view templates.</span></div>
-  </a>
-  <a class="pr" href="smart-client/live-exporter/">
-    <div class="pi sc"><i class="mdi mdi-file-export"></i></div>
-    <div class="pt"><span class="pn">Live Exporter</span><span class="pd">Toolbar flyout window that mirrors the most recently clicked camera in independent playback and marks a (start, end) range for the export list.</span></div>
-  </a>
-  <a class="pr" href="smart-client/metadata-display/">
-    <div class="pi sc"><i class="mdi mdi-gauge"></i></div>
-    <div class="pt"><span class="pn">Metadata Display</span><span class="pd">Render any value from a metadata channel as a dashboard widget - lamp, number, gauge, or text.</span></div>
-  </a>
-  <a class="pr" href="smart-client/monitor-rtmp-streamer/">
-    <div class="pi sc"><i class="mdi mdi-monitor-share"></i></div>
-    <div class="pt"><span class="pn">Monitor RTMP Streamer</span><span class="pd">Capture desktop monitors and stream via RTMP</span></div>
-  </a>
-  <a class="pr" href="smart-client/notepad/">
-    <div class="pi sc"><i class="mdi mdi-note-text"></i></div>
-    <div class="pt"><span class="pn">Notepad</span><span class="pd">Simple text editor for operator notes</span></div>
-  </a>
-  <a class="pr" href="smart-client/remote-manager/">
-    <div class="pi sc"><i class="mdi mdi-remote-desktop"></i></div>
-    <div class="pt"><span class="pn">Remote Manager</span><span class="pd">Unified tree-based manager for hardware web interfaces, custom websites, and RDP connections with drag-and-drop organization</span></div>
-  </a>
-  <a class="pr" href="smart-client/sc-remote-control/">
-    <div class="pi sc"><i class="mdi mdi-remote"></i></div>
-    <div class="pt"><span class="pn">Remote Control</span><span class="pd">Control Smart Client remotely via REST API with Swagger UI</span></div>
-  </a>
-  <a class="pr" href="smart-client/smartbar/">
-    <div class="pi sc"><i class="mdi mdi-ballot"></i></div>
-    <div class="pt"><span class="pn">Smart Bar</span><span class="pd">A hotkey-opened command palette for quickly finding and launching cameras, views, commands, and programs with keyboard control, recent items, and undo history.</span></div>
-  </a>
-  <a class="pr" href="smart-client/snapreport/">
-    <div class="pi sc"><i class="mdi mdi-file-pdf-box"></i></div>
-    <div class="pt"><span class="pn">Snapshot Report</span><span class="pd">Camera snapshot PDF report generator</span></div>
-  </a>
-  <a class="pr" href="smart-client/system-status/">
-    <div class="pi sc"><i class="mdi mdi-heart-pulse"></i></div>
-    <div class="pt"><span class="pn">System Status</span><span class="pd">Toolbar button and flyout showing online versus total enabled cameras and the connected users with their client type (Smart Client, Management Client, Standalone)</span></div>
-  </a>
-  <a class="pr" href="smart-client/timelapse/">
-    <div class="pi sc"><i class="mdi mdi-timelapse"></i></div>
-    <div class="pt"><span class="pn">Timelapse</span><span class="pd">Generate timelapse videos from recorded cameras with multi-camera stitch support</span></div>
-  </a>
-  <a class="pr" href="smart-client/timeline-jump/">
-    <div class="pi sc"><i class="mdi mdi-skip-forward"></i></div>
-    <div class="pt"><span class="pn">Timeline Jump</span><span class="pd">Toolbar flyout to jump the playback timeline backward or forward by configurable increments (seconds, minutes, hours, days)</span></div>
-  </a>
-  <a class="pr" href="smart-client/todo-list/">
-    <div class="pi sc"><i class="mdi mdi-format-list-checks"></i></div>
-    <div class="pt"><span class="pn">Todo List</span><span class="pd">Operator checklist view item with free-form tasks or pre-defined shift templates</span></div>
-  </a>
-  <a class="pr" href="smart-client/view-carousel/">
-    <div class="pi sc"><i class="mdi mdi-view-carousel"></i></div>
-    <div class="pt"><span class="pn">View Carousel</span><span class="pd">Cycle through Smart Client views inside a single view item slot</span></div>
-  </a>
-  <a class="pr" href="smart-client/weather/">
-    <div class="pi sc"><i class="mdi mdi-weather-partly-cloudy"></i></div>
-    <div class="pt"><span class="pn">Weather</span><span class="pd">Live weather display powered by Open-Meteo</span></div>
-  </a>
-  <a class="pr" href="smart-client/web-viewer/">
-    <div class="pi sc"><i class="mdi mdi-web"></i></div>
-    <div class="pt"><span class="pn">Web Viewer</span><span class="pd">Embed any web page (dashboard, status board, intranet site) in a view item with optional credentials and self-signed cert tolerance</span></div>
-  </a>
+<div class="cl-rows two not-content">
+  <a class="cl-row" href="smart-client/flexview/"><span class="cl-cut start"><span class="cl-go accent"><i class="mdi mdi-grid"></i></span></span><span class="grow"><span class="title">Flex View</span><span class="sub">Design custom view layouts beyond the standard view templates.</span></span><span class="cl-cut"><span class="cl-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></span></a>
+  <a class="cl-row" href="smart-client/live-exporter/"><span class="cl-cut start"><span class="cl-go accent"><i class="mdi mdi-file-export"></i></span></span><span class="grow"><span class="title">Live Exporter</span><span class="sub">Toolbar flyout window that mirrors the most recently clicked camera in independent playback and marks a (start, end) range for the export list.</span></span><span class="cl-cut"><span class="cl-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></span></a>
+  <a class="cl-row" href="smart-client/metadata-display/"><span class="cl-cut start"><span class="cl-go accent"><i class="mdi mdi-gauge"></i></span></span><span class="grow"><span class="title">Metadata Display</span><span class="sub">Render any value from a metadata channel as a dashboard widget - lamp, number, gauge, or text.</span></span><span class="cl-cut"><span class="cl-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></span></a>
+  <a class="cl-row" href="smart-client/monitor-rtmp-streamer/"><span class="cl-cut start"><span class="cl-go accent"><i class="mdi mdi-monitor-share"></i></span></span><span class="grow"><span class="title">Monitor RTMP Streamer</span><span class="sub">Capture desktop monitors and stream via RTMP</span></span><span class="cl-cut"><span class="cl-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></span></a>
+  <a class="cl-row" href="smart-client/notepad/"><span class="cl-cut start"><span class="cl-go accent"><i class="mdi mdi-note-text"></i></span></span><span class="grow"><span class="title">Notepad</span><span class="sub">Simple text editor for operator notes</span></span><span class="cl-cut"><span class="cl-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></span></a>
+  <a class="cl-row" href="smart-client/remote-manager/"><span class="cl-cut start"><span class="cl-go accent"><i class="mdi mdi-remote-desktop"></i></span></span><span class="grow"><span class="title">Remote Manager</span><span class="sub">Unified tree-based manager for hardware web interfaces, custom websites, and RDP connections with drag-and-drop organization</span></span><span class="cl-cut"><span class="cl-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></span></a>
+  <a class="cl-row" href="smart-client/sc-remote-control/"><span class="cl-cut start"><span class="cl-go accent"><i class="mdi mdi-remote"></i></span></span><span class="grow"><span class="title">Remote Control</span><span class="sub">Control Smart Client remotely via REST API with Swagger UI</span></span><span class="cl-cut"><span class="cl-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></span></a>
+  <a class="cl-row" href="smart-client/smartbar/"><span class="cl-cut start"><span class="cl-go accent"><i class="mdi mdi-ballot"></i></span></span><span class="grow"><span class="title">Smart Bar</span><span class="sub">A hotkey-opened command palette for quickly finding and launching cameras, views, commands, and programs with keyboard control, recent items, and undo history.</span></span><span class="cl-cut"><span class="cl-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></span></a>
+  <a class="cl-row" href="smart-client/snapreport/"><span class="cl-cut start"><span class="cl-go accent"><i class="mdi mdi-file-pdf-box"></i></span></span><span class="grow"><span class="title">Snapshot Report</span><span class="sub">Camera snapshot PDF report generator</span></span><span class="cl-cut"><span class="cl-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></span></a>
+  <a class="cl-row" href="smart-client/system-status/"><span class="cl-cut start"><span class="cl-go accent"><i class="mdi mdi-heart-pulse"></i></span></span><span class="grow"><span class="title">System Status</span><span class="sub">Toolbar button and flyout showing online versus total enabled cameras and the connected users with their client type (Smart Client, Management Client, Standalone)</span></span><span class="cl-cut"><span class="cl-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></span></a>
+  <a class="cl-row" href="smart-client/timelapse/"><span class="cl-cut start"><span class="cl-go accent"><i class="mdi mdi-timelapse"></i></span></span><span class="grow"><span class="title">Timelapse</span><span class="sub">Generate timelapse videos from recorded cameras with multi-camera stitch support</span></span><span class="cl-cut"><span class="cl-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></span></a>
+  <a class="cl-row" href="smart-client/timeline-jump/"><span class="cl-cut start"><span class="cl-go accent"><i class="mdi mdi-skip-forward"></i></span></span><span class="grow"><span class="title">Timeline Jump</span><span class="sub">Toolbar flyout to jump the playback timeline backward or forward by configurable increments (seconds, minutes, hours, days)</span></span><span class="cl-cut"><span class="cl-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></span></a>
+  <a class="cl-row" href="smart-client/todo-list/"><span class="cl-cut start"><span class="cl-go accent"><i class="mdi mdi-format-list-checks"></i></span></span><span class="grow"><span class="title">Todo List</span><span class="sub">Operator checklist view item with free-form tasks or pre-defined shift templates</span></span><span class="cl-cut"><span class="cl-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></span></a>
+  <a class="cl-row" href="smart-client/view-carousel/"><span class="cl-cut start"><span class="cl-go accent"><i class="mdi mdi-view-carousel"></i></span></span><span class="grow"><span class="title">View Carousel</span><span class="sub">Cycle through Smart Client views inside a single view item slot</span></span><span class="cl-cut"><span class="cl-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></span></a>
+  <a class="cl-row" href="smart-client/weather/"><span class="cl-cut start"><span class="cl-go accent"><i class="mdi mdi-weather-partly-cloudy"></i></span></span><span class="grow"><span class="title">Weather</span><span class="sub">Live weather display powered by Open-Meteo</span></span><span class="cl-cut"><span class="cl-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></span></a>
+  <a class="cl-row" href="smart-client/web-viewer/"><span class="cl-cut start"><span class="cl-go accent"><i class="mdi mdi-web"></i></span></span><span class="grow"><span class="title">Web Viewer</span><span class="sub">Embed any web page (dashboard, status board, intranet site) in a view item with optional credentials and self-signed cert tolerance</span></span><span class="cl-cut"><span class="cl-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></span></a>
 </div>
 
 ### Device Drivers
 
-<div class="plugin-list">
-  <a class="pr" href="device-drivers/rtmp/">
-    <div class="pi dd"><i class="mdi mdi-video-input-antenna"></i></div>
-    <div class="pt"><span class="pn">RTMP Push Driver</span><span class="pd">Receive RTMP/RTMPS push streams (H.264) directly into XProtect™</span></div>
-  </a>
-  <a class="pr" href="device-drivers/rtsp/">
-    <div class="pi dd"><i class="mdi mdi-cctv"></i></div>
-    <div class="pt"><span class="pn">RTSP Driver</span><span class="pd">Pull RTSP streams (H.264/H.265 + audio) from IP cameras with dual streams, rich status frames, and diagnostics.</span></div>
-  </a>
+<div class="cl-rows two not-content">
+  <a class="cl-row" href="device-drivers/rtmp/"><span class="cl-cut start"><span class="cl-go accent"><i class="mdi mdi-video-input-antenna"></i></span></span><span class="grow"><span class="title">RTMP Push Driver</span><span class="sub">Receive RTMP/RTMPS push streams (H.264) directly into XProtect™</span></span><span class="cl-cut"><span class="cl-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></span></a>
+  <a class="cl-row" href="device-drivers/rtsp/"><span class="cl-cut start"><span class="cl-go accent"><i class="mdi mdi-cctv"></i></span></span><span class="grow"><span class="title">RTSP Driver</span><span class="sub">Pull RTSP streams (H.264/H.265 + audio) from IP cameras with dual streams, rich status frames, and diagnostics.</span></span><span class="cl-cut"><span class="cl-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></span></a>
 </div>
 
 ### Admin Plugins
 
-<div class="plugin-list">
-  <a class="pr" href="admin/auditor/">
-    <div class="pi ap"><i class="mdi mdi-shield-check"></i></div>
-    <div class="pt"><span class="pn">Auditor</span><span class="pd">Audit user access to recorded video with per-user rules</span></div>
-  </a>
-  <a class="pr" href="admin/barcode-reader/">
-    <div class="pi ap"><i class="mdi mdi-qrcode-scan"></i></div>
-    <div class="pt"><span class="pn">Barcode Reader</span><span class="pd">Decode QR and 1D/2D barcodes from live cameras; bookmarks + rule events</span></div>
-  </a>
-  <a class="pr" href="admin/cert-watchdog/">
-    <div class="pi ap"><i class="mdi mdi-certificate"></i></div>
-    <div class="pt"><span class="pn">Certificate Watchdog</span><span class="pd">Monitor SSL certificate expiry for all HTTPS endpoints</span></div>
-  </a>
-  <a class="pr" href="admin/colored-timeline/">
-    <div class="pi ap"><i class="mdi mdi-timeline-text"></i></div>
-    <div class="pt"><span class="pn">Colored Timeline</span><span class="pd">Render any pair of camera events (edge motion, line crossings, access control) as colored ribbons or per-event markers on the Smart Client playback timeline</span></div>
-  </a>
-  <a class="pr" href="admin/http-requests/">
-    <div class="pi ap"><i class="mdi mdi-send"></i></div>
-    <div class="pt"><span class="pn">HTTP Requests</span><span class="pd">HTTP requests actions that are more powerful and flexible.</span></div>
-  </a>
-  <a class="pr" href="admin/metadata-viewer/">
-    <div class="pi ap"><i class="mdi mdi-file-tree"></i></div>
-    <div class="pt"><span class="pn">Metadata Viewer</span><span class="pd">Subscribe to a metadata channel in the Management Client and inspect the live ONVIF event stream with a syntax-highlighted XML preview</span></div>
-  </a>
-  <a class="pr" href="admin/pki/">
-    <div class="pi ap"><i class="mdi mdi-key-chain-variant"></i></div>
-    <div class="pt"><span class="pn">PKI</span><span class="pd">Internal certificate authority and TLS vault: issue Root/Intermediate CAs, generate HTTPS/802.1X/Service certs, deploy with bundled Cert Installer</span></div>
-  </a>
-  <a class="pr" href="admin/rtmp-streamer/">
-    <div class="pi ap"><i class="mdi mdi-broadcast"></i></div>
-    <div class="pt"><span class="pn">RTMP Streamer</span><span class="pd">Stream cameras to RTMP destinations (YouTube, Twitch, Facebook)</span></div>
-  </a>
-  <a class="pr" href="admin/server-log-viewer/">
-    <div class="pi ap"><i class="mdi mdi-text-box-search-outline"></i></div>
-    <div class="pt"><span class="pn">Server Log Viewer</span><span class="pd">Browse the 2026 R1+ System, Audit and Rule logs with time ranges, filter lists and search instead of LogsQL</span></div>
-  </a>
+<div class="cl-rows two not-content">
+  <a class="cl-row" href="admin/auditor/"><span class="cl-cut start"><span class="cl-go accent"><i class="mdi mdi-shield-check"></i></span></span><span class="grow"><span class="title">Auditor</span><span class="sub">Audit user access to recorded video with per-user rules</span></span><span class="cl-cut"><span class="cl-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></span></a>
+  <a class="cl-row" href="admin/barcode-reader/"><span class="cl-cut start"><span class="cl-go accent"><i class="mdi mdi-qrcode-scan"></i></span></span><span class="grow"><span class="title">Barcode Reader</span><span class="sub">Decode QR and 1D/2D barcodes from live cameras; bookmarks + rule events</span></span><span class="cl-cut"><span class="cl-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></span></a>
+  <a class="cl-row" href="admin/cert-watchdog/"><span class="cl-cut start"><span class="cl-go accent"><i class="mdi mdi-certificate"></i></span></span><span class="grow"><span class="title">Certificate Watchdog</span><span class="sub">Monitor SSL certificate expiry for all HTTPS endpoints</span></span><span class="cl-cut"><span class="cl-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></span></a>
+  <a class="cl-row" href="admin/colored-timeline/"><span class="cl-cut start"><span class="cl-go accent"><i class="mdi mdi-timeline-text"></i></span></span><span class="grow"><span class="title">Colored Timeline</span><span class="sub">Render any pair of camera events (edge motion, line crossings, access control) as colored ribbons or per-event markers on the Smart Client playback timeline</span></span><span class="cl-cut"><span class="cl-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></span></a>
+  <a class="cl-row" href="admin/http-requests/"><span class="cl-cut start"><span class="cl-go accent"><i class="mdi mdi-send"></i></span></span><span class="grow"><span class="title">HTTP Requests</span><span class="sub">HTTP requests actions that are more powerful and flexible.</span></span><span class="cl-cut"><span class="cl-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></span></a>
+  <a class="cl-row" href="admin/metadata-viewer/"><span class="cl-cut start"><span class="cl-go accent"><i class="mdi mdi-file-tree"></i></span></span><span class="grow"><span class="title">Metadata Viewer</span><span class="sub">Subscribe to a metadata channel in the Management Client and inspect the live ONVIF event stream with a syntax-highlighted XML preview</span></span><span class="cl-cut"><span class="cl-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></span></a>
+  <a class="cl-row" href="admin/pki/"><span class="cl-cut start"><span class="cl-go accent"><i class="mdi mdi-key-chain-variant"></i></span></span><span class="grow"><span class="title">PKI</span><span class="sub">Internal certificate authority and TLS vault: issue Root/Intermediate CAs, generate HTTPS/802.1X/Service certs, deploy with bundled Cert Installer</span></span><span class="cl-cut"><span class="cl-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></span></a>
+  <a class="cl-row" href="admin/rtmp-streamer/"><span class="cl-cut start"><span class="cl-go accent"><i class="mdi mdi-broadcast"></i></span></span><span class="grow"><span class="title">RTMP Streamer</span><span class="sub">Stream cameras to RTMP destinations (YouTube, Twitch, Facebook)</span></span><span class="cl-cut"><span class="cl-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></span></a>
+  <a class="cl-row" href="admin/server-log-viewer/"><span class="cl-cut start"><span class="cl-go accent"><i class="mdi mdi-text-box-search-outline"></i></span></span><span class="grow"><span class="title">Server Log Viewer</span><span class="sub">Browse the 2026 R1+ System, Audit and Rule logs with time ranges, filter lists and search instead of LogsQL</span></span><span class="cl-cut"><span class="cl-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></span></a>
 </div>
 
 ### Standalone Applications
 
-<div class="plugin-list">
-  <a class="pr" href="../standalone-applications/auto-exporter/">
-    <div class="pi sa"><i class="mdi mdi-export-variant"></i></div>
-    <div class="pt"><span class="pn">Auto Exporter</span><span class="pd">Standalone app for scheduled and rule-triggered video exports (AVI, XProtect database, or timelapse MP4), with per-agent size and age limits, managed from the Management Client.</span></div>
-  </a>
+<div class="cl-rows two not-content">
+  <a class="cl-row" href="../standalone-applications/auto-exporter/"><span class="cl-cut start"><span class="cl-go accent"><i class="mdi mdi-export-variant"></i></span></span><span class="grow"><span class="title">Auto Exporter</span><span class="sub">Standalone app for scheduled and rule-triggered video exports (AVI, XProtect database, or timelapse MP4), with per-agent size and age limits, managed from the Management Client.</span></span><span class="cl-cut"><span class="cl-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></span></a>
 </div>

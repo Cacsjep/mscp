@@ -1,12 +1,13 @@
 ---
 // Community look for Starlight (copied by ax-library's design/sync.mjs; do not edit here): the header as on
 // blickholm.com, three notches cut into the top of the panel. Top left the site's logo and name, in the middle the
-// site's main links (src/community.config.mjs "links"), top right search and the social icons. Fixed, so it stays
-// while the page scrolls under it. The links fold away on narrow screens; the sidebar's menu button joins the right notch.
+// site's main links (src/community.config.mjs "links"), top right search (docs pages only, never the start page),
+// Download in the primary colour, GitHub and the theme switch. Fixed, so it stays while the page scrolls under it.
+// The theme switch keeps Starlight's one stored choice (localStorage "starlight-theme"), which Starlight's
+// ThemeProvider reads before the first paint.
 import config from 'virtual:starlight/user-config';
 import Search from 'virtual:starlight/components/Search';
 import SiteTitle from 'virtual:starlight/components/SiteTitle';
-import SocialIcons from 'virtual:starlight/components/SocialIcons';
 import site from '../community.config.mjs';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
@@ -14,19 +15,50 @@ const path = Astro.url.pathname.replace(/\/?$/, '/');
 const href = (h) => (/^[a-z]+:/i.test(h) ? h : base + h.replace(/^\//, ''));
 const active = (t) => (t.match ?? []).some((m) => (m === '/' ? path === base : path.startsWith(base + m.replace(/^\//, ''))));
 const links = site.links ?? [];
-// Search as Starlight shows it: with Pagefind, or when a site brings its own search.
-const hasSearch = config.pagefind || config.components.Search !== '@astrojs/starlight/components/Search.astro';
+// The start page: the page with a hero (src/content/docs/index.*).
+const landing = Boolean(Astro.locals.starlightRoute?.entry?.data?.hero);
+// Search as Starlight shows it (Pagefind, or a site's own search), on the docs pages only.
+const hasSearch = !landing && (config.pagefind || config.components.Search !== '@astrojs/starlight/components/Search.astro');
 ---
 
 <div class="cl-head">
-	<div class="notch cl-top tl cl-brand"><SiteTitle /></div>
+	<div class="cl-notch tl cl-brand"><SiteTitle /></div>
 	{links.length > 0 && (
-		<nav class="notch cl-top tc cl-links" aria-label="Main">
-			{links.map((l) => <a href={href(l.href)} class="pill small" aria-current={active(l) ? 'page' : undefined}>{l.label}</a>)}
+		<nav class="cl-notch tc" aria-label="Main">
+			{links.map((l) => <a href={href(l.href)} class="pill" aria-current={active(l) ? 'page' : undefined}>{l.label}</a>)}
 		</nav>
 	)}
-	<div class="notch cl-top tr cl-actions">
+	<div class="cl-notch tr">
 		{hasSearch && <Search />}
-		<div class="social-icons"><SocialIcons /></div>
+		{site.download && <a href={href(site.download)} class="pill cl-dl" data-download={site.downloadDialog ? '' : undefined}>Download</a>}
+		{site.github && <a href={site.github} class="pill cl-wide">GitHub</a>}
+		<button type="button" class="pill icon cl-theme" aria-label="Switch to light theme">
+			<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+			<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>
+		</button>
 	</div>
 </div>
+
+<script>
+	const root = document.documentElement;
+	const label = () => {
+		const light = root.dataset.theme === 'light';
+		document.querySelectorAll('.cl-theme').forEach((b) => b.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme'));
+	};
+	label();
+	document.querySelectorAll('.cl-theme').forEach((button) =>
+		button.addEventListener('click', () => {
+			const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+			if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+				root.classList.add('cl-theming');
+				setTimeout(() => root.classList.remove('cl-theming'), 260);
+			}
+			root.dataset.theme = next;
+			try {
+				localStorage.setItem('starlight-theme', next);
+			} catch {}
+			label();
+			document.dispatchEvent(new CustomEvent('cl-theme', { detail: next }));
+		}),
+	);
+</script>

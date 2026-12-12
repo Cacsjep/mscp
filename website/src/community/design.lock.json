@@ -1,12 +1,14 @@
 {
 	"source": "ax-library design folder (design/sync.mjs)",
-	"commit": "db30154",
+	"commit": "b26a601",
 	"files": {
-		"community.css": "65e8fa291ab33cde8f74477be6c4667ac8a4c02121b70e549f964fa05570a442",
-		"Footer.astro": "32e42f7dfc4c0919f4d9c9d04fcc5c0f1c3510fea4e26aadf3a21f44e1ba34e1",
-		"Header.astro": "dee48c1a89db9ccd93b1393abf726fc09000c1d5d7343b94ce729f09563a1e43",
-		"PageFrame.astro": "5eb0230d65ad68ecbba0464fd86a6b8259285f0bd25b2b9d9ccabe7859291d81",
-		"SupportButtons.astro": "41458a9d122f0f9f07cc34c32be7641fe760074cb90a02d411c7dc5bd8d505e7",
+		"community.css": "3ffa806f20eccfb262fc597d5a82f9b7d0a22604fcd4b566caee6724f5d254cc",
+		"Actions.astro": "4920b784aa07d17432bae0e69aeee74a0e53b574b3caa594c5914ccf04938b5a",
+		"Catalog.astro": "825816ec2010b9a9fe37509dbd6fbcb1fb6a60b889fab7131276e471e8bcc38d",
+		"Footer.astro": "e29ee79804312c658cc552fb86a10f92cace333f49b676ac5b7a37a4667b82cc",
+		"Header.astro": "365d13a9c6ae327e59b86c7431c816eb151cfdd8fb4d5b7c7d8add13662f4683",
+		"Hero.astro": "391d10a9fc099b75b379cb7b6a3ca3beec0340fa6030198974601d4868aecaaa",
+		"PageFrame.astro": "a34c6d7bff72da7808182961fc0911d7bc5d2b5d623ea4f01c6ac02c60fdef6f",
 		"check.mjs": "c56ac4a54174f3c2b60ad082b6218a391cade1b929d4718cd631005f19c50007"
 	}
 }

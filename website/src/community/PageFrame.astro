@@ -1,23 +1,9 @@
 ---
-// Community look for Starlight (copied by ax-library's design/sync.mjs; do not edit here): Starlight's page
-// frame, plus the panel frame, the bottom tab bar with the site's sections and the footer line in the bottom
-// corners. What the site shows comes from its own src/community.config.mjs.
+// Community look for Starlight (copied by ax-library's design/sync.mjs; do not edit here): Starlight's page frame,
+// plus the panel frame that paints the black page around the rounded panel. No bottom tab bar, no corner notes: the
+// links are in the header, the legal line is in the footer (astro/Footer.astro).
 import Default from '@astrojs/starlight/components/PageFrame.astro';
-import site from '../community.config.mjs';
-
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const path = Astro.url.pathname.replace(/\/?$/, '/');
-const href = (h) => (/^[a-z]+:/i.test(h) ? h : base + h.replace(/^\//, ''));
-const active = (t) => (t.match ?? []).some((m) => (m === '/' ? path === base : path.startsWith(base + m.replace(/^\//, ''))));
-const tabs = site.tabs ?? [];
 ---
 
 <Default><slot name="header" slot="header" /><slot name="sidebar" slot="sidebar" /><slot /></Default>
 <div class="cl-frame" aria-hidden="true"></div>
-{site.note && <div class="notch cl bl"><div class="legal">{site.note}</div></div>}
-<nav class="notch cl br" aria-label="About this site"><div class="legal"><Fragment set:html={site.footer} /></div></nav>
-{tabs.length > 0 && (
-	<nav class="notch cl bc" aria-label="Sections">
-		<div class="seg">{tabs.map((t) => <a href={href(t.href)} class={active(t) ? 'on' : undefined} aria-current={active(t) ? 'page' : undefined}>{t.label}</a>)}</div>
-	</nav>
-)}

@@ -1,4 +1,4 @@
-/* Community look: a copy of ax-library's design folder (design/sync.mjs, source commit db30154).
+/* Community look: a copy of ax-library's design folder (design/sync.mjs, source commit b26a601).
    Do not edit: change the source and sync again. Primary colour: blue. */
 
 /* ==== tokens ==== */
@@ -73,56 +73,6 @@
   --accent: #0969da;
 }
 
-/* ==== notches ==== */
-/* Notches: controls sit in cut-outs of the panel corners (tr, tl, br, bl), the top middle (tc) and the bottom middle (bc, the bottom tab bar). */
-.notch { position: absolute; z-index: 5; display: flex; gap: 8px; padding: var(--gap); background: var(--bg); }
-.notch::before, .notch::after { content: ''; position: absolute; width: 14px; height: 14px; pointer-events: none; }
-.notch.tr { top: 0; right: 0; padding: var(--gap) var(--gap) var(--inset) var(--inset); border-bottom-left-radius: calc(18px + var(--inset)); }
-.notch.tr::before { top: var(--gap); left: -14px; background: radial-gradient(circle at 0 100%, transparent 13.5px, var(--bg) 14px); }
-.notch.tr::after { top: 100%; right: var(--gap); background: radial-gradient(circle at 0 100%, transparent 13.5px, var(--bg) 14px); }
-.notch.tl { top: 0; left: 0; padding: var(--gap) var(--inset) var(--inset) var(--gap); border-bottom-right-radius: calc(22px + var(--inset)); }
-.notch.tl::before { top: var(--gap); right: -14px; background: radial-gradient(circle at 100% 100%, transparent 13.5px, var(--bg) 14px); }
-.notch.tl::after { top: 100%; left: var(--gap); background: radial-gradient(circle at 100% 100%, transparent 13.5px, var(--bg) 14px); }
-.notch.br { bottom: 0; right: 0; padding: var(--inset) var(--gap) var(--gap) var(--inset); border-top-left-radius: calc(18px + var(--inset)); }
-.notch.br::before { bottom: var(--gap); left: -14px; background: radial-gradient(circle at 0 0, transparent 13.5px, var(--bg) 14px); }
-.notch.br::after { bottom: 100%; right: var(--gap); background: radial-gradient(circle at 0 0, transparent 13.5px, var(--bg) 14px); }
-.notch.bc { bottom: 0; left: 0; right: 0; margin: 0 auto; width: fit-content; padding: var(--inset) var(--inset) var(--gap); border-radius: calc(22px + var(--inset)) calc(22px + var(--inset)) 0 0; }
-.notch.bc::before { bottom: var(--gap); left: -14px; background: radial-gradient(circle at 0 0, transparent 13.5px, var(--bg) 14px); }
-.notch.tc { top: 0; left: 0; right: 0; margin: 0 auto; width: fit-content; padding: var(--gap) var(--inset) var(--inset); border-radius: 0 0 calc(18px + var(--inset)) calc(18px + var(--inset)); }
-.notch.tc::before { top: var(--gap); left: -14px; background: radial-gradient(circle at 0 100%, transparent 13.5px, var(--bg) 14px); }
-.notch.tc::after { top: var(--gap); right: -14px; background: radial-gradient(circle at 100% 100%, transparent 13.5px, var(--bg) 14px); }
-.notch.bc::after { bottom: var(--gap); right: -14px; background: radial-gradient(circle at 100% 0, transparent 13.5px, var(--bg) 14px); }
-/* The way back, top left on every page but the start pages. */
-.notch.tl { border-bottom-right-radius: calc(18px + var(--inset)); }
-.notch.tl .pill { height: 36px; min-width: 36px; border-radius: 18px; font-size: 13px; gap: 6px; }
-.notch.tl .pill svg { width: 18px; height: 18px; flex: none; }
-.notch.tl .pill.home { width: 36px; padding: 0; }
-.notch.tl .pill.back { padding: 0 14px 0 10px; max-width: 46vw; }
-.notch.tl .pill.back > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-@media (max-width: 560px) { .notch.tl .pill.back .pre { display: none; } .notch.tl .pill.back { max-width: 34vw; } }
-@media (max-width: 1160px) { .screen:has(.notch.tl) .panel > main { padding-top: 64px; } }
-
-/* ==== legal ==== */
-/* Footer line: the small legal links and notes in the bottom corner notches on wide screens, under the page on narrow ones. */
-/* The legal links sit in the bottom-right notch on wide screens, and under the page on narrow ones. */
-.legal { display: flex; align-items: center; height: 36px; padding: 0 14px; border-radius: 18px; background: var(--surface); font-size: 12px; color: var(--faint); white-space: pre; }
-.legal a { color: var(--sec); font-weight: 600; }
-.legal a:hover, .footlinks a:hover { color: var(--text); }
-.footlinks { display: none; }
-.footlinks a { color: var(--sec); font-weight: 600; }
-@media (max-width: 1000px) { .notch.br { display: none; } .footlinks { display: inline; } }
-/* The "not affiliated" line sits in a notch at the bottom-left on wide screens, and in the page footer otherwise. */
-.notch.bl { display: none; bottom: 0; left: 0; padding: var(--inset) var(--inset) var(--gap) var(--gap); border-top-right-radius: calc(18px + var(--inset)); }
-.notch.bl::before { bottom: var(--gap); right: -14px; background: radial-gradient(circle at 100% 0, transparent 13.5px, var(--bg) 14px); }
-.notch.bl::after { bottom: 100%; left: var(--gap); background: radial-gradient(circle at 100% 0, transparent 13.5px, var(--bg) 14px); }
-.notch.bl .legal { color: var(--faint); font-weight: 400; }
-@media (min-width: 1400px) { .notch.bl { display: block; } .foot .footnote { display: none; } }
-
-/* The two corner notes at the bottom are small: they are there to be found, not to be seen. */
-.notch.bl .legal, .notch.br .legal { height: 26px; padding: 0 10px; border-radius: 13px; font-size: 11px; }
-.notch.br { border-top-left-radius: calc(13px + var(--inset)); }
-.notch.bl { border-top-right-radius: calc(13px + var(--inset)); }
-
 /* ==== pills ==== */
 /* Pill buttons: .pill, .pill.primary (the primary colour), .pill.small, and a .count badge. */
 /* ---- Pills ---- */
@@ -141,39 +91,24 @@
 .pill.small.primary:hover { background: var(--fill-hover); }
 .count { margin-left: 8px; padding: 1px 7px; border-radius: 999px; background: var(--surface-hover); color: var(--sec); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
 
-/* ==== seg ==== */
-/* Segmented control: the bottom tab bar (a .seg in .notch.bc) and radio groups in forms. */
-.seg .count { background: var(--fill); color: var(--on-fill); }
-/* ---- Segmented control: links (the sections), or radio buttons and checkboxes in forms ---- */
-.seg { display: flex; height: 44px; box-sizing: border-box; padding: 3px; border-radius: 22px; background: var(--surface); font-size: 14px; font-weight: 600; }
-.seg > a, .seg > label, .seg > button {
-  position: relative; display: flex; align-items: center; justify-content: center; min-width: 92px; box-sizing: border-box; padding: 0 20px; border-radius: 19px;
-  color: var(--text); cursor: pointer; white-space: nowrap; transition: background 0.2s, color 0.2s;
-}
-.seg input { position: absolute; opacity: 0; pointer-events: none; }
-.seg > .on, .seg > label:has(input:checked) { background: var(--on-bg); color: var(--on-fg); }
-.seg > label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 1px; }
-.seg.mini { height: 38px; padding: 2px; border-radius: 19px; font-size: 13px; background: var(--field); }
-.seg.mini > label { min-width: 0; padding: 0 14px; border-radius: 17px; }
-.seg.mini.wrap { height: auto; flex-wrap: wrap; justify-content: flex-end; }
-.seg.mini.wrap > label { height: 34px; }
-@media (max-width: 560px) {
-  .seg > a { min-width: 0; padding: 0 15px; }
-}
-
-/* ==== tags ==== */
-/* Tags: small rounded labels; .tag.hot in the primary colour. */
-.tag { display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 11px; border-radius: 13px; background: var(--surface); color: var(--sec); font-size: 12px; font-weight: 600; white-space: nowrap; }
-.tag::first-letter { text-transform: uppercase; }
-a.tag:hover { color: var(--text); }
-.tag.hot { background: var(--fill); color: var(--on-fill); }
-.tag svg { width: 13px; height: 13px; }
-
 /* ==== starlight ==== */
-/* Starlight (oadm.app, MSCP): Starlight's colours taken from the tokens, and its header, sidebar and content
-   drawn as the community look: a black page, the content on one rounded panel, the sidebar as strips, the
-   sections in a bottom tab bar and the footer line in the bottom corners (astro/PageFrame.astro). */
+/* Starlight (oadm.app, MSCP): the catalogue look of the blickholm.com family, built on acapkit's rules. A black
+   page with one rounded panel, three notches cut into its top edge (astro/Header.astro), flat low-contrast faces,
+   strips whose pocket keeps the height of one line, light and dark with one stored choice. No bottom tab bar. */
 :root {
+  /* Inter, as on blickholm.com (the site loads @fontsource-variable/inter); the system font until it is there. */
+  --font: 'Inter Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  /* acapkit's motion: transform and opacity, three durations, three curves. */
+  --t1: 120ms; --t2: 200ms; --t3: 320ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1); --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --pr: 22px;
+  /* Faces of cards and strips: acapkit's faint (default) contrast step, a little off the panel. */
+  --face: #0e0e10; --face-hover: #151517; --chip: #1c1c1e; --chip-hover: #2c2c2e;
+  /* blickholm.com's text greys and hairlines. */
+  --bh-text: #c9c6d4; --bh-text-2: #8e8b9c; --bh-line: rgba(255, 255, 255, 0.08); --bh-line-strong: rgba(255, 255, 255, 0.16);
+  --foot: #060607;
+  --logo-filter: brightness(0) invert(1);
+
   --sl-font: var(--font);
   --sl-font-mono: var(--mono);
   --sl-color-black: var(--bg);
@@ -183,7 +118,7 @@ a.tag:hover { color: var(--text); }
   --sl-color-gray-3: var(--sec);
   --sl-color-gray-4: var(--faint);
   --sl-color-gray-5: var(--sep);
-  --sl-color-gray-6: var(--group);
+  --sl-color-gray-6: var(--face);
   --sl-color-accent: var(--fill);
   --sl-color-accent-high: var(--accent);
   --sl-color-accent-low: color-mix(in srgb, var(--fill) 22%, var(--panel));
@@ -192,161 +127,272 @@ a.tag:hover { color: var(--text); }
   --sl-color-bg: var(--panel);
   --sl-color-bg-nav: var(--bg);
   --sl-color-bg-sidebar: var(--bg);
-  --sl-color-bg-inline-code: var(--group);
+  --sl-color-bg-inline-code: var(--face-hover);
   --sl-color-hairline: var(--sep);
   --sl-color-hairline-light: var(--sep);
   --sl-color-hairline-shade: var(--bg);
   /* Where the panel starts on the left: after the sidebar on a wide screen, else one gap in. */
   --cl-left: var(--gap);
+  /* The header: 32px pills in notches one gap below the top (blickholm.com's comfortable density). */
+  --sl-nav-height: calc(var(--gap) + 32px + var(--inset));
+  --sl-menu-button-size: 32px;
 }
 :root[data-theme='light'] {
+  --face: #fff; --face-hover: #fafafc; --chip: #ececf0; --chip-hover: #e2e2e7;
+  --bh-text: #3a3a40; --bh-text-2: #636368; --bh-line: rgba(0, 0, 0, 0.08); --bh-line-strong: rgba(0, 0, 0, 0.18);
+  --foot: #ececf0;
+  --logo-filter: brightness(0);
   --sl-color-gray-1: #1c1c1e;
   --sl-color-gray-2: #3a3a3e;
   --sl-color-gray-3: var(--sec);
   --sl-color-gray-4: var(--faint);
   --sl-color-gray-5: var(--sep);
-  --sl-color-gray-6: var(--group);
+  --sl-color-gray-6: var(--face);
   --sl-color-gray-7: var(--panel);
   --sl-color-text: #2c2c30;
   --sl-color-bg-nav: var(--bg);
   --sl-color-bg-sidebar: var(--bg);
+  --sl-color-bg-inline-code: var(--chip);
+  --sl-color-accent-low: color-mix(in srgb, var(--fill) 14%, var(--panel));
 }
 @media (min-width: 50rem) {
   :root[data-has-sidebar] { --cl-left: var(--sl-sidebar-width); }
 }
 ::selection { background: var(--selection); }
-body { letter-spacing: -0.01em; -webkit-font-smoothing: antialiased; }
+html { background: var(--panel); }
+body { letter-spacing: -0.01em; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+/* While the theme changes, colours fade with acapkit's motion tokens (astro/Header.astro sets the class). */
+:root.cl-theming *, :root.cl-theming *::before, :root.cl-theming *::after {
+  transition: background-color var(--t2) var(--ease), color var(--t2) var(--ease), border-color var(--t2) var(--ease) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
 
-/* The panel: a fixed frame paints the black page around one rounded rectangle; the page scrolls inside it. */
+/* ---- The panel: a fixed frame paints the black page around one rounded rectangle; the page scrolls inside. ---- */
 .cl-frame {
   position: fixed; z-index: 4; inset: var(--gap) var(--gap) var(--gap) var(--cl-left);
-  border-radius: var(--r); box-shadow: 0 0 0 100vmax var(--bg); pointer-events: none;
+  border-radius: var(--pr); box-shadow: 0 0 0 100vmax var(--bg); pointer-events: none;
 }
-.main-frame { padding-bottom: calc(var(--gap) + 76px); }
-.notch.cl { position: fixed; z-index: 6; }
-.notch.cl.bl { left: var(--cl-left); }
-.notch.cl.bl, .notch.cl.br { bottom: 0; }
-.notch.cl.bc { left: var(--cl-left); right: 0; }
-.notch.cl .seg a { text-decoration: none; }
-.notch.cl .legal a { text-decoration: none; }
-/* The bottom-left note may run over two lines (a line break in the site's note). */
-.notch.cl.bl .legal { height: auto; min-height: 26px; padding-block: 5px; line-height: 1.4; }
-.notch.cl.bc .seg > a:not(.on):hover { background: var(--surface-hover); }
-/* Under the page, the footer line for narrow screens (the corner notches are hidden there). */
-.cl-foot { margin-top: 2.5rem; text-align: center; font-size: 12px; line-height: 1.9; color: var(--faint); }
-.cl-foot a { color: var(--sec); font-weight: 600; text-decoration: none; }
-.cl-foot a:hover { color: var(--text); }
-@media (min-width: 1001px) { .cl-foot .footlinks { display: none; } }
-@media (min-width: 1400px) { .cl-foot .footnote { display: none; } }
-@media (max-width: 1000px) { .cl-foot .footlinks { display: block; } }
+.main-frame { padding-bottom: var(--gap); }
+/* Fixed parts of a page may rise above the frame. */
+.main-pane { isolation: auto; }
+:root:not([data-has-sidebar]) .main-frame { padding-inline: var(--gap); }
+@media (max-width: 49.99rem) { .main-frame { padding-inline: var(--gap); } }
 
-/* Header: as on blickholm.com, three notches cut into the top of the panel (astro/Header.astro): the logo and
-   name top left, the main links in the middle, search and the social icons top right. 36px pills, the panel one gap
-   below the top; the page scrolls under the header between the notches. */
-:root { --sl-nav-height: calc(var(--gap) + 36px + var(--inset)); --sl-menu-button-size: 36px; }
+/* ---- Notches: the page colour cut into the top edge of the panel, with inverted corners. ---- */
+.cl-notch { position: fixed; z-index: 1; top: var(--gap); display: flex; align-items: center; gap: 5px; background: var(--bg); pointer-events: auto; font-size: 15px; line-height: 1.3; }
+.cl-notch::before, .cl-notch::after { content: ''; position: absolute; width: 14px; height: 14px; pointer-events: none; }
+.cl-notch.tl { left: var(--gap); padding: 0 var(--inset) var(--inset) 0; border-bottom-right-radius: calc(16px + var(--inset)); }
+.cl-notch.tl::before { top: 0; right: -14px; background: radial-gradient(circle at 100% 100%, transparent 13.5px, var(--bg) 14px); }
+.cl-notch.tl::after { top: 100%; left: 0; background: radial-gradient(circle at 100% 100%, transparent 13.5px, var(--bg) 14px); }
+.cl-notch.tr { right: var(--gap); padding: 0 0 var(--inset) var(--inset); border-bottom-left-radius: calc(16px + var(--inset)); }
+.cl-notch.tr::before { top: 0; left: -14px; background: radial-gradient(circle at 0 100%, transparent 13.5px, var(--bg) 14px); }
+.cl-notch.tr::after { top: 100%; right: 0; background: radial-gradient(circle at 0 100%, transparent 13.5px, var(--bg) 14px); }
+.cl-notch.tc { left: var(--cl-left); right: var(--gap); margin: 0 auto; width: fit-content; padding: 0 var(--inset) var(--inset); border-radius: 0 0 calc(16px + var(--inset)) calc(16px + var(--inset)); }
+.cl-notch.tc::before { top: 0; left: -14px; background: radial-gradient(circle at 0 100%, transparent 13.5px, var(--bg) 14px); }
+.cl-notch.tc::after { top: 0; right: -14px; background: radial-gradient(circle at 100% 100%, transparent 13.5px, var(--bg) 14px); }
+/* Black above the notches, so nothing shows between the page's top edge and the frame. */
 .page > .header { padding: 0; border: 0; background: none; pointer-events: none; }
-.notch.cl-top { position: fixed; z-index: 1; gap: 5px; align-items: center; pointer-events: auto; font-size: 14px; }
+
+/* Header pills: plain text, the current link in a grey pill, Download in the primary colour. */
+.cl-head .pill { height: 32px; min-width: 32px; padding: 0 14px; border-radius: 16px; background: none; color: var(--sec); font-size: 14px; font-weight: 500; text-decoration: none; }
+.cl-head .pill:hover, .cl-head .pill[aria-current='page'] { background: var(--surface); color: var(--text); }
+.cl-head .pill.cl-dl { color: var(--accent); }
+.cl-head .pill.icon { width: 32px; padding: 0; border: 0; cursor: pointer; }
+.cl-head .pill svg { width: 18px; height: 18px; }
 .cl-brand .site-title {
-  height: 36px; padding: 0 14px 0 10px; border-radius: 18px; gap: 10px; color: var(--text);
-  font-size: 15px; font-weight: 600; letter-spacing: -0.02em; transition: background 0.15s;
+  height: 32px; padding: 0 14px 0 8px; border-radius: 16px; gap: 9px; color: var(--text);
+  font-size: 15.5px; font-weight: 650; letter-spacing: -0.02em; transition: background var(--t1) var(--ease); text-decoration: none;
 }
 .cl-brand .site-title:hover { background: var(--surface); }
 .cl-brand .site-title img { height: 22px; width: auto; }
-.cl-links .pill { padding: 0 14px; background: none; color: var(--sec); font-size: 14px; font-weight: 500; text-decoration: none; }
-.cl-links .pill:hover, .cl-links .pill[aria-current='page'] { background: var(--surface); color: var(--text); }
-.cl-actions .social-icons { display: flex; gap: 5px; }
-.cl-actions .social-icons::after { display: none; }
-.social-icons a { display: inline-grid; place-items: center; width: 36px; height: 36px; margin: 0; padding: 0; border-radius: 18px; background: none; color: var(--sec); transition: background 0.15s, color 0.15s; }
-.social-icons a:hover { background: var(--surface); color: var(--text); opacity: 1; }
-.social-icons a svg { width: 18px; height: 18px; }
+/* The theme switch: a sun on the dark side, a moon on the light side, turning in with acapkit's spring. */
+.cl-theme { position: relative; }
+.cl-theme svg { transition: transform var(--t3) var(--ease-spring), opacity var(--t2) var(--ease); }
+.cl-theme .moon { position: absolute; }
+:root:not([data-theme='light']) .cl-theme .moon, :root[data-theme='light'] .cl-theme .sun { opacity: 0; transform: rotate(-90deg) scale(0.5); }
+/* Search (docs pages only) as a grey pill in the right notch. */
 site-search button[data-open-modal] {
-  height: 36px; border: 0; border-radius: 18px; background: var(--surface); color: var(--sec); padding-inline: 14px 10px; font-size: 14px;
+  height: 32px; border: 0; border-radius: 16px; background: var(--surface); color: var(--sec); padding-inline: 12px 8px; font-size: 14px;
 }
 site-search button[data-open-modal]:hover { background: var(--surface-hover); color: var(--text); }
 site-search kbd { border-radius: 8px; background: var(--bg); border: 0; }
-@media (min-width: 50rem) { site-search button[data-open-modal] { width: 220px; } }
+@media (min-width: 50rem) { site-search button[data-open-modal] { width: 200px; } }
+/* Beside a sidebar the panel is narrower: search folds to its icon so the middle links keep their room, and the
+   links fold away where they would still meet the right notch. */
+@media (max-width: 1699px) {
+  site-search button[data-open-modal] { width: 32px !important; justify-content: center; padding: 0; }
+  site-search button[data-open-modal] > :not(svg) { display: none !important; }
+}
+@media (max-width: 1279px) { :root[data-has-sidebar] .cl-notch.tc { display: none; } }
 @media (max-width: 49.99rem) {
-  site-search button[data-open-modal] { width: 36px; justify-content: center; padding: 0; font-size: 18px; }
-  .cl-actions .social-icons { display: none; }
+  site-search button[data-open-modal] { width: 32px; justify-content: center; padding: 0; font-size: 16px; }
   /* The sidebar's menu button sits at the end of the right notch. */
-  :root[data-has-sidebar] .cl-actions { padding-right: calc(var(--gap) + 36px + 5px); }
+  :root[data-has-sidebar] .cl-notch.tr { padding-right: calc(32px + 5px); }
 }
 .sl-menu-button {
-  top: var(--gap); inset-inline-end: var(--gap); width: 36px; height: 36px; padding: 9px;
-  border: 0; border-radius: 18px; background: var(--surface); color: var(--text); box-shadow: none;
+  top: var(--gap); inset-inline-end: var(--gap); width: 32px; height: 32px; padding: 7px;
+  border: 0; border-radius: 16px; background: var(--surface); color: var(--text); box-shadow: none;
 }
 /* Beside a sidebar the logo stands on the black page: no rounded cut there. */
-@media (min-width: 50rem) { :root[data-has-sidebar] .cl-brand::before, :root[data-has-sidebar] .cl-brand::after { display: none; } }
-/* The links fold away before they meet the logo or the search. */
-@media (max-width: 1239px) { .cl-links { display: none; } }
+@media (min-width: 50rem) { :root[data-has-sidebar] .cl-notch.tl::before, :root[data-has-sidebar] .cl-notch.tl::after { display: none; } }
+/* The links fold away before they meet the logo or the actions; the logo and the actions then join into one bar,
+   like blickholm.com on a phone, so no empty middle notch is left. */
+@media (max-width: 1080px) {
+  .cl-notch.tc, .cl-head .cl-wide { display: none; }
+  :root:not([data-has-sidebar]) .cl-notch.tr { left: var(--gap); justify-content: flex-end; border-bottom-left-radius: 0; }
+  :root:not([data-has-sidebar]) .cl-notch.tl { z-index: 2; }
+  :root:not([data-has-sidebar]) .cl-notch.tl::before, :root:not([data-has-sidebar]) .cl-notch.tr::before { display: none; }
+}
+@media (max-width: 49.99rem) {
+  :root[data-has-sidebar] .cl-notch.tr { left: var(--gap); justify-content: flex-end; border-bottom-left-radius: 0; }
+  :root[data-has-sidebar] .cl-notch.tl { z-index: 2; }
+  :root[data-has-sidebar] .cl-notch.tl::before, :root[data-has-sidebar] .cl-notch.tr::before { display: none; }
+}
 
-/* The two support buttons under a start page's main buttons (astro/SupportButtons.astro). */
-.cl-support { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; scroll-margin-top: calc(var(--sl-nav-height) + 2rem); }
-.cl-support .pill { gap: 7px; padding: 0 15px 0 12px; background: var(--surface); color: var(--sec); text-decoration: none; }
-.cl-support .pill:hover { background: var(--surface-hover); color: var(--text); }
-.cl-support svg { width: 16px; height: 16px; flex: none; }
-.cl-support svg.mark { width: 12px; }
-
-/* Sidebar: on the black page; groups and pages as rounded strips, the current page in the primary colour. */
+/* ---- Sidebar: on the black page; groups and pages as rounded strips, the current page in the primary colour. ---- */
 .sidebar-pane { border-inline-end: 0 !important; scrollbar-width: thin; scrollbar-color: var(--surface) transparent; }
 .sidebar-content { padding-top: var(--gap); }
 .sidebar-content ul.top-level > li { margin-top: 4px; }
-.sidebar-content summary, .sidebar-content a {
-  border-radius: 12px; transition: background 0.15s, color 0.15s;
-}
-.sidebar-content ul.top-level > li > details > summary, .sidebar-content ul.top-level > li > a {
-  padding: 9px 14px; background: var(--strip);
-}
-.sidebar-content ul.top-level > li > details > summary:hover, .sidebar-content ul.top-level > li > a:hover { background: var(--strip-hover); }
+.sidebar-content summary, .sidebar-content a { border-radius: 12px; transition: background var(--t1) var(--ease), color var(--t1) var(--ease); }
+.sidebar-content ul.top-level > li > details > summary, .sidebar-content ul.top-level > li > a { padding: 9px 14px; background: var(--face); }
+.sidebar-content ul.top-level > li > details > summary:hover, .sidebar-content ul.top-level > li > a:hover { background: var(--face-hover); }
 .sidebar-content .group-label .large { font-size: 15px; font-weight: 600; color: var(--text); }
 .sidebar-content ul ul { margin-top: 4px; border-inline-start: 0 !important; margin-inline-start: 0; padding-inline-start: 6px; }
 .sidebar-content ul ul a { padding: 6px 14px; font-size: 14px; color: var(--sec); }
-.sidebar-content ul ul a:hover { background: var(--group); color: var(--text); }
-.sidebar-content a[aria-current='page'], .sidebar-content a[aria-current='page']:hover {
-  background: var(--fill); color: var(--on-fill) !important; font-weight: 600;
-}
+.sidebar-content ul ul a:hover { background: var(--face-hover); color: var(--text); }
+.sidebar-content a[aria-current='page'], .sidebar-content a[aria-current='page']:hover { background: var(--fill); color: var(--on-fill) !important; font-weight: 600; }
+:root[data-theme='light'] .sidebar-content ul.top-level > li > details > summary, :root[data-theme='light'] .sidebar-content ul.top-level > li > a { background: var(--panel); }
 
-/* Content: the title and headings as on ax-library.com; asides, cards and code as rounded surfaces. */
+/* ---- Content: bold left-aligned titles, flat faces for asides, cards and code. No uppercase labels. ---- */
 .content-panel { border-top: 0 !important; }
 .content-panel + .content-panel { border-top: 1px solid var(--sep) !important; }
-h1#_top { font-weight: 700; letter-spacing: -0.02em; }
-.sl-markdown-content :is(h2, h3, h4) { font-weight: 700; letter-spacing: -0.015em; }
+h1#_top { font-weight: 650; letter-spacing: -0.035em; }
+.sl-markdown-content :is(h2, h3, h4) { font-weight: 650; letter-spacing: -0.02em; }
 .sl-markdown-content a:not(.not-content *, [class]) { color: var(--accent); text-underline-offset: 3px; }
 .sl-markdown-content a:not(.not-content *, [class]):hover { color: var(--text); }
-.starlight-aside { border: 0; border-radius: var(--r); background: var(--group); box-shadow: inset 3px 0 0 var(--sl-color-asides-border); }
+.starlight-aside { border: 0; border-radius: var(--r); background: var(--face); box-shadow: inset 3px 0 0 var(--sl-color-asides-border); }
 .sl-link-card, .card.sl-flex {
-  border: 0 !important; border-radius: var(--r) !important; background: var(--group) !important; box-shadow: none !important;
-  transition: background 0.15s;
+  border: 0 !important; border-radius: var(--pr) !important; background: var(--face) !important; box-shadow: none !important;
+  transition: background var(--t1) var(--ease);
 }
-.sl-link-card:hover { background: var(--group-hover) !important; }
-.pagination-links a { border: 0; border-radius: var(--r); background: var(--group); box-shadow: none; transition: background 0.15s; }
-.pagination-links a:hover { background: var(--group-hover); }
+.sl-link-card:hover { background: var(--face-hover) !important; }
+.card .icon { color: var(--accent); }
+.pagination-links a { border: 0; border-radius: var(--r); background: var(--face); box-shadow: none; }
+.pagination-links a:hover { background: var(--face-hover); }
 .expressive-code .frame { border-radius: var(--r); }
 .sl-markdown-content :not(pre) > code { border-radius: 6px; }
 .right-sidebar { border-inline-start: 0 !important; }
 .right-sidebar a[aria-current='true'] { color: var(--accent); }
+.right-sidebar h2 { text-transform: none; letter-spacing: -0.01em; }
 mobile-starlight-toc nav { border-bottom: 0; background: var(--panel); }
 .sl-markdown-content table { border-radius: var(--r); }
-.hero .action.primary, a.sl-link-button.primary {
-  border: 0; border-radius: 22px; background: var(--fill); color: var(--on-fill);
-}
+.sl-markdown-content :is(th, td) { border-color: var(--sep); }
+.sl-badge { border: 0; border-radius: 13px; background: var(--chip); color: var(--text); text-transform: none; }
+.hero .action.primary, a.sl-link-button.primary { border: 0; border-radius: 22px; background: var(--fill); color: var(--on-fill); }
 .hero .action.secondary, a.sl-link-button.secondary { border: 0; border-radius: 22px; background: var(--surface); color: var(--text); }
 dialog[aria-label] { border-radius: calc(var(--r) + 6px); }
-/* Fixed parts of a page (a landing page's own) may rise above the frame. */
-.main-pane { isolation: auto; }
-/* The bottom-left note needs a wide screen beside the tab bar; below that it is under the page. */
-@media (max-width: 1699px) {
-  .notch.cl.bl { display: none; }
-  .cl-foot .footnote { display: inline; }
-}
-/* Below 1300px the bottom-right note would meet the tab bar: it moves under the page. */
-@media (max-width: 1299px) {
-  .notch.cl.br { display: none; }
-  .cl-foot .footlinks { display: block; }
-}
-/* The page keeps clear of the frame on the sides where Starlight puts no sidebar. */
-:root:not([data-has-sidebar]) .main-frame { padding-inline: var(--gap); }
-@media (max-width: 49.99rem) { .main-frame { padding-inline: var(--gap); } }
-/* The table of contents scrolls on its own: its last entries also clear the tab bar and the corner notes. Only
-   beside the page: on narrower screens the column is empty and would push the page down. */
-@media (min-width: 72rem) { .right-sidebar { padding-bottom: calc(var(--gap) + 76px); } }
+
+/* ==== landing ==== */
+/* The start page of oadm.app and MSCP (astro/Hero.astro, astro/Catalog.astro, astro/Footer.astro) and the strips any
+   page may use: the catalogue variant of the blickholm.com family. Flat faces, no gradients, no dots beside words. */
+
+/* The start page fills the panel; its parts bring their own container. */
+:root[data-has-hero] .content-panel { padding: 0; }
+:root[data-has-hero] .content-panel .sl-container { max-width: none; margin: 0; }
+:root[data-has-hero] .main-frame { padding-top: 0; }
+.cl-container { max-width: 1200px; margin-inline: auto; padding-inline: 24px; }
+@media (max-width: 560px) { .cl-container { padding-inline: 20px; } }
+.cl-landing, .cl-landing * { box-sizing: border-box; }
+.cl-landing :is(h1, h2, h3, p) { margin: 0; }
+.cl-landing a { text-decoration: none; }
+
+/* ---- Head: the dotted grid, a bold left-aligned title, a grey lead, one row of buttons, the numbers. ---- */
+.cl-hero { position: relative; overflow: hidden; padding: 200px 0 64px; }
+@media (max-width: 600px) { .cl-hero { padding: 150px 0 48px; } }
+.cl-hero .cl-container { position: relative; }
+.cl-dots { position: absolute; inset: 0; pointer-events: none; mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.45) 0%, #000 55%), linear-gradient(180deg, transparent 0%, #000 20%, #000 80%, transparent 100%); mask-composite: intersect; -webkit-mask-composite: source-in; }
+.cl-dots canvas { display: block; width: 100%; height: 100%; }
+.cl-title { max-width: 900px; margin-bottom: 18px !important; font-size: clamp(2.2rem, 4.6vw, 3.6rem); font-weight: 650; letter-spacing: -0.035em; line-height: 1.04; color: var(--text); }
+.cl-lead { max-width: 640px; margin-bottom: 28px !important; font-size: 1.1rem; line-height: 1.6; color: var(--bh-text); }
+
+/* One row of buttons: Download in the primary colour, then Community Support and Enterprise Support. */
+.cl-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.cl-actions .pill { gap: 8px; color: var(--text); text-decoration: none; border: 0; font: inherit; font-weight: 600; cursor: pointer; transition: background var(--t1) var(--ease), transform var(--t1) var(--ease-spring); }
+.cl-actions .pill.primary { color: var(--on-fill); }
+.cl-actions .pill svg { width: 20px; height: 20px; flex: none; }
+.cl-actions .pill svg.mark { width: 13px; height: 18px; }
+.cl-landing .cl-stats { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 28px; font-size: 0.92rem; color: var(--bh-text-2); }
+.cl-stats b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.cl-stats .sep { width: 1px; height: 13px; background: var(--bh-line-strong); }
+
+/* ---- Sections: a disc with the section's icon, its name, one sentence, then its entries as strips. ---- */
+.cl-section { padding-block: 28px; }
+.cl-section-head { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+.cl-section-head h2 { font-size: 1.45rem; font-weight: 650; letter-spacing: -0.02em; line-height: 1.2; color: var(--text); }
+.cl-section-head .cl-go { width: 40px; height: 40px; background: var(--face); color: var(--accent); }
+.cl-section-text { margin: 0 0 18px !important; font-size: 0.95rem; color: var(--bh-text-2); }
+
+/* ---- Strips (acapkit rows): a face that grows with its text; the pocket at its end keeps the height and the corner
+   of one line at the top edge, the title sits on the pocket's line and the text runs on below. ---- */
+.cl-rows { --row: 64px; display: flex; flex-direction: column; gap: 4px; font-size: 15px; line-height: 1.35; letter-spacing: -0.01em; }
+.cl-rows.two { display: grid; grid-template-columns: 1fr 1fr; }
+@media (max-width: 900px) { .cl-rows.two { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .cl-rows { --row: 56px; } }
+.cl-row { position: relative; min-height: var(--row); display: flex; align-items: center; gap: 16px; padding: 0 0 0 16px; border-radius: var(--pr); overflow: hidden; background: var(--face); color: var(--text); text-decoration: none; transition: background var(--t1) var(--ease); }
+a.cl-row:hover { background: var(--face-hover); }
+.cl-row .grow { flex: 1; min-width: 0; align-self: flex-start; padding: calc((var(--row) - 1.42rem) / 2) 0 14px; }
+.cl-row .grow:not(:has(.sub)) { align-self: center; padding-block: 0; }
+.cl-row .title { display: block; font-size: 1.05rem; font-weight: 600; color: var(--text); }
+.cl-row .sub { display: block; max-width: 78ch; margin-top: 3px; font-size: 0.9rem; color: var(--bh-text-2); }
+.cl-cut { flex: none; align-self: flex-start; height: var(--row); display: flex; align-items: center; padding: 0 0 0 9px; border-radius: calc(var(--row) / 2) 0 0 calc(var(--row) / 2); background: var(--panel); }
+.cl-cut.start { order: -1; margin-left: -16px; padding: 0 9px 0 0; border-radius: 0 calc(var(--row) / 2) calc(var(--row) / 2) 0; }
+.cl-go { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: var(--field); color: var(--sec); transition: background var(--t1) var(--ease), color var(--t1) var(--ease); }
+.cl-go svg { width: 22px; height: 22px; transition: transform var(--t2) var(--ease-out); }
+.cl-go.accent { color: var(--accent); }
+@media (max-width: 560px) { .cl-go { width: 40px; height: 40px; } }
+a.cl-row:hover .cl-cut .cl-go { background: var(--chip-hover); color: var(--text); }
+a.cl-row:hover .cl-cut:not(.start) .cl-go svg { transform: translateX(3px); }
+
+/* ---- The closing band: the downloads, the requirements, the same row of buttons. ---- */
+.cl-closing { padding: 28px 0 140px; }
+@media (max-width: 600px) { .cl-closing { padding-bottom: 96px; } }
+.cl-band { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding: 26px 28px; border-radius: var(--pr); background: var(--face); }
+@media (max-width: 560px) { .cl-band { padding: 22px 20px; } }
+.cl-band-title { margin-bottom: 6px !important; font-size: 1.15rem; font-weight: 650; color: var(--text); }
+.cl-band-text { font-size: 0.92rem; color: var(--bh-text-2); }
+/* On the light side the band is white like the pills: they take the grey of a chip there. */
+:root[data-theme='light'] .cl-band .pill:not(.primary) { background: var(--chip); }
+:root[data-theme='light'] .cl-band .pill:not(.primary):hover { background: var(--chip-hover); }
+
+/* ---- Footer (blickholm.com's): columns, then the brand row, the legal row and the trademark line. ---- */
+.cl-footer { margin-top: 0; border-top: 1px solid var(--bh-line); font-size: 15px; line-height: 1.5; }
+.cl-footer ul { list-style: none; margin: 0; padding: 0; }
+.cl-footer li { margin: 0 0 12px; }
+.cl-footer a { text-decoration: none; }
+.cl-footer .cl-top { padding-block: 72px; }
+.cl-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 180px)); gap: 40px; }
+@media (max-width: 760px) { .cl-cols { grid-template-columns: repeat(2, 1fr); } }
+.cl-col-title { margin-bottom: 16px; font-size: 0.9rem; font-weight: 600; color: var(--text); }
+.cl-flink { color: var(--bh-text-2); font-size: 0.9rem; transition: color var(--t1) var(--ease); }
+.cl-flink:hover { color: var(--text); }
+.cl-bottom { padding-top: 40px; border-top: 1px solid var(--bh-line); background: var(--foot); }
+.cl-footer.compact .cl-bottom { padding-top: 0; border-top: 0; background: none; }
+.cl-brand-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; padding-bottom: 32px; }
+.cl-brand-name { display: inline-flex; align-items: center; gap: 10px; font-weight: 650; font-size: 1.08rem; letter-spacing: -0.03em; color: var(--text); }
+.cl-brand-name img { width: 26px; height: 26px; }
+.cl-about { max-width: 380px; margin: 16px 0 0 !important; line-height: 1.6; font-size: 0.95rem; color: var(--bh-text-2); }
+.cl-links { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
+.cl-links .cl-flink { display: inline-flex; align-items: center; gap: 8px; }
+.cl-links svg { width: 18px; height: 18px; }
+.cl-legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding: 18px 0 28px; border-top: 1px solid var(--bh-line); font-size: 0.875rem; }
+.cl-footer.compact .cl-legal { border-top: 0; padding-top: 0; }
+.cl-legal .small { font-size: 0.8rem; }
+.cl-powered { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; color: var(--bh-text-2); }
+.cl-powered svg { width: 11px; height: 16px; color: var(--text); }
+.cl-tm { max-width: 900px; margin: 0 !important; padding-bottom: 36px; font-size: 0.72rem; line-height: 1.6; color: var(--bh-text-2); }
+/* Under a docs page: the compact footer only, in the content column. */
+.cl-footer.compact { margin-top: 3rem; padding-top: 1.5rem; }
+.cl-footer.compact .cl-container { max-width: none; padding-inline: 0; }
+.cl-footer.compact .cl-tm { padding-bottom: 0; }

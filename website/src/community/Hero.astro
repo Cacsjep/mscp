@@ -1,0 +1,187 @@
+---
+// Community look for Starlight (copied by ax-library's design/sync.mjs; do not edit here): the head of the start page
+// (Starlight's Hero). The dotted grid, the page's hero title and tagline as a bold title and a grey lead, the one row
+// of buttons and a line of numbers from GitHub: release downloads over every release, the latest version, stars and
+// the licence. The numbers of src/community.config.mjs ("stats") show first; the browser reads GitHub's and keeps them
+// for an hour.
+import Actions from './Actions.astro';
+import site from '../community.config.mjs';
+
+const data = Astro.locals.starlightRoute.entry.data;
+const title = data.hero?.title ?? data.title;
+const tagline = data.hero?.tagline;
+const stats = site.stats ?? { total: 0, version: '', stars: 0 };
+const fmt = (n) => n.toLocaleString('en-US');
+const plus = (n) => (n >= 1000 ? `${fmt(Math.floor(n / 100) * 100)}+` : fmt(n));
+---
+
+<section class="cl-hero cl-landing not-content" data-cl-repo={site.repo} data-cl-stats={JSON.stringify(stats)}>
+	<div class="cl-dots" aria-hidden="true"><canvas></canvas></div>
+	<div class="cl-container">
+		<h1 class="cl-title" id="_top" set:html={title} />
+		{tagline && <p class="cl-lead" set:html={tagline} />}
+		<Actions anchor />
+		<p class="cl-stats">
+			<span><b data-stat="total" data-fmt="plus">{plus(stats.total)}</b> downloads</span>
+			<span class="sep"></span>
+			<span>version <b data-stat="version">{stats.version}</b></span>
+			<span class="sep"></span>
+			<span><b data-stat="stars">{fmt(stats.stars)}</b> stars</span>
+			{site.license && <span class="sep"></span><span>{site.license}</span>}
+		</p>
+	</div>
+</section>
+
+<script>
+	const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const head = document.querySelector<HTMLElement>('[data-cl-repo]');
+
+	// Numbers: every release's asset downloads, the latest release (not a pre-release), stars. Cached for an hour.
+	type Stats = { total: number; version: string; stars: number; t?: number };
+	const fmt = (n: number) => n.toLocaleString('en-US');
+	const plus = (n: number) => (n >= 1000 ? `${fmt(Math.floor(n / 100) * 100)}+` : fmt(n));
+	const show = (s: Stats, animate: boolean) => {
+		document.querySelectorAll<HTMLElement>('[data-stat]').forEach((el) => {
+			const key = el.dataset.stat as keyof Stats;
+			const value = s[key];
+			if (value == null) return;
+			if (typeof value === 'string') {
+				el.textContent = value;
+				return;
+			}
+			const f = el.dataset.fmt === 'plus' ? plus : fmt;
+			if (!animate || reduce || value < 10) {
+				el.textContent = f(value);
+				return;
+			}
+			const t0 = performance.now();
+			const step = (now: number) => {
+				const p = Math.min(1, (now - t0) / 900);
+				el.textContent = f(Math.round(value * (1 - Math.pow(1 - p, 3))));
+				if (p < 1) requestAnimationFrame(step);
+			};
+			requestAnimationFrame(step);
+		});
+	};
+	if (head?.dataset.clRepo) {
+		const repo = head.dataset.clRepo;
+		const key = `cl-stats-v1-${repo}`;
+		const get = (url: string) =>
+			fetch(url, { headers: { Accept: 'application/vnd.github+json' } }).then((r) => {
+				if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
+				return r.json();
+			});
+		let cached: Stats | null = null;
+		try {
+			cached = JSON.parse(localStorage.getItem(key) ?? 'null');
+		} catch {}
+		if (cached && cached.t && Date.now() - cached.t < 3600000) show(cached, false);
+		else {
+			const releases: { draft: boolean; prerelease: boolean; tag_name: string; assets?: { download_count?: number }[] }[] = [];
+			const page = (n: number): Promise<void> =>
+				get(`https://api.github.com/repos/${repo}/releases?per_page=100&page=${n}`).then((list) => {
+					releases.push(...list);
+					if (list.length === 100 && n < 10) return page(n + 1);
+				});
+			Promise.all([page(1), get(`https://api.github.com/repos/${repo}`)])
+				.then(([, info]) => {
+					const published = releases.filter((r) => !r.draft);
+					const latest = published.find((r) => !r.prerelease) ?? published[0];
+					const total = published.reduce((sum, r) => sum + (r.assets ?? []).reduce((a, b) => a + (b.download_count ?? 0), 0), 0);
+					const s: Stats = { total, version: (latest?.tag_name ?? '').replace(/^v/, ''), stars: info.stargazers_count ?? 0, t: Date.now() };
+					if (!s.version) return;
+					try {
+						localStorage.setItem(key, JSON.stringify(s));
+					} catch {}
+					show(s, true);
+				})
+				.catch(() => {});
+		}
+	}
+
+	// The dotted grid of blickholm.com's head: a few dots light up, now and then a wave runs through. Still when
+	// the visitor asks for less motion; the colours follow the theme.
+	const box = document.querySelector<HTMLElement>('.cl-dots');
+	const canvas = box?.querySelector('canvas');
+	if (box && canvas) {
+		const GAP = 24;
+		const BASE = 0.13;
+		let ctx = canvas.getContext('2d')!;
+		let W = 0, H = 0, cols = 0, rows = 0, dpr = 1;
+		let glow = new Float32Array(0), tint = new Uint8Array(0);
+		let waves: { x: number; y: number; t0: number }[] = [];
+		let next = 1.5, t = 0;
+		let text = '#fff', accent = '#888';
+		const colours = () => {
+			const css = getComputedStyle(document.documentElement);
+			text = css.getPropertyValue('--text').trim() || '#fff';
+			accent = css.getPropertyValue('--accent').trim() || text;
+		};
+		const size = () => {
+			dpr = Math.min(window.devicePixelRatio || 1, 2);
+			W = box.clientWidth;
+			H = box.clientHeight;
+			cols = Math.ceil(W / GAP);
+			rows = Math.ceil(H / GAP);
+			canvas.width = W * dpr;
+			canvas.height = H * dpr;
+			glow = new Float32Array(cols * rows);
+			tint = new Uint8Array(cols * rows);
+			ctx = canvas.getContext('2d')!;
+		};
+		const draw = () => {
+			ctx.clearRect(0, 0, W * dpr, H * dpr);
+			const r = 1.1 * dpr;
+			for (let j = 0; j < rows; j++)
+				for (let i = 0; i < cols; i++) {
+					const k = j * cols + i;
+					const x = (i + 0.5) * GAP;
+					const y = (j + 0.5) * GAP;
+					let light = glow[k];
+					for (const w of waves) {
+						const d = Math.abs(Math.hypot(x - w.x, y - w.y) - (t - w.t0) * 260);
+						if (d < 40) light += (1 - d / 40) * 0.3 * Math.max(0, 1 - (t - w.t0) / 4);
+					}
+					ctx.globalAlpha = Math.min(1, BASE + light);
+					ctx.fillStyle = tint[k] && light > 0.05 ? accent : text;
+					const s = r * (1 + Math.min(light, 1) * 0.8);
+					ctx.fillRect(x * dpr - s, y * dpr - s, s * 2, s * 2);
+				}
+		};
+		colours();
+		size();
+		draw();
+		addEventListener('resize', () => {
+			size();
+			draw();
+		});
+		document.addEventListener('cl-theme', () => {
+			colours();
+			draw();
+		});
+		if (!reduce) {
+			let last = performance.now();
+			const frame = (now: number) => {
+				requestAnimationFrame(frame);
+				if (now - last < 33) return;
+				const dt = Math.min(0.1, (now - last) / 1000);
+				last = now;
+				t += dt;
+				const decay = Math.pow(0.55, dt);
+				for (let k = 0; k < glow.length; k++) glow[k] *= decay;
+				if (Math.random() < (cols * rows) / 6000) {
+					const k = Math.floor(Math.random() * glow.length);
+					glow[k] = 0.25 + Math.random() * 0.25;
+					tint[k] = Math.random() < 0.45 ? 1 : 0;
+				}
+				if (t > next) {
+					waves.push({ x: Math.random() * W, y: Math.random() * H, t0: t });
+					next = t + 3.5 + Math.random() * 2.5;
+				}
+				while (waves.length && t - waves[0].t0 > 4) waves.shift();
+				draw();
+			};
+			requestAnimationFrame(frame);
+		}
+	}
+</script>
