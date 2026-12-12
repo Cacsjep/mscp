@@ -1,11 +1,11 @@
 ---
-title: "Metadata Viewer Plugin for Milestone XProtect"
+title: "Metadata Viewer"
 description: "Metadata Viewer plugin for Milestone XProtect: subscribe to a metadata channel in the Management Client and inspect the live ONVIF event stream as a sortable table with syntax-highlighted XML preview."
+head:
+  - tag: title
+    content: "Metadata Viewer Plugin for Milestone XProtect"
 ---
-
-<div class="show-title" markdown>
-
-# Metadata Viewer
+<div class="show-title">
 
 Subscribe to any metadata channel from within the Management Client and inspect the live ONVIF event stream. Each `NotificationMessage` is parsed into a table row, and clicking a row shows the full pretty-printed, syntax-highlighted XML in a preview pane below.
 

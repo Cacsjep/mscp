@@ -152,7 +152,7 @@ Examples:
 - `fix(PKI): handle missing xyz`
 - `docs: clarify Smart Client install steps`
 
-**Docs-only changes skip the build.** If every changed file in a PR is under `docs/`, ends in `.md`, or is `mkdocs.yml`, the `PR Build` workflow skips the Windows build matrix and the installer. The required `PR Build / ci-success` check still reports green within seconds, so documentation PRs do not wait on a full compile. Adding any code file to the PR re-enables the full build. Use a `docs/...` branch name and a `docs:` PR title to keep these easy to spot.
+**Docs-only changes skip the build.** If every changed file in a PR is under `website/` or ends in `.md`, the `PR Build` workflow skips the Windows build matrix and the installer. The required `PR Build / ci-success` check still reports green within seconds, so documentation PRs do not wait on a full compile. Adding any code file to the PR re-enables the full build. Use a `docs/...` branch name and a `docs:` PR title to keep these easy to spot.
 
 ### Adding a New Plugin or Driver
 
@@ -1228,8 +1228,8 @@ This single entry automatically configures:
 **Update documentation**
 
 - `README.md` - add your plugin to the Plugins & Drivers table and the Manual install paths table
-- `docs/plugins/index.md` - add a plugin card in the correct category section
-- `docs/plugins/admin/my-plugin.md` or `docs/plugins/smart-client/my-plugin.md` (or `docs/plugins/device-drivers/my-driver.md`) - the plugin docs page
+- `website/src/content/docs/plugins/index.md` - add a plugin card in the correct category section
+- `website/src/content/docs/plugins/admin/my-plugin.md` or `.../plugins/smart-client/my-plugin.md` (or `.../plugins/device-drivers/my-driver.md`) - the plugin docs page, and its entry in the sidebar of `website/astro.config.mjs`
 - Your plugin's `README.md` - document features, configuration, and troubleshooting
 
 **Checklist**
@@ -1239,7 +1239,7 @@ This single entry automatically configures:
 - [ ] Project added to `MSCPlugins.sln` (project entry + platform config + NestedProjects)
 - [ ] Entry added to `plugins.json`
 - [ ] `README.md` updated (plugin table + install paths table)
-- [ ] `docs/` updated (plugin card + plugin page)
+- [ ] `website/src/content/docs/` updated (plugin card + plugin page + sidebar entry)
 - [ ] Build verified locally with `.\build.ps1`
 
 Admin plugin extra checks:

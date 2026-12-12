@@ -1,0 +1,12 @@
+---
+// Community look for Starlight (copied by ax-library's design/sync.mjs; do not edit here): Starlight's footer,
+// then the footer line under the page for narrow screens, where the corner notches are hidden.
+import Default from '@astrojs/starlight/components/Footer.astro';
+import site from '../community.config.mjs';
+---
+
+<Default><slot /></Default>
+<p class="cl-foot not-content">
+	{site.note && <span class="footnote">{site.note}</span>}
+	<span class="footlinks"><Fragment set:html={site.footer} /></span>
+</p>

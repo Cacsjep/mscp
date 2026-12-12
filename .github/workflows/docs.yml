@@ -1,31 +1,52 @@
 name: Deploy Docs
 
+# The docs site (website/, Astro + Starlight) to GitHub Pages: the built site replaces the gh-pages branch, which
+# Pages serves at https://cacsjep.github.io/mscp/ (as mkdocs gh-deploy did before).
 on:
   push:
     branches: [main]
     paths:
-      - docs/**
-      - mkdocs.yml
+      - website/**
+      - CHANGELOG.md
+      - THIRD-PARTY-NOTICES.txt
+      - .github/workflows/docs.yml
 
 # Least privilege: read-only by default; the deploy job elevates to write.
 permissions:
   contents: read
 
+concurrency:
+  group: docs
+  cancel-in-progress: true
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    # gh-deploy pushes the built site to the gh-pages branch.
+    # The last step pushes the built site to the gh-pages branch.
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
 
-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          python-version: "3.12"
+          node-version: 22
+          cache: npm
+          cache-dependency-path: website/package-lock.json
 
-      # Hash-pinned install (Scorecard Pinned-Dependencies). Regenerate with:
-      #   pip-compile --generate-hashes docs/requirements.in
-      - run: pip install --require-hashes -r docs/requirements.txt
+      # npm runs no package scripts (website/.npmrc: ignore-scripts=true). The build first checks that the
+      # community look in src/community is the copy ax-library's design/sync.mjs made.
+      - run: npm ci
+        working-directory: website
+      - run: npm run build
+        working-directory: website
 
-      - run: mkdocs gh-deploy --force
+      - name: Publish to gh-pages
+        working-directory: website/dist
+        run: |
+          git init -q -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Docs from ${GITHUB_SHA}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" gh-pages

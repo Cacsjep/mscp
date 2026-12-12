@@ -1,0 +1,7 @@
+{
+	"out": "src/community",
+	"primary": "blue",
+	"parts": ["notches", "legal", "pills", "seg", "tags", "starlight"],
+	"astro": true,
+	"checkScript": true
+}

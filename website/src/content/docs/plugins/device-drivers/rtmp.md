@@ -1,11 +1,11 @@
 ---
-title: "RTMP Push Driver for Milestone XProtect"
+title: "RTMP Push Driver"
 description: "RTMP Push Driver for Milestone XProtect — receive RTMP streams from OBS, FFmpeg, drones, and other sources directly into XProtect without a media server."
+head:
+  - tag: title
+    content: "RTMP Push Driver for Milestone XProtect"
 ---
-
-<div class="show-title" markdown>
-
-# RTMP Push Driver
+<div class="show-title">
 
 A Milestone XProtect device driver that receives direct RTMP push streams and passes H.264 video through to Milestone. Push from OBS, FFmpeg, drones, or any RTMP-capable source directly into XProtect. No intermediate media server required.
 
@@ -22,11 +22,13 @@ After installing, add new hardware in the **Management Client**:
 
 **Factory Default:** If you use factory default as credentials, you need to manually select the driver (Hardware Model) in the *Add Hardware* tab.
 
-!!! info "Port = RTMP listening port"
-    The port you enter in the Add Hardware tab becomes the RTMP listening port (e.g. `8783`). The wizard defaults to port 80, so you **must** change it to your desired RTMP port.
+:::note[Port = RTMP listening port]
+The port you enter in the Add Hardware tab becomes the RTMP listening port (e.g. `8783`). The wizard defaults to port 80, so you **must** change it to your desired RTMP port.
+:::
 
-!!! warning "Unique ports required"
-    Each driver instance must use a unique port. If two instances share the same port, the second one will fail to add and show as not responding.
+:::caution[Unique ports required]
+Each driver instance must use a unique port. If two instances share the same port, the second one will fail to add and show as not responding.
+:::
 
 To add **multiple instances**, use `localhost` with a different port for each one.
 
@@ -75,8 +77,9 @@ All settings are configured in the **Management Client**. Hardware settings appl
 | **TLS Enable (RTMPS)** | `false` | Wrap connections in TLS. Requires `rtmp.pfx` in driver folder. |
 | **TLS Certificate Password** | *(empty)* | Password for the `rtmp.pfx` file |
 
-!!! note
-    Make sure to open the **Server Port** (TCP) on Windows Firewall and any network firewalls between the stream source and the Milestone server.
+:::note
+Make sure to open the **Server Port** (TCP) on Windows Firewall and any network firewalls between the stream source and the Milestone server.
+:::
 
 ### Device Settings (Per-Camera)
 

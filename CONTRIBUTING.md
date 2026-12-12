@@ -80,13 +80,17 @@ same pull request.
 
 ## Documentation
 
-User-facing docs live under `docs/` and are built with MkDocs Material. If your
+User-facing docs live under `website/src/content/docs/` and are built with Astro + Starlight. If your
 change affects behavior, update the relevant page. You can preview locally with:
 
 ```powershell
-pip install --require-hashes -r docs/requirements.txt
-mkdocs serve
+cd website
+npm ci
+npm run dev
 ```
+
+npm runs no package scripts here (`website/.npmrc`). The look of the site (`website/src/community/`) is a copy
+from ax-library's design folder; do not edit it there.
 
 ## License
 

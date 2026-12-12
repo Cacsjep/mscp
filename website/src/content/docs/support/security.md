@@ -1,13 +1,12 @@
 ---
-title: "Security & Trust - MS Community Plugins"
+title: "Security & Trust"
 description: "Security posture for MS Community Plugins for Milestone XProtect: open-source, public CI builds, CodeQL and OpenSSF Scorecard scanning, coordinated vulnerability disclosure, and a no-telemetry privacy guarantee."
-hide:
-  - navigation
+head:
+  - tag: title
+    content: "Security & Trust - MS Community Plugins"
+template: splash
 ---
-
-<div class="show-title" markdown>
-
-# Security &amp; Trust
+<div class="show-title">
 
 MS Community Plugins runs inside your Milestone XProtect™ system: recording
 servers, event servers, and operator clients. That is sensitive ground, so this
@@ -55,11 +54,12 @@ your Milestone system and make **no outbound connections**. Server Log Viewer
 only talks to your own management server, reading the server logs through its
 XProtect API Gateway with the logged-in Management Client user.
 
-!!! note "About this website"
-    The trust badges above and the "latest version" shown on the
-    [Download](../getting-started/installation.md) page are fetched by *this
-    documentation website* from GitHub when you browse it. They are part of the
-    docs, not the installed software. The plugins themselves never call home.
+:::note[About this website]
+The trust badges above and the "latest version" shown on the
+[Download](/mscp/getting-started/installation/) page are fetched by *this
+documentation website* from GitHub when you browse it. They are part of the
+docs, not the installed software. The plugins themselves never call home.
+:::
 
 ## How it's built
 
@@ -81,9 +81,9 @@ XProtect API Gateway with the logged-in Management Client user.
   security best practices (branch protection, pinned/maintained dependencies,
   CI hardening, and more). The live score is linked in the badge above.
 - **Dependabot** monitors all dependencies monthly; updates are tracked in the
-  [Changelog](changelog.md).
+  [Changelog](/mscp/support/changelog/).
 - **Third-party licenses** are documented in
-  [Third-Party Notices](third-party-notices.md).
+  [Third-Party Notices](/mscp/support/third-party-notices/).
 
 ## Installer signature
 

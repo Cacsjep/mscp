@@ -1,11 +1,11 @@
 ---
-title: "Metadata Display Widgets for Milestone XProtect"
+title: "Metadata Display"
 description: "Metadata Display plugin for Milestone XProtect Smart Client - turn ONVIF metadata channels into dashboard widgets (lamp, number, gauge, text, line chart, table, trend, base64 image)."
+head:
+  - tag: title
+    content: "Metadata Display Widgets for Milestone XProtect"
 ---
-
-<div class="show-title" markdown>
-
-# Metadata Display
+<div class="show-title">
 
 Render any value from a Milestone metadata channel as a dashboard widget in the Smart Client. One widget per value, eight render styles (Lamp, Number, Gauge, Text, Line Chart, Table, Trend, Base64 Image).
 

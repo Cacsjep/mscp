@@ -1,11 +1,11 @@
 ---
-title: "Auditor Plugin for Milestone XProtect"
+title: "Auditor"
 description: "Auditor plugin for Milestone XProtect — audit user access to recorded video with configurable per-user rules, playback tracking, and export monitoring."
+head:
+  - tag: title
+    content: "Auditor Plugin for Milestone XProtect"
 ---
-
-<div class="show-title" markdown>
-
-# Auditor
+<div class="show-title">
 
 Audit user access to recorded video in XProtect. Tracks playback mode changes, export operations, and independent playback with configurable per-user audit rules. Reason prompts and event triggers are independently configurable.
 
@@ -46,8 +46,9 @@ When enabled, the user is shown a dialog and must provide a reason. If predefine
 - **Export Reason Prompt** - when entering the export workspace (reason is also attached to the actual export event)
 - **Independent Playback Reason Prompt** - when enabling independent playback on a camera
 
-!!! info "Auditor Log Category"
-    The Auditor log category is only available in 2025 R3. In earlier versions, the MIP SDK does not support setting a category.
+:::note[Auditor Log Category]
+The Auditor log category is only available in 2025 R3. In earlier versions, the MIP SDK does not support setting a category.
+:::
 
 ## Event Triggers (Rule Events)
 

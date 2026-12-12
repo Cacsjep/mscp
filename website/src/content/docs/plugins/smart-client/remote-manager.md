@@ -1,18 +1,19 @@
 ---
-title: "Remote Manager Plugin for Milestone XProtect"
+title: "Remote Manager"
 description: "Remote Manager plugin for Milestone XProtect Smart Client - unified workspace for hardware web interfaces, custom websites, and RDP connections with tree-based organization and credential management."
+head:
+  - tag: title
+    content: "Remote Manager Plugin for Milestone XProtect"
 ---
-
-<div class="show-title" markdown>
-
-# Remote Manager
+<div class="show-title">
 
 A Smart Client workspace plugin that gives administrators instant access to every hardware device web interface in one place. The plugin automatically discovers all cameras, encoders, and other hardware from your recording servers and lists them in a tree view. On top of that, you can add your own websites and RDP connections, organize everything into folders with drag-and-drop, and use optional HTTP autologin to skip repetitive authentication prompts.
 
-!!! warning "Administrator Use Only"
-    This plugin exposes hardware device credentials (usernames and passwords) from the management server. It should **only** be deployed to Smart Client installations used by administrators. Do not install it on operator workstations where users should not have access to device credentials.
+:::caution[Administrator Use Only]
+This plugin exposes hardware device credentials (usernames and passwords) from the management server. It should **only** be deployed to Smart Client installations used by administrators. Do not install it on operator workstations where users should not have access to device credentials.
 
-    The global settings (see [Global Settings](#global-settings)) are stored in `%ProgramData%\Milestone\RemoteManager\config.xml` and are therefore **machine-wide**. Any local user who can open the Smart Client Settings dialog can toggle them. If end-users must not be able to flip these toggles, deploy the plugin under a custom **Smart Client Profile** (Management Client > Smart Client Profiles) that hides or locks the Settings dialog, and assign that profile to operator roles.
+The global settings (see [Global Settings](#global-settings)) are stored in `%ProgramData%\Milestone\RemoteManager\config.xml` and are therefore **machine-wide**. Any local user who can open the Smart Client Settings dialog can toggle them. If end-users must not be able to flip these toggles, deploy the plugin under a custom **Smart Client Profile** (Management Client > Smart Client Profiles) that hides or locks the Settings dialog, and assign that profile to operator roles.
+:::
 
 ## Quick Start
 
@@ -172,8 +173,9 @@ Open Smart Client **Settings** and select **Remote Manager** to access machine-w
 
 Global settings are stored at `%ProgramData%\Milestone\RemoteManager\config.xml` and apply to every Smart Client user on the host.
 
-!!! tip "Locking down the global settings"
-    Because the config file lives in `ProgramData`, any local user who can reach Smart Client **Settings** on this machine can toggle these settings. To prevent end-users from changing them, assign a custom **Smart Client Profile** (Management Client > Smart Client Profiles) that hides or locks the Settings dialog. This plugin is designed to be installed on **administrator** Smart Client workstations only.
+:::tip[Locking down the global settings]
+Because the config file lives in `ProgramData`, any local user who can reach Smart Client **Settings** on this machine can toggle these settings. To prevent end-users from changing them, assign a custom **Smart Client Profile** (Management Client > Smart Client Profiles) that hides or locks the Settings dialog. This plugin is designed to be installed on **administrator** Smart Client workstations only.
+:::
 
 ## Tree Persistence
 
@@ -190,8 +192,9 @@ The folder structure and item positions are saved automatically. When the plugin
 | **Refresh** | Gray | Reload devices from recording servers |
 | **Close all** | Red | Close all open tabs |
 
-!!! info "Password Security"
-    All stored passwords (websites and RDP) are encrypted using Windows Data Protection API (DPAPI) with CurrentUser scope. Only the same Windows user account can decrypt them. Hardware device passwords are read from the management server on demand and require appropriate user permissions.
+:::note[Password Security]
+All stored passwords (websites and RDP) are encrypted using Windows Data Protection API (DPAPI) with CurrentUser scope. Only the same Windows user account can decrypt them. Hardware device passwords are read from the management server on demand and require appropriate user permissions.
+:::
 
 ## Troubleshooting
 

@@ -1,11 +1,11 @@
 ---
-title: "Smart Bar Command Palette for Milestone XProtect"
+title: "Smart Bar"
 description: "Smart Bar plugin for Milestone XProtect — hotkey command palette to quickly find and launch cameras, views, and commands."
+head:
+  - tag: title
+    content: "Smart Bar Command Palette for Milestone XProtect"
 ---
-
-<div class="show-title" markdown>
-
-# Smart Bar
+<div class="show-title">
 
 A command palette for the Milestone XProtect Smart Client.
 Press the invoke key (default **Space**) to open a searchable launcher for cameras, views, commands, and programs - with keyboard navigation, multi-select,

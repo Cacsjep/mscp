@@ -1,11 +1,11 @@
 ---
-title: "Certificate Watchdog Plugin for Milestone XProtect"
+title: "Certificate Watchdog"
 description: "Certificate Watchdog plugin for Milestone XProtect — monitor SSL/TLS certificate expiry on HTTPS endpoints with event triggers and dashboard."
+head:
+  - tag: title
+    content: "Certificate Watchdog Plugin for Milestone XProtect"
 ---
-
-<div class="show-title" markdown>
-
-# Certificate Watchdog
+<div class="show-title">
 
 Monitor SSL/TLS certificate expiry for all XProtect HTTPS endpoints. Fires Milestone events at configurable thresholds and provides a Smart Client workspace dashboard.
 
@@ -53,8 +53,9 @@ The **Certificates** workspace tab shows two sortable tables. Click any column h
 - **Recollect**: Triggers a full certificate re-check on the Event Server (endpoint discovery, certificate validation, and event firing). Use this after replacing a certificate to immediately verify the change.
 - **Refresh**: Fetches the latest cached results from the Event Server without triggering a new check.
 
-!!! info "Automatic checks"
-    The Event Server checks certificates automatically every 6 hours and within 20 seconds of hardware/server config changes. After a restart, the first check runs after approximately 30 seconds.
+:::note[Automatic checks]
+The Event Server checks certificates automatically every 6 hours and within 20 seconds of hardware/server config changes. After a restart, the first check runs after approximately 30 seconds.
+:::
 
 ## Permissions
 

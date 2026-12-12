@@ -1,11 +1,11 @@
 ---
-title: "Remote Control REST API Plugin for Milestone XProtect"
+title: "Remote Control"
 description: "Remote Control plugin for Milestone XProtect Smart Client, control Smart Client remotely via REST API with Swagger UI, draw SVG overlays on live video."
+head:
+  - tag: title
+    content: "Remote Control REST API Plugin for Milestone XProtect"
 ---
-
-<div class="show-title" markdown>
-
-# Remote Control
+<div class="show-title">
 
 Control the Milestone XProtect Smart Client remotely via a REST API with interactive Swagger UI documentation. External systems, automation scripts, or control room software can switch views, display cameras, change workspaces, and more - all over HTTP.
 
@@ -67,8 +67,9 @@ These apply to every endpoint and are easy to trip over.
 
 `windowIndex` selects which Smart Client window an action applies to. Valid values are `0` to `count - 1`, where the count and ordering come from `GET /api/windows`. Index `0` is the main window.
 
-!!! warning "Out-of-range indices do not fail"
-    An index that is negative or past the end **silently falls back to window 0**, and the response echoes back the index you requested rather than the one actually used. `{"windowIndex": 99}` returns `{"success": true, "windowIndex": 99}` while acting on the main window. There is no error to detect this, so validate against `GET /api/windows` before sending.
+:::caution[Out-of-range indices do not fail]
+An index that is negative or past the end **silently falls back to window 0**, and the response echoes back the index you requested rather than the one actually used. `{"windowIndex": 99}` returns `{"success": true, "windowIndex": 99}` while acting on the main window. There is no error to detect this, so validate against `GET /api/windows` before sending.
+:::
 
 The index is positional within the live window enumeration, so it is **not stable**: opening or closing a floating window renumbers the others. Re-fetch `/api/windows` rather than caching indices.
 
@@ -94,8 +95,9 @@ Returns a flat array of every view in the tree. View group folders are not inclu
 ]
 ```
 
-!!! note "Empty array is ambiguous"
-    All five discovery endpoints swallow internal errors and return `[]` rather than a `5xx`. An empty result means either "nothing configured" or "lookup failed"; check MIPLog.txt to tell them apart.
+:::note[Empty array is ambiguous]
+All five discovery endpoints swallow internal errors and return `[]` rather than a `5xx`. An empty result means either "nothing configured" or "lookup failed"; check MIPLog.txt to tell them apart.
+:::
 
 #### `GET /api/cameras`
 
@@ -161,8 +163,9 @@ POST /api/views/switch
 **`400`** `{"message": "viewId is required"}` when the body or `viewId` is missing or empty.
 **`404`** empty body when `viewId` is not a valid GUID, or is a GUID that is not in the view tree.
 
-!!! note "Folder IDs are accepted but do nothing"
-    The lookup searches folders as well as views, so passing a view group's ObjectId returns `200`. The client has no view to load and nothing visible happens. Only use IDs from `GET /api/views`, which lists views only.
+:::note[Folder IDs are accepted but do nothing]
+The lookup searches folders as well as views, so passing a view group's ObjectId returns `200`. The client has no view to load and nothing visible happens. Only use IDs from `GET /api/views`, which lists views only.
+:::
 
 #### `POST /api/cameras/show`
 
@@ -200,8 +203,9 @@ The layout is the first one in this order whose capacity covers the request:
 
 Unused slots stay blank. Since the largest layout is 4x5, 20 is a hard ceiling rather than a tunable limit.
 
-!!! warning "This writes to the user's configuration"
-    On first use the plugin creates a view group named **Remote Control** under the user's first view group, containing ten saved views (`1x1` through `4x5`). These are persistent, visible in the Smart Client view tree, and are not removed when the plugin stops. They are created once and reused. `/api/clear` triggers the same setup.
+:::caution[This writes to the user's configuration]
+On first use the plugin creates a view group named **Remote Control** under the user's first view group, containing ten saved views (`1x1` through `4x5`). These are persistent, visible in the Smart Client view tree, and are not removed when the plugin stops. They are created once and reused. `/api/clear` triggers the same setup.
+:::
 
 Slot fills are dispatched immediately after the view switch without waiting for it to complete. On a slow client the first request after a view change can occasionally land in the previous view; sending the same request twice is a safe workaround, since it is idempotent.
 
@@ -260,8 +264,9 @@ Application-wide; takes no `windowIndex`.
 **`200`** `{"success": true, "command": "..."}` echoing your original casing.
 **`400`** `{"message": "command is required. Available: ToggleFullscreen, ..."}` - the same message is returned for a missing command and an unrecognized one, so there is no distinct "unknown command" error.
 
-!!! note "These are not the MIP SDK constant names"
-    The API uses `ToggleFullscreen` / `EnterFullscreen` / `ExitFullscreen`, whereas the SDK spells the equivalents `ToggleFullScreenMode` / `EnterFullScreenMode` / `ExitFullScreenMode`. Sending the SDK spelling returns `400`.
+:::note[These are not the MIP SDK constant names]
+The API uses `ToggleFullscreen` / `EnterFullscreen` / `ExitFullscreen`, whereas the SDK spells the equivalents `ToggleFullScreenMode` / `EnterFullScreenMode` / `ExitFullScreenMode`. Sending the SDK spelling returns `400`.
+:::
 
 Applies to the main application window; there is no per-window targeting.
 
@@ -276,8 +281,9 @@ Applies to the main application window; there is no per-window targeting.
 **`200`** otherwise → `{"success": true, "windowIndex": 0}`
 **`404`** empty body when no windows exist. Cannot occur with `all: true`, which is handled before the lookup.
 
-!!! danger "An empty body closes the main window"
-    An omitted `windowIndex` defaults to `0`, so `POST /api/windows/close` with no body at all is equivalent to `{"windowIndex": 0}` and targets the main Smart Client window. Always send an explicit body.
+:::danger[An empty body closes the main window]
+An omitted `windowIndex` defaults to `0`, so `POST /api/windows/close` with no body at all is equivalent to `{"windowIndex": 0}` and targets the main Smart Client window. Always send an explicit body.
+:::
 
 #### `POST /api/clear`
 
@@ -295,8 +301,9 @@ POST /api/clear
 **`200`** delayed → `{"success": true, "message": "View will be cleared in 10 seconds", "windowIndex": 0}`, returned right away.
 **`404`** empty body when no windows exist.
 
-!!! warning "Clear switches views, it does not blank the current one"
-    Despite the name, this does not empty the view the user is on. It switches the window to the plugin's saved **1x1** view with an empty camera slot, creating the `Remote Control` view group first if needed, exactly as `/api/cameras/show` does. The user's previous view is left untouched but is no longer displayed, and afterwards the window sits on a plugin-owned view rather than a blank screen.
+:::caution[Clear switches views, it does not blank the current one]
+Despite the name, this does not empty the view the user is on. It switches the window to the plugin's saved **1x1** view with an empty camera slot, creating the `Remote Control` view group first if needed, exactly as `/api/cameras/show` does. The user's previous view is left untouched but is no longer displayed, and afterwards the window sits on a plugin-owned view rather than a blank screen.
+:::
 
 Delayed clears are held in memory only:
 
@@ -370,12 +377,13 @@ A common ask is to put a live gauge on top of a camera, e.g. tank level, occupan
 
 See [Example: live multi-gauge overlay](#example-live-multi-gauge-overlay) at the bottom of this page for a full runnable script that composes four gauge styles (semi-circle with needle, segmented donut, horizontal band, thermometer) into a single SVG and animates it. A self-contained variant also ships with the plugin sources as `Smart Client Plugins/SCRemoteControl/test-api.py` (use `--demo` to skip the test pass and just animate the strip).
 
-!!! tip "Tips for live overlays"
-    - Reuse the same `overlayId` on every tick. A fresh POST replaces the shapes in place, no flicker, no allocation churn.
-    - Author everything against the `0..1000` viewBox so the overlay rescales cleanly with the viewport.
-    - Compute value-dependent colors in your code before building the SVG, the plugin does not evaluate `<style>` blocks or CSS selectors.
-    - When the sensor goes offline, `DELETE /api/overlays/{id}` so a stale value does not linger on screen.
-    - For overlays that should auto-clear after a fixed time (alarms, transient annotations), set `ttlSeconds`. The plugin prunes them server-side.
+:::tip[Tips for live overlays]
+- Reuse the same `overlayId` on every tick. A fresh POST replaces the shapes in place, no flicker, no allocation churn.
+- Author everything against the `0..1000` viewBox so the overlay rescales cleanly with the viewport.
+- Compute value-dependent colors in your code before building the SVG, the plugin does not evaluate `<style>` blocks or CSS selectors.
+- When the sensor goes offline, `DELETE /api/overlays/{id}` so a stale value does not linger on screen.
+- For overlays that should auto-clear after a fixed time (alarms, transient annotations), set `ttlSeconds`. The plugin prunes them server-side.
+:::
 
 ## Settings
 
@@ -398,11 +406,13 @@ Shows whether the server is running, the listen URL, and any errors. Buttons:
 | PFX Certificate | Certificate file for HTTPS (`.pfx` format) | - |
 | PFX Password | Password for the PFX file | - |
 
-!!! note "Listen Interface"
-    The default `127.0.0.1` only allows connections from the local machine. Select **All Interfaces (0.0.0.0)** or a specific IP to allow remote access. When using `0.0.0.0`, ensure your firewall is configured appropriately.
+:::note[Listen Interface]
+The default `127.0.0.1` only allows connections from the local machine. Select **All Interfaces (0.0.0.0)** or a specific IP to allow remote access. When using `0.0.0.0`, ensure your firewall is configured appropriately.
+:::
 
-!!! warning "HTTPS"
-    When HTTPS is disabled, API tokens are sent in plaintext over the network. Use HTTPS when the listen interface is not loopback, or ensure the network is trusted.
+:::caution[HTTPS]
+When HTTPS is disabled, API tokens are sent in plaintext over the network. Use HTTPS when the listen interface is not loopback, or ensure the network is trusted.
+:::
 
 ### API Tokens
 
@@ -430,8 +440,9 @@ Everything outside `/api/` is served without a token:
 | `/swagger`, `/swagger/*` | Swagger UI and its bundled JS and CSS |
 | `/swagger/docs/v1` | Generated OpenAPI 2.0 specification |
 
-!!! warning "The API specification is publicly readable"
-    `/swagger/docs/v1` returns the full endpoint list, request schemas, and parameter names to any caller, with no token. On loopback this is harmless. If you bind to `0.0.0.0` or a routable address, anyone who can reach the port can enumerate the entire API surface even though they cannot call it. Restrict the port at the firewall when exposing the server beyond the local machine.
+:::caution[The API specification is publicly readable]
+`/swagger/docs/v1` returns the full endpoint list, request schemas, and parameter names to any caller, with no token. On loopback this is harmless. If you bind to `0.0.0.0` or a routable address, anyone who can reach the port can enumerate the entire API surface even though they cannot call it. Restrict the port at the firewall when exposing the server beyond the local machine.
+:::
 
 ## Example: Python
 

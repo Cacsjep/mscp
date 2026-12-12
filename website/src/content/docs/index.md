@@ -1,197 +1,34 @@
 ---
-title: "Free Open-Source Plugins for Milestone XProtect"
+title: "MS Community Plugins"
 description: "Community-built open-source plugins, Smart Client extensions, and device drivers for Milestone XProtect VMS. Free download with installer."
-hide:
-  - navigation
-  - toc
+head:
+  - tag: title
+    content: "Free Open-Source Plugins for Milestone XProtect"
+template: splash
+editUrl: false
+prev: false
+next: false
+hero:
+  title: Community Plugins for<br>Milestone <span>XProtect™</span>
+  tagline: A collection of open-source plugins and drivers for Milestone XProtect™.
+  actions:
+    - text: Download
+      link: /mscp/getting-started/installation/
+      icon: download
+      variant: primary
+    - text: Bug Report
+      link: https://github.com/Cacsjep/mscp/issues/new?template=bug_report.md
+      variant: secondary
+    - text: Feature Request
+      link: https://github.com/Cacsjep/mscp/issues/new?template=feature_request.md
+      variant: secondary
+    - text: Sponsor this project
+      link: https://github.com/sponsors/Cacsjep
+      icon: heart
+      variant: minimal
 ---
 
-<style>
-  .md-content__button { display: none; }
-  .hero .headerlink { display: none; }
-
-  .hero {
-    position: relative;
-    text-align: center;
-    padding: 6rem 1rem 5rem;
-    overflow: hidden;
-  }
-  .md-content__inner {
-    margin: 0 !important;
-    padding: 0 !important;
-    max-width: 100% !important;
-  }
-  .md-main__inner {
-    margin: 0 !important;
-    max-width: 100% !important;
-  }
-  .md-content {
-    max-width: 100% !important;
-    overflow-x: hidden !important;
-  }
-  .hero > * {
-    position: relative;
-    z-index: 1;
-  }
-  #hero-bg {
-    position: absolute !important;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    z-index: 0 !important;
-    pointer-events: none;
-  }
-  .hero h1 {
-    font-size: 2.8rem;
-    font-weight: 800;
-    margin-bottom: 0.5rem;
-    color: #ffffff;
-  }
-  .hero h1 span {
-    color: var(--md-primary-fg-color);
-  }
-  .hero .subtitle {
-    color: var(--md-default-fg-color--light);
-    font-size: .75rem;
-  }
-  .hero-buttons {
-    display: flex;
-    gap: 12px;
-    justify-content: center;
-    flex-wrap: wrap;
-    margin: 0 0 0.5rem;
-  }
-  .hero-buttons p {
-    display: contents;
-    margin: 0;
-  }
-  .hero-buttons .md-button {
-    margin-top: 0;
-    font-weight: 600;
-  }
-  .hero-buttons:not(.hero-buttons--secondary) .md-button {
-    min-width: 200px;
-    padding: 0.625em 1.2em;
-    white-space: nowrap;
-    text-align: center;
-  }
-  .hero-buttons--secondary {
-    gap: 10px;
-    margin-top: 0;
-    margin-bottom: 0.25rem;
-  }
-  .hero-buttons--secondary .md-button {
-    min-width: 190px;
-    text-align: center;
-    padding: 0.35em 0.9em;
-    font-size: 0.62rem;
-    font-weight: 500;
-  }
-  .disclaimer {
-    font-size: 0.78rem;
-    color: var(--md-default-fg-color--lighter);
-    max-width: 520px;
-    margin: 0 auto;
-    margin-top: 50px;
-  }
-
-  @media (max-width: 700px) {
-    .hero h1 { font-size: 2rem; }
-  }
-
-.issue-button,
-.feature-button,
-.d-button,
-.sponsor-button {
-  background-color: #0d0d0d !important;
-  color: #ffffff !important;
-  font-weight: 400 !important;
-
-  border-width: 2px !important;
-  border-style: solid !important;
-  box-shadow: none !important;
-}
-
-.sponsor-button {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 0.4em;
-}
-
-.issue-button {
-  border-color: #ff9800 !important;
-}
-
-.issue-button:hover {
-  background-color: #fb8c00 !important;
-  border-color: #fb8c00 !important;
-  color: #ffffff !important;
-  font-weight: 500 !important;
-}
-
-.feature-button {
-  border-color: #7e57c2 !important;
-}
-
-.feature-button:hover {
-  background-color: #7e57c2 !important;
-  border-color: #7e57c2 !important;
-  color: #ffffff !important;
-}
-
-.d-button {
-  border-color: #1976d2 !important;
-}
-
-.d-button:hover {
-  background-color: #1565c0 !important;
-  border-color: #1565c0 !important;
-  color: #ffffff !important;
-  font-weight: 500 !important;
-}
-
-.sponsor-button {
-  border-color: #db61a2 !important;
-}
-
-.sponsor-button:hover {
-  background-color: #db61a2 !important;
-  border-color: #db61a2 !important;
-  color: #ffffff !important;
-  font-weight: 500 !important;
-}
-
-.sponsor-button .twemoji,
-.sponsor-button:hover .twemoji {
-  color: #db61a2 !important;
-}
-
-.sponsor-button:hover .twemoji {
-  color: #ffffff !important;
-}
-</style>
-
-<div class="hero" markdown>
-
-# Community Plugins for<br>Milestone <span>XProtect™</span>
-
-<p class="subtitle">A collection of open-source plugins and drivers for Milestone XProtect™.</p>
-
-<div class="hero-buttons" markdown>
-
-[:material-download: Download](getting-started/installation.md){ .md-button .d-button }
-[:material-bug: Bug Report](https://github.com/Cacsjep/mscp/issues/new?template=bug_report.md){ .md-button .issue-button }
-[:material-test-tube: Feature Request](https://github.com/Cacsjep/mscp/issues/new?template=feature_request.md){ .md-button .feature-button }
-</div>
-
-<div class="hero-buttons hero-buttons--secondary" markdown>
-
-[:octicons-heart-fill-16: Sponsor this project](https://github.com/sponsors/Cacsjep){ .md-button .sponsor-button }
-</div>
-
 <p class="disclaimer">This is an independent open source project and is not affiliated with, endorsed by, or supported by Milestone Systems. XProtect™ is a trademark of Milestone Systems A/S.</p>
-
-</div>
 
 <div class="seo-only">
 MS Community Plugins (MSCP) is a free, open-source collection of plugins and device drivers for Milestone XProtect video management software. Extend your XProtect VMS with Smart Client plugins like FlexView for custom camera layouts, Smart Bar command palette, View Carousel for automatic view cycling, Snapshot Report PDF generation, RDP remote desktop integration, Notepad for operator notes, Weather display, and Monitor RTMP Streamer. Admin plugins include Auditor for video access auditing, Certificate Watchdog for SSL monitoring, PKI for running an internal certificate authority with bundled cert installer, RTMP Streamer for live streaming to YouTube and Twitch, HTTP Requests for event-driven automation, and Server Log Viewer for browsing the XProtect 2026 R1+ server logs with filters instead of LogsQL. Device drivers include an RTMP Push Driver for receiving streams from OBS and drones, and an RTSP Driver with H.264/H.265 and audio support. All plugins are free to download and install on Milestone XProtect Professional, Expert, Corporate, and Essential+.

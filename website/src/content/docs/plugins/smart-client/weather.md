@@ -1,11 +1,11 @@
 ---
-title: "Weather Display Plugin for Milestone XProtect"
+title: "Weather"
 description: "Weather plugin for Milestone XProtect Smart Client — display live weather conditions powered by the free Open-Meteo API."
+head:
+  - tag: title
+    content: "Weather Display Plugin for Milestone XProtect"
 ---
-
-<div class="show-title" markdown>
-
-# Weather
+<div class="show-title">
 
 Display live weather conditions directly in XProtect Smart Client view items, powered by the free [Open-Meteo API](https://open-meteo.com/).
 

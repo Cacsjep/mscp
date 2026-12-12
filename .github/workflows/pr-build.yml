@@ -16,7 +16,7 @@ on:
 permissions:
   contents: read
 
-# Docs-only PRs (docs/**, *.md, mkdocs.yml) skip the heavy Windows build
+# Docs-only PRs (website/**, *.md) skip the heavy Windows build
 # matrix. The build/installer jobs are gated on the "changes" filter, while
 # ci-success always runs and reports green, so the required
 # "PR Build / ci-success" check is satisfied without compiling anything.
@@ -37,16 +37,15 @@ jobs:
         id: filter
         with:
           # 'every' = a file is a code change only if it matches ALL patterns,
-          # i.e. it is not under docs/, not a *.md, and not mkdocs.yml. With the
+          # i.e. it is not under website/ and not a *.md. With the
           # default 'some' quantifier the leading '**' would match every file
           # (including docs) and the negations would be ignored.
           predicate-quantifier: every
           filters: |
             code:
               - '**'
-              - '!docs/**'
+              - '!website/**'
               - '!**/*.md'
-              - '!mkdocs.yml'
 
   # Generate the build matrix from plugins.json, restricted to the plugins this
   # PR actually touches.

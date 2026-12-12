@@ -25,7 +25,7 @@ Desktop.ini
 ## Claude
 .claude/
 
-## MkDocs build output
+## Docs build output (website/.gitignore has the rest)
 site/
 
 ## DLLs (except checked-in interop libs)

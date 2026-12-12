@@ -1,11 +1,11 @@
 ---
-title: "Live Exporter Plugin for Milestone XProtect"
+title: "Live Exporter"
 description: "Live Exporter plugin for Milestone XProtect Smart Client - toolbar flyout that mirrors the most recently clicked camera in independent playback and lets the operator mark a (start, end) range and add it to the Smart Client export list with a single click."
+head:
+  - tag: title
+    content: "Live Exporter Plugin for Milestone XProtect"
 ---
-
-<div class="show-title" markdown>
-
-# Live Exporter
+<div class="show-title">
 
 Adds a **Live Exporter** button to the Live workspace toolbar. Clicking it opens a floating window that mirrors whichever camera the operator most recently clicked - tile, legacy Map icon, Smart Map item, or camera tree pick - in independent playback with its own scrubber. The operator scrubs to the desired start, clicks **Set start**, scrubs to the end, clicks **Set end**, then **Add to Export** drops the (camera, start to end) pair into the Smart Client's built-in export list with a native confirmation toast.
 

@@ -1,0 +1,58 @@
+---
+// The changelog page's rows: a badge for the kind of change (Add, Fix, Improve ...), a chip for the component, then
+// the text; the version headings as "v3.7.3  2026-12-10". Moved as it was from the MkDocs page.
+---
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mdi/font@7/css/materialdesignicons.min.css" />
+
+<script is:inline>
+(function () {
+  var root = document.querySelector('.show-title');
+  if (!root) return;
+  root.classList.add('changelog-body');
+
+  var LABEL = {
+    add: 'Added', fix: 'Fixed', improve: 'Improved', remove: 'Removed',
+    security: 'Security', change: 'Changed', update: 'Updated',
+    maintenance: 'Chore', bump: 'Chore', deprecate: 'Deprecated'
+  };
+  var BUCKET = {
+    add: 'added', fix: 'fixed', improve: 'improved', remove: 'other',
+    security: 'security', change: 'other', update: 'other',
+    maintenance: 'other', bump: 'other', deprecate: 'other'
+  };
+  var ICON = {
+    add: 'mdi-test-tube', fix: 'mdi-bug', improve: 'mdi-auto-fix',
+    remove: 'mdi-minus-circle', security: 'mdi-shield-lock',
+    change: 'mdi-swap-horizontal', update: 'mdi-update',
+    maintenance: 'mdi-cog', bump: 'mdi-cog', deprecate: 'mdi-cancel'
+  };
+  var RE = /^\s*(Add|Fix|Improve|Remove|Security|Change|Update|Maintenance|Bump|Deprecate)\b[ \t]*([^:<]*?):[ \t]*/;
+
+  root.querySelectorAll('li').forEach(function (li) {
+    var html = li.innerHTML;
+    var m = html.match(RE);
+    var verb = m ? m[1].toLowerCase() : null;
+    var bucket = verb ? BUCKET[verb] : 'other';
+    var comp = m ? (m[2] || '').trim() : '';
+    var rest = m ? html.slice(m[0].length) : html;
+
+    var icon = (verb && ICON[verb]) || 'mdi-circle-medium';
+    var title = verb ? LABEL[verb] : 'Note';
+    var badge = '<span class="cl-badge ' + bucket + '" title="' + title + '"><i class="mdi ' + icon + '"></i></span>';
+    var chip = comp ? '<span class="cl-comp">' + comp + '</span>' : '';
+    li.innerHTML = badge + chip + '<span class="cl-text">' + rest + '</span>';
+  });
+
+  // Reformat "[3.4.11] - 2026-06-06" -> v3.4.11 · 2026-06-06
+  root.querySelectorAll('h2').forEach(function (h) {
+    var link = h.querySelector('.headerlink');
+    if (link) link.parentNode.removeChild(link);
+    var t = h.textContent.trim();
+    var mm = t.match(/^\[?\s*([0-9][^\]]*?)\s*\]?\s*[-–]\s*(.+)$/);
+    if (mm) {
+      h.innerHTML = '<span class="cl-ver">v' + mm[1] + '</span><span class="cl-date">' + mm[2] + '</span>';
+    }
+  });
+})();
+</script>

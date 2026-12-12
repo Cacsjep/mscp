@@ -1,11 +1,11 @@
 ---
-title: "FlexView Plugin for Milestone XProtect"
+title: "Flex View"
 description: "FlexView plugin for Milestone XProtect Smart Client. Design custom view layouts beyond standard templates with a free-form canvas."
+head:
+  - tag: title
+    content: "FlexView Plugin for Milestone XProtect"
 ---
-
-<div class="show-title" markdown>
-
-# Flex View
+<div class="show-title">
 
 Design custom view layouts beyond the standard view templates. FlexView provides a canvas where you can freely create, resize, move, and arrange panes, then save the result as a standard XProtect view.
 
@@ -20,8 +20,9 @@ Design custom view layouts beyond the standard view templates. FlexView provides
   <source src="../vids/flex_usage.mp4" type="video/mp4">
 </video>
 
-!!! info 
-    Install it only where you need it. There is no security control to let users show or hide this plugin, so install it only on Smart Clients where you want to give users the ability to do this.
+:::note
+Install it only where you need it. There is no security control to let users show or hide this plugin, so install it only on Smart Clients where you want to give users the ability to do this.
+:::
 
 ## Creating Panes
 
@@ -59,8 +60,9 @@ A **view** is a single saved screen with cameras in it. A **layout** is a reusab
 
 Click **Save as Layout** to store the current arrangement as one of those templates.
 
-!!! warning "A layout stores the arrangement only"
-    Layouts carry geometry and nothing else. Cameras and other view item content are not part of a layout, so a view created from one starts empty. If you want to keep the cameras, save a view instead.
+:::caution[A layout stores the arrangement only]
+Layouts carry geometry and nothing else. Cameras and other view item content are not part of a layout, so a view created from one starts empty. If you want to keep the cameras, save a view instead.
+:::
 
 The dialog asks for a name, an optional description, and which layout group to file it under, and previews exactly what will be stored. The panes are written at full precision - the arrangement you drew is the arrangement the template produces.
 
@@ -68,8 +70,9 @@ The dialog asks for a name, an optional description, and which layout group to f
 
 Click **Manage Layouts** to list every layout defined on the site and delete the ones you no longer want. The list shows the owning group, pane count, last-modified date, and description.
 
-!!! danger "Deleting a layout affects everyone"
-    Layouts are shared server configuration, not personal settings. Deleting one removes it from **Add View** for every operator on the site, and it cannot be undone. Views already built from that layout keep working, because each view holds its own copy of the arrangement.
+:::danger[Deleting a layout affects everyone]
+Layouts are shared server configuration, not personal settings. Deleting one removes it from **Add View** for every operator on the site, and it cannot be undone. Views already built from that layout keep working, because each view holds its own copy of the arrangement.
+:::
 
 Both buttons write to the management server and need configuration rights that a standard operator account usually does not have. If either fails, the message names the reason and the full detail is written to `MIPLog.txt` with the `[FlexViewLayout]` prefix.
 

@@ -1,11 +1,11 @@
 ---
-title: "View Carousel Plugin for Milestone XProtect"
+title: "View Carousel"
 description: "View Carousel plugin for Milestone XProtect Smart Client — automatically cycle through entire view layouts on a timer."
+head:
+  - tag: title
+    content: "View Carousel Plugin for Milestone XProtect"
 ---
-
-<div class="show-title" markdown>
-
-# View Carousel
+<div class="show-title">
 
 Cycles through entire views on a timer inside a single pane. Cameras and plugin tiles render live, and you can place multiple carousels in the same view to run them in parallel.
 

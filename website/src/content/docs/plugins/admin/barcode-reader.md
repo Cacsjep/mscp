@@ -1,11 +1,11 @@
 ---
-title: "Barcode Reader Plugin for Milestone XProtect"
+title: "Barcode Reader"
 description: "Barcode Reader plugin for Milestone XProtect - decode QR codes and 1D/2D barcodes from live camera streams. Stores detections as searchable bookmarks and fires rule-engine events for specific known codes."
+head:
+  - tag: title
+    content: "Barcode Reader Plugin for Milestone XProtect"
 ---
-
-<div class="show-title" markdown>
-
-# Barcode Reader
+<div class="show-title">
 
 Decode QR codes and 1D/2D barcodes from live camera streams. Each detection creates a searchable Milestone bookmark and fires analytics events that the Rules engine can act on. Includes a QR Code library where you can generate, preview and export codes whose payload acts as a rule trigger.
 

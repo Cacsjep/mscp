@@ -1,11 +1,11 @@
 ---
-title: "Todo List Plugin for Milestone XProtect"
+title: "Todo List"
 description: "Todo List plugin for Milestone XProtect Smart Client - operator checklist with free-form tasks or pre-defined shift templates that persists across restarts."
+head:
+  - tag: title
+    content: "Todo List Plugin for Milestone XProtect"
 ---
-
-<div class="show-title" markdown>
-
-# Todo List
+<div class="show-title">
 
 Operator checklist view item for XProtect Smart Client. Add ad-hoc tasks
 freely, or define re-usable shift templates and tick them off as a shift

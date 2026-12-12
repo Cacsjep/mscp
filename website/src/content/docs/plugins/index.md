@@ -1,69 +1,12 @@
 ---
-title: "Catalog - All Milestone XProtect Plugins, Drivers & Apps"
+title: "Catalog"
 description: "Browse all free Milestone XProtect add-ons: Smart Client extensions, admin tools, device drivers, and standalone applications for video surveillance."
-hide:
-  - navigation
-  - toc
+head:
+  - tag: title
+    content: "Catalog - All Milestone XProtect Plugins, Drivers & Apps"
+template: splash
+tableOfContents: false
 ---
-
-<style>
-  .plugin-list {
-    border: 1px solid #30363d;
-    border-radius: 6px;
-    overflow: hidden;
-    margin-top: 0.75rem;
-    margin-bottom: 2rem;
-  }
-  .plugin-list a.pr {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 7px 12px;
-    background: transparent;
-    text-decoration: none !important;
-    color: inherit !important;
-    transition: background 0.12s;
-    border-bottom: 1px solid #21262d;
-  }
-  .plugin-list a.pr:last-child {
-    border-bottom: none;
-  }
-  .plugin-list a.pr:hover {
-    background: #161b22;
-  }
-  .pi {
-    width: 28px;
-    height: 28px;
-    border-radius: 6px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    font-size: 14px;
-  }
-  .pi.sc { background: #1e3a2a; color: #3fb950; }
-  .pi.dd { background: #3a2e1a; color: #d29922; }
-  .pi.ap { background: #2a1e3a; color: #bc8cff; }
-  .pi.sa { background: #16273a; color: #58a6ff; }
-  .pt { flex: 1; min-width: 0; }
-  .pn {
-    display: block;
-    font-weight: 500;
-    font-size: 0.68rem;
-    line-height: 1.25;
-    color: #e6edf3;
-  }
-  .pd {
-    display: block;
-    color: #8b949e;
-    font-size: 0.58rem;
-    font-weight: 400;
-    line-height: 1.3;
-  }
-  #smart-client-plugins{
-        margin-top: -40px;
-  }
-</style>
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mdi/font@7/css/materialdesignicons.min.css">
 

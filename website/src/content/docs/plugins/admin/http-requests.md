@@ -1,11 +1,11 @@
 ---
-title: "HTTP Requests Plugin for Milestone XProtect"
+title: "HTTP Requests"
 description: "HTTP Requests plugin for Milestone XProtect — send flexible HTTP requests as event-driven actions for automation and integration."
+head:
+  - tag: title
+    content: "HTTP Requests Plugin for Milestone XProtect"
 ---
-
-<div class="show-title" markdown>
-
-# HTTP Requests
+<div class="show-title">
 
 HTTP requests that are more powerful and flexible.
 

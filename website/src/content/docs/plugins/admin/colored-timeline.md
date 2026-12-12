@@ -1,11 +1,11 @@
 ---
-title: "Colored Timeline Plugin for Milestone XProtect"
+title: "Colored Timeline"
 description: "Colored Timeline plugin for Milestone XProtect: render any pair of camera events (edge motion, line crossings, object analytics, access control, alarms) as colored ribbons or per-event markers on the Smart Client playback timeline."
+head:
+  - tag: title
+    content: "Colored Timeline Plugin for Milestone XProtect"
 ---
-
-<div class="show-title" markdown>
-
-# Colored Timeline
+<div class="show-title">
 
 Built-in timeline only paints sequences in RED for motion or event/permanent recording. Edge motion and other camera-fired events do not appear visual diffrent on the playback timeline at all. This plugin closes that gap.
 
@@ -24,8 +24,9 @@ In Smart Client open **Settings > Timeline** and set both of:
 
 Without these, the plugin's ribbons and markers are silently suppressed by Smart Client. To enforce them across an installation, set the same two values in **Management Client > Smart Client Profiles > (your profile) > Timeline**. Profile values take effect once each operator's Smart Client reconnects.
 
-!!! tip "Multipart Plugin"
-    This plugin consists of **two parts**: one for the **Management Client**, used to configure the rules, and one for the **Smart Client**. This means you also need to install the plugin on **each dedicated Smart Client machine**.
+:::tip[Multipart Plugin]
+This plugin consists of **two parts**: one for the **Management Client**, used to configure the rules, and one for the **Smart Client**. This means you also need to install the plugin on **each dedicated Smart Client machine**.
+:::
 
 ## Quick Start
 

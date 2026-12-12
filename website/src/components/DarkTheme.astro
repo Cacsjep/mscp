@@ -1,0 +1,8 @@
+---
+// MSCP is dark only, like the MkDocs site was: always the dark theme, no theme switch (replaces Starlight's ThemeProvider).
+---
+
+<script is:inline>
+	document.documentElement.dataset.theme = 'dark';
+	window.StarlightThemeProvider = { updatePickers() {} };
+</script>

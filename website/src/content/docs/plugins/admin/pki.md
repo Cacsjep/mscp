@@ -1,18 +1,19 @@
 ---
-title: "PKI Plugin for Milestone XProtect"
+title: "PKI"
 description: "Internal certificate authority and TLS cert vault for Milestone XProtect. Issue Root/Intermediate CAs, generate HTTPS / 802.1X / Service certs, and deploy them with the bundled Cert Installer."
+head:
+  - tag: title
+    content: "PKI Plugin for Milestone XProtect"
 ---
-
-<div class="show-title" markdown>
-
-# PKI
+<div class="show-title">
 
 Run a small internal certificate authority for your XProtect&trade; site without leaving the Management Client. Issue Root and Intermediate CAs, generate HTTPS / 802.1X / Service certificates, import existing ones (PEM, DER, PKCS#12), and deploy them onto each XProtect server with the bundled **PKI Cert Installer**.
 
 Every certificate (and private key, where present) is stored as a MIP item on the Management Server, so the entire vault travels with your XProtect configuration backups.
 
-!!! danger "Restrict who can read these items"
-    Each certificate item stores its PKCS#12 bundle (cert + private key) on the Management Server. **A user that can read a PKI item can extract the private key.** Grant Read only to admin-level operators, and use the per-kind Read permission to keep Root CA private keys away from anyone who only needs to deploy leaf certs. See [Role permissions](#role-permissions) below.
+:::danger[Restrict who can read these items]
+Each certificate item stores its PKCS#12 bundle (cert + private key) on the Management Server. **A user that can read a PKI item can extract the private key.** Grant Read only to admin-level operators, and use the per-kind Read permission to keep Root CA private keys away from anyone who only needs to deploy leaf certs. See [Role permissions](#role-permissions) below.
+:::
 
 <video controls width="100%">
   <source src="../vids/pki_usage.mp4" type="video/mp4">
@@ -43,15 +44,16 @@ The Management Client side only stores certificates. It does not push them into 
 
 A standalone single-file EXE that talks to the same Management Server REST endpoint as the plugin. No MIP SDK runtime required.
 
-1. Download `Mscp.PkiCertInstaller-vX.X.exe` from your local download page at `http://<management-server>/mscp/` (see [Local Download Page](../../getting-started/installation.md#local-download-page))
+1. Download `Mscp.PkiCertInstaller-vX.X.exe` from your local download page at `http://<management-server>/mscp/` (see [Local Download Page](/mscp/getting-started/installation/#local-download-page))
 2. Run it on the target XProtect server **as Administrator**
 3. Sign in to the Management Server with a user that has the required PKI read permissions
 4. Pick the row where **Machine Match** shows *Yes*, click **Install**
 5. For an XProtect service cert: click **Open Server Configurator** and apply the new cert
 6. For a workstation (Smart Client / Mgmt Client): set the Folder filter to **Root CA**, pick the Root, click **Install**. Any Intermediates are installed automatically
 
-!!! info "What the installer does for you"
-    Places the cert in the correct Windows store (LocalMachine\My for leaf certs, LocalMachine\Root for CA certs) and grants the matching XProtect service account the private-key ACL so the service can read it.
+:::note[What the installer does for you]
+Places the cert in the correct Windows store (LocalMachine\My for leaf certs, LocalMachine\Root for CA certs) and grants the matching XProtect service account the private-key ACL so the service can read it.
+:::
 
 ### Manual export
 
@@ -71,8 +73,9 @@ Each PKI kind has its own **Read** and **Edit** permission, granted per role und
 
 The **Overview** node is visible as long as the role has Read on *at least one* kind; the cert grid filters per-row by the same per-kind permissions. The PKI Cert Installer EXE talks to the same REST surface, so the same permissions decide which certs an installer operator can deploy on a given XProtect server.
 
-!!! warning "Treat Root CA Read as the most sensitive grant"
-    Anyone with Root CA Read can export the private key that signs your entire chain. A common pattern is to grant Root Read only to the security team, Intermediate Read to cert operators, and Service / HTTPS / 802.1X Read to installer operators.
+:::caution[Treat Root CA Read as the most sensitive grant]
+Anyone with Root CA Read can export the private key that signs your entire chain. A common pattern is to grant Root Read only to the security team, Intermediate Read to cert operators, and Service / HTTPS / 802.1X Read to installer operators.
+:::
 
 ## Storage and security notes
 

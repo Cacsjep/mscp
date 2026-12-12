@@ -1,11 +1,11 @@
 ---
-title: "Server Log Viewer Plugin for Milestone XProtect"
+title: "Server Log Viewer"
 description: "Server Log Viewer plugin for Milestone XProtect 2026 R1 and newer: browse the System, Audit and Rule-triggered logs stored in VictoriaLogs with time ranges, click-to-toggle filters and text search, no LogsQL needed."
+head:
+  - tag: title
+    content: "Server Log Viewer Plugin for Milestone XProtect"
 ---
-
-<div class="show-title" markdown>
-
-# Server Log Viewer
+<div class="show-title">
 
 Since XProtect 2026 R1 the server logs are stored in VictoriaLogs, and the Management Client only offers a button that opens the VictoriaLogs web UI. Finding anything there means writing LogsQL queries.
 

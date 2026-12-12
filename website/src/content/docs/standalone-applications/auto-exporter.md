@@ -1,22 +1,12 @@
 ---
-title: "Auto Exporter for Milestone XProtect™"
+title: "Auto Exporter"
 description: "Auto Exporter is a standalone Milestone XProtect™ application that runs scheduled and rule-triggered video exports (AVI, XProtect database, or timelapse MP4) on the machine that stores them, with size and age limits, managed from the Management Client."
+head:
+  - tag: title
+    content: "Auto Exporter for Milestone XProtect™"
 ---
 
-<style>
-  .download-card {
-    background: #0c0c0c;
-    border: 1px solid var(--md-default-fg-color--lightest);
-    border-radius: 10px;
-    padding: 28px;
-    margin-bottom: 1.5rem;
-  }
-  .download-card p { font-size: 0.6rem; }
-</style>
-
-<div class="show-title" markdown>
-
-# Auto Exporter
+<div class="show-title">
 
 Automate Milestone XProtect™ video exports on a recurring rule or on demand, and keep them on disk within a bounded size and age. Exports are produced by a standalone agent service running on the machine that stores them, and managed from the Management Client.
 
@@ -30,9 +20,9 @@ Auto Exporter is a standalone application with its own installer and release fee
   <small>Minimum Version: Milestone XProtect™ 2023 R3</small>
 </div>
 
-!!! info "Windows SmartScreen"
-    The installer is not code-signed, so Windows SmartScreen may show a **"Windows protected your PC"** dialog when you run it. This is normal for unsigned open-source software. Click **More info** and then **Run anyway** to proceed.
-
+:::note[Windows SmartScreen]
+The installer is not code-signed, so Windows SmartScreen may show a **"Windows protected your PC"** dialog when you run it. This is normal for unsigned open-source software. Click **More info** and then **Run anyway** to proceed.
+:::
 
 <video controls width="100%">
   <source src="../vids/tut.mp4" type="video/mp4">
@@ -81,8 +71,9 @@ The single installer has two selectable features: **Agent service and tray app**
 
 The plugin feature closes the Management Client and restarts the Event Server during install (the plugin DLL is locked while either runs). The agent feature installs the service plus the tray app, with Start menu and Desktop shortcuts and an autostart entry, and offers to launch the tray when the installer finishes.
 
-!!! note "OEM Installations" 
-    You need manually copy files to the correct destination after installation, and stop and start the services by yourself, you need todo this only for the managment client / event server plugin.
+:::note[OEM Installations]
+You need manually copy files to the correct destination after installation, and stop and start the services by yourself, you need todo this only for the managment client / event server plugin.
+:::
 
 ## Configure the agent (tray app)
 
@@ -94,8 +85,9 @@ The agent signs in to Milestone itself. The tray never logs in: it saves the con
 
 Once connected, the agent appears under **Auto Exporter, Agents** in the Management Client within a few seconds.
 
-!!! note "Recording server reachability"
-    After sign-in the agent checks that it can reach every recording server. If one cannot be reached (often bad DNS, a missing hosts entry, or a firewall), the tray warns about it. Exports for cameras on an unreachable recorder fail until it can be reached.
+:::note[Recording server reachability]
+After sign-in the agent checks that it can reach every recording server. If one cannot be reached (often bad DNS, a missing hosts entry, or a firewall), the tray warns about it. Exports for cameras on an unreachable recorder fail until it can be reached.
+:::
 
 ## Set up a job
 
@@ -121,8 +113,9 @@ The Timelapse format has two capture modes:
 
 For both modes you set the playback **fps**, can tick **Burn in timestamp** to draw the recording time onto each frame, and can enable a **daily window** to use only footage inside a time of day range each day (for example 08:00 to 17:00).
 
-!!! warning "The Smart Client Player is not bundled"
-    The standalone Smart Client Player (the `SmartClient-Player.exe` you get from an export made inside the Smart Client) is **not** included with an XProtect-format export. Milestone only adds the player when the export runs from within the Smart Client itself, so a standalone service cannot produce it. Use **AVI** or **Timelapse** if the recipient has no Milestone software, or open the XProtect export in a Smart Client.
+:::caution[The Smart Client Player is not bundled]
+The standalone Smart Client Player (the `SmartClient-Player.exe` you get from an export made inside the Smart Client) is **not** included with an XProtect-format export. Milestone only adds the player when the export runs from within the Smart Client itself, so a standalone service cannot produce it. Use **AVI** or **Timelapse** if the recipient has no Milestone software, or open the XProtect export in a Smart Client.
+:::
 
 ### Time range
 
@@ -182,8 +175,9 @@ The plugin exposes one action, **Run Auto Export Job**, which you point at a spe
 - **AVI plus encryption was rejected when saving.** AVI does not support encryption. Switch to XProtect or turn encryption off.
 - **A recording server is reported unreachable.** Check name resolution and the firewall from the agent machine to that recorder.
 
-!!! note "Encryption password storage"
-    An export encryption password is stored in the Milestone configuration. Use encryption only where that is acceptable, and restrict configuration database access with Milestone roles.
+:::note[Encryption password storage]
+An export encryption password is stored in the Milestone configuration. Use encryption only where that is acceptable, and restrict configuration database access with Milestone roles.
+:::
 
 ## Changelog
 

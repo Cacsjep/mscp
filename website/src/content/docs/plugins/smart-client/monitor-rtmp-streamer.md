@@ -1,11 +1,11 @@
 ---
-title: "Monitor RTMP Streamer Plugin for Milestone XProtect"
+title: "Monitor RTMP Streamer"
 description: "Monitor RTMP Streamer plugin for Milestone XProtect — capture desktop monitors and stream via RTMP to record operator activity."
+head:
+  - tag: title
+    content: "Monitor RTMP Streamer Plugin for Milestone XProtect"
 ---
-
-<div class="show-title" markdown>
-
-# Monitor RTMP Streamer
+<div class="show-title">
 
 A Smart Client plugin that captures desktop monitors and streams them via RTMP.
 It's useful if you want to record what operators do.

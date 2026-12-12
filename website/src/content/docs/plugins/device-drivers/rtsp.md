@@ -1,11 +1,11 @@
 ---
-title: "RTSP Driver for Milestone XProtect"
+title: "RTSP Driver"
 description: "RTSP Driver for Milestone XProtect - pull RTSP streams with H.264/H.265, audio support, dual streams, and visual diagnostics."
+head:
+  - tag: title
+    content: "RTSP Driver for Milestone XProtect"
 ---
-
-<div class="show-title" markdown>
-
-# RTSP Driver
+<div class="show-title">
 
 A Milestone XProtect device driver that pulls RTSP streams from IP cameras and encoders. Supports H.264 and H.265/HEVC video with audio (AAC, G.711, PCM, G.726), dual streams per channel for adaptive streaming, and rich visual status frames showing connection state, errors, and diagnostics - unlike the built-in Universal Driver which shows no feedback when things go wrong.
 
@@ -24,11 +24,13 @@ After installing, add new hardware in the **Management Client**:
 
 **Credentials:** Enter the camera's RTSP username and password. These are used to authenticate with the RTSP source.
 
-!!! info "Port in Add Hardware wizard is NOT the RTSP port"
-    The port in the Add Hardware wizard is the HTTP management port (default 80). The actual RTSP port is configured separately per channel in the device settings (default 554).
+:::note[Port in Add Hardware wizard is NOT the RTSP port]
+The port in the Add Hardware wizard is the HTTP management port (default 80). The actual RTSP port is configured separately per channel in the device settings (default 554).
+:::
 
-!!! warning "Unique ports required for multiple instances"
-    Each driver instance must use a unique port when adding hardware. If two instances share the same port in the Add Hardware wizard, the second one will fail to add and show as not responding. Use `localhost` or the server IP with a different port for each instance.
+:::caution[Unique ports required for multiple instances]
+Each driver instance must use a unique port when adding hardware. If two instances share the same port in the Add Hardware wizard, the second one will fail to add and show as not responding. Use `localhost` or the server IP with a different port for each instance.
+:::
 
 ### Configuring Channels
 
@@ -47,8 +49,9 @@ Audio is automatically demuxed from the **primary stream** (Stream 1) if the RTS
 
 Supported audio codecs: **AAC**, **G.711** (u-law/A-law), **PCM**, **G.726**.
 
-!!! tip "RTSP path must include audio"
-    Some camera RTSP paths are video-only (e.g. Axis `?videocodec=h265`). Use a path that includes the audio track (e.g. `/axis-media/media.amp` without video-only parameters) for audio to work.
+:::tip[RTSP path must include audio]
+Some camera RTSP paths are video-only (e.g. Axis `?videocodec=h265`). Use a path that includes the audio track (e.g. `/axis-media/media.amp` without video-only parameters) for audio to work.
+:::
 
 <video controls width="100%">
   <source src="../rtsp-vids/add.mp4" type="video/mp4">
@@ -68,8 +71,9 @@ The RTSP Path is the path portion of the RTSP URL (without `rtsp://ip:port`). Th
 | **Hanwha** | `/profile2/media.smp` | `/profile3/media.smp` |
 | **Bosch** | `/video1` | `/video2` |
 
-!!! tip "Leading slash"
-    The driver auto-adds a leading `/` if you forget it - both `axis-media/media.amp` and `/axis-media/media.amp` work.
+:::tip[Leading slash]
+The driver auto-adds a leading `/` if you forget it - both `axis-media/media.amp` and `/axis-media/media.amp` work.
+:::
 
 ## Configuration
 
@@ -102,11 +106,13 @@ The RTSP Path is the path portion of the RTSP URL (without `rtsp://ip:port`). Th
 | **RTSPS (TLS, verify certificate)** | RTSP tunneled over TLS, with the camera certificate validated against the Windows certificate store | Cameras with a CA-signed (trusted) certificate |
 | **RTSPS Untrusted (TLS, skip certificate check)** | RTSP over TLS without certificate validation | Cameras with a self-signed certificate (the common case) |
 
-!!! info "RTSPS uses TLS over TCP"
-    Both RTSPS options always use interleaved TCP transport, since TLS does not apply to UDP. Set the **RTSP Port** to the camera's secure RTSP port (commonly 322 or 443, camera-specific).
+:::note[RTSPS uses TLS over TCP]
+Both RTSPS options always use interleaved TCP transport, since TLS does not apply to UDP. Set the **RTSP Port** to the camera's secure RTSP port (commonly 322 or 443, camera-specific).
+:::
 
-!!! info "UDP Multicast requires camera and network support"
-    The camera must be configured to publish a multicast stream (group address, port and TTL set per-stream in the camera). If the camera offers only unicast, this option fails to connect instead of falling back. The network must also allow multicast end to end: IGMP snooping on switches, and multicast routing if the stream crosses subnets. On a flat LAN it usually works without extra configuration.
+:::note[UDP Multicast requires camera and network support]
+The camera must be configured to publish a multicast stream (group address, port and TTL set per-stream in the camera). If the camera offers only unicast, this option fails to connect instead of falling back. The network must also allow multicast end to end: IGMP snooping on switches, and multicast routing if the stream crosses subnets. On a flat LAN it usually works without extra configuration.
+:::
 
 ### Events
 
@@ -147,8 +153,9 @@ Each driver instance supports **16 independent channels**. Each channel:
 
 To monitor more than 16 cameras, add multiple driver instances with different ports in the Add Hardware wizard.
 
-!!! note "Channel count and licensing"
-    Each enabled channel is a separate camera device in XProtect and consumes a device license. Running many channels at once is real CPU and memory load on the Recording Server (FFmpeg demux per stream), so size the server for the number of streams you intend to pull.
+:::note[Channel count and licensing]
+Each enabled channel is a separate camera device in XProtect and consumes a device license. Running many channels at once is real CPU and memory load on the Recording Server (FFmpeg demux per stream), so size the server for the number of streams you intend to pull.
+:::
 
 ## Troubleshooting
 

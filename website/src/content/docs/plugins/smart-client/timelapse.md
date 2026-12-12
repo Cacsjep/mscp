@@ -1,11 +1,11 @@
 ---
-title: "Timelapse Video Plugin for Milestone XProtect"
+title: "Timelapse"
 description: "Timelapse plugin for Milestone XProtect Smart Client. Generate timelapse videos from recorded cameras with Continuous and Event-based modes and multi-camera grid support."
+head:
+  - tag: title
+    content: "Timelapse Video Plugin for Milestone XProtect"
 ---
-
-<div class="show-title" markdown>
-
-# Timelapse
+<div class="show-title">
 
 A Smart Client workspace plugin that generates timelapse videos from recorded camera footage. Select one or more cameras, pick a time range, choose between **Continuous** or **Event-based** sampling, and the plugin encodes the result into an MP4 and plays it back inside the Smart Client. Supports stitching up to 9 cameras into a single grid.
 
@@ -108,8 +108,9 @@ Playback speed of the generated video (5, 10, 15, 24, or 30 FPS). Total frames �
 | Half (50%) | Each tile scaled to 50% |
 | Quarter (25%) | Each tile scaled to 25% |
 
-!!! info
-    For multi-camera stitch, the total video resolution is per-tile resolution multiplied by the grid dimensions. Use Half or Quarter to keep file sizes manageable with many cameras.
+:::note
+For multi-camera stitch, the total video resolution is per-tile resolution multiplied by the grid dimensions. Use Half or Quarter to keep file sizes manageable with many cameras.
+:::
 
 ## Recording Sequences Card
 
@@ -186,8 +187,9 @@ Number of parallel threads used to fetch frames from the recording server (1-10)
 
 Number of frames fetched per batch before encoding (10-200). Larger batches improve throughput but use more memory. Default: 50.
 
-!!! info
-    Memory usage is bounded to approximately `batch size × frame size` at any time. With a batch size of 200 and 1080p frames, peak memory is roughly 1-1.5 GB. Reduce batch size if memory is a concern.
+:::note
+Memory usage is bounded to approximately `batch size × frame size` at any time. With a batch size of 200 and 1080p frames, peak memory is roughly 1-1.5 GB. Reduce batch size if memory is a concern.
+:::
 
 ### Event Merge Gap
 

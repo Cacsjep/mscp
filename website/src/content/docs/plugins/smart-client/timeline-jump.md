@@ -1,11 +1,11 @@
 ---
-title: "Timeline Jump Plugin for Milestone XProtect"
+title: "Timeline Jump"
 description: "Timeline Jump plugin for Milestone XProtect Smart Client - jump the playback timeline backward or forward by a fixed increment (seconds, minutes, hours, days) without dragging the timeline, and optionally snap the master timeline to the current date and time when entering Playback."
+head:
+  - tag: title
+    content: "Timeline Jump Plugin for Milestone XProtect"
 ---
-
-<div class="show-title" markdown>
-
-# Timeline Jump
+<div class="show-title">
 
 Adds a **Jump** button to the toolbar that opens a small floating panel with one-click increments (`10s`, `30s`, `1m`, `10m`) and a custom Value/Unit picker so you can jump the playback timeline backward or forward by any amount of time without scrubbing. Optionally snaps the master timeline to the current date and time every time the operator enters the Playback workspace.
 

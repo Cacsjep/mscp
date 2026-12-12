@@ -1,11 +1,11 @@
 ---
-title: "Snapshot Report PDF Plugin for Milestone XProtect"
+title: "Snapshot Report"
 description: "Snapshot Report plugin for Milestone XProtect Smart Client — generate PDF reports with live camera snapshots, one camera per page."
+head:
+  - tag: title
+    content: "Snapshot Report PDF Plugin for Milestone XProtect"
 ---
-
-<div class="show-title" markdown>
-
-# Snapshot Report
+<div class="show-title">
 
 A Smart Client workspace plugin that lets users select cameras from a folder tree, grab live snapshots, and generate a PDF report with one camera per page.
 

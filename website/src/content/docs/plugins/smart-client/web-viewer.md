@@ -1,11 +1,11 @@
 ---
-title: "Web Viewer for Milestone XProtect"
+title: "Web Viewer"
 description: "Web Viewer plugin for Milestone XProtect Smart Client - embed any web page (dashboard, status board, intranet site) directly in a view item."
+head:
+  - tag: title
+    content: "Web Viewer for Milestone XProtect"
 ---
-
-<div class="show-title" markdown>
-
-# Web Viewer
+<div class="show-title">
 
 Embed any web page in a Smart Client view item. One URL per view item, rendered with Microsoft Edge WebView2. Built for displaying dashboards (Grafana, Power BI, vendor analytics consoles), I/O status pages, intranet portals, or any internal tool that lives in a browser, alongside camera tiles in the same view.
 

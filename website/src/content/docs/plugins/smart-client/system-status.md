@@ -1,11 +1,11 @@
 ---
-title: "System Status Plugin for Milestone XProtect"
+title: "System Status"
 description: "System Status plugin for Milestone XProtect Smart Client - a toolbar button that opens a System Health window with three tables: recording servers and their storage, every enabled camera with live stream statistics (FPS, bitrate, resolution, codec), used storage and recording span, and the currently connected users. Works across Milestone Federated Architecture, showing the master and all child sites. Also ships a Folder & Role view item showing online cameras per device-tree folder and logged-in users per role, as a list or as dashboard cards."
+head:
+  - tag: title
+    content: "System Status Plugin for Milestone XProtect"
 ---
-
-<div class="show-title" markdown>
-
-# System Status
+<div class="show-title">
 
 Adds a **System Status** button to the Smart Client toolbar. Hovering the button shows a live summary such as `3/19 Cameras  4 Users`. Clicking it opens the **System Health** window, a resizable overview with a summary header and three tables: recording servers and their storage, cameras with live stream statistics, and connected users.
 
