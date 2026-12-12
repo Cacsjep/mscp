@@ -16,6 +16,8 @@
     <PackageReference Include="FontAwesome5" Version="2.1.11" />
     <PackageReference Include="MilestoneSystems.VideoOS.Platform" Version="*-*" />
     <PackageReference Include="PdfSharp" Version="6.*" />
+    <!-- PdfSharp brings System.Security.Cryptography.Pkcs 8.0.1 (GHSA-846f-f764-76mx); 8.0.2 is fixed. -->
+    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="8.0.2" />
   </ItemGroup>
 
   <ItemGroup>

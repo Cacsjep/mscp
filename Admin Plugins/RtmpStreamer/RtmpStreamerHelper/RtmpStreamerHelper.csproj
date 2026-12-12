@@ -14,6 +14,10 @@
   <ItemGroup>
     <PackageReference Include="MilestoneSystems.VideoOS.Platform" Version="23.3.*" />
     <PackageReference Include="MilestoneSystems.VideoOS.Platform.SDK" Version="23.3.*" />
+    <!-- Raise vulnerable packages the Milestone SDK 23.3 brings in (GHSA-ghhp-997w-qr28, GHSA-59j7-ghrg-fj52). -->
+    <PackageReference Include="System.Text.Encodings.Web" Version="4.7.2" />
+    <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="6.34.0" />
+    <PackageReference Include="Microsoft.IdentityModel.JsonWebTokens" Version="6.34.0" />
   </ItemGroup>
 
   <ItemGroup>
