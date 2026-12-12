@@ -1,0 +1,20 @@
+---
+// The explainer video under the hero: what the project is and what it brings, 30 seconds (made in G:\oadmpromo).
+// Loads nothing until it is played; the poster is its first scene.
+interface Props { src: string; poster: string; title: string }
+const { src, poster, title } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<section class="ex-video not-content">
+	<div class="cl-container">
+		<video controls playsinline preload="none" poster={`${base}${poster}`} aria-label={title}>
+			<source src={`${base}${src}`} type="video/mp4" />
+		</video>
+	</div>
+</section>
+
+<style>
+	.ex-video { padding-block: 8px 28px; }
+	.ex-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: var(--pr, 22px); background: var(--face, #141416); }
+</style>
