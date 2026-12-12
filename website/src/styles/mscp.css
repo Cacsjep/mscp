@@ -279,17 +279,6 @@ a.md-button {
 	padding-inline: 20px;
 	font-weight: 600;
 }
-.hero .sl-link-button.minimal {
-	color: var(--sec);
-}
-.disclaimer {
-	max-width: 520px;
-	margin: 0 auto !important;
-	color: var(--faint);
-	font-size: 13px;
-	text-align: center;
-}
-
 /* Catalog: the plugin lists as strips. */
 .sl-markdown-content .plugin-list {
 	display: flex;

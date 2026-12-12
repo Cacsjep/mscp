@@ -22,13 +22,7 @@ hero:
     - text: Feature Request
       link: https://github.com/Cacsjep/mscp/issues/new?template=feature_request.md
       variant: secondary
-    - text: Sponsor this project
-      link: https://github.com/sponsors/Cacsjep
-      icon: heart
-      variant: minimal
 ---
-
-<p class="disclaimer">This is an independent open source project and is not affiliated with, endorsed by, or supported by Milestone Systems. XProtect™ is a trademark of Milestone Systems A/S.</p>
 
 <div class="seo-only">
 MS Community Plugins (MSCP) is a free, open-source collection of plugins and device drivers for Milestone XProtect video management software. Extend your XProtect VMS with Smart Client plugins like FlexView for custom camera layouts, Smart Bar command palette, View Carousel for automatic view cycling, Snapshot Report PDF generation, RDP remote desktop integration, Notepad for operator notes, Weather display, and Monitor RTMP Streamer. Admin plugins include Auditor for video access auditing, Certificate Watchdog for SSL monitoring, PKI for running an internal certificate authority with bundled cert installer, RTMP Streamer for live streaming to YouTube and Twitch, HTTP Requests for event-driven automation, and Server Log Viewer for browsing the XProtect 2026 R1+ server logs with filters instead of LogsQL. Device drivers include an RTMP Push Driver for receiving streams from OBS and drones, and an RTSP Driver with H.264/H.265 and audio support. All plugins are free to download and install on Milestone XProtect Professional, Expert, Corporate, and Essential+.
