@@ -1,7 +1,7 @@
 ---
 // Community look for Starlight (copied by ax-library's design/sync.mjs; do not edit here): the head of the start page
 // (Starlight's Hero). The dotted grid, the page's hero title and tagline as a bold title and a grey lead, the one row
-// of buttons and a line of numbers from GitHub: release downloads over every release, the latest version, stars,
+// of buttons and a line of numbers from GitHub, each with its value first, bold: release downloads over every release, the latest version, stars,
 // the day of the last successful security scan on main (site.scan: the path of its workflow, linked to that run) and
 // the licence. The numbers of src/community.config.mjs ("stats") show first; the browser reads GitHub's and keeps them
 // for an hour.
@@ -26,11 +26,11 @@ const plus = (n) => (n >= 1000 ? `${fmt(Math.floor(n / 100) * 100)}+` : fmt(n));
 		<p class="cl-stats">
 			<span><b data-stat="total" data-fmt="plus">{plus(stats.total)}</b> downloads</span>
 			<span class="sep"></span>
-			<span>version <b data-stat="version">{stats.version}</b></span>
+			<span><b data-stat="version">{stats.version}</b> release</span>
 			<span class="sep"></span>
 			<span><b data-stat="stars">{fmt(stats.stars)}</b> stars</span>
-			{site.scan && <span class="cl-scan" data-cl-scan={site.scan} hidden><span class="sep"></span><a data-scan-link href={`https://github.com/${site.repo}/security`}>security scan <b data-scan-day></b></a></span>}
-			{site.license && <span class="sep"></span><span>{site.license}</span>}
+			{site.scan && <span class="cl-scan" data-cl-scan={site.scan} hidden><span class="sep"></span><a data-scan-link href={`https://github.com/${site.repo}/security`}><b data-scan-day></b> security scan</a></span>}
+			{site.license && <span class="sep"></span><span><b>{site.license}</b> licence</span>}
 		</p>
 	</div>
 </section>
