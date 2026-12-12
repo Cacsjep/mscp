@@ -46,7 +46,7 @@ a.md-button {
 	color: var(--on-fill);
 }
 /* The coloured buttons of the support page: pills with a coloured dot of their old colour. */
-.sl-markdown-content :is(.issue-button, .feature-button, .discuss-button, .discord-button)::before {
+.sl-markdown-content :is(.issue-button, .feature-button, .discord-button)::before {
 	content: '';
 	width: 8px;
 	height: 8px;
@@ -55,7 +55,6 @@ a.md-button {
 }
 .issue-button { --dot: #ff9800; }
 .feature-button { --dot: #7e57c2; }
-.discuss-button { --dot: #3fb950; }
 .discord-button { --dot: #5865f2; }
 
 /* Styles the MkDocs pages carried in <style> blocks, moved here as they were. */
