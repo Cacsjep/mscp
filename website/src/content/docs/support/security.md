@@ -1,6 +1,6 @@
 ---
 title: "Security & Trust"
-description: "Security posture for MS Community Plugins for Milestone XProtect: open-source, public CI builds, CodeQL and OpenSSF Scorecard scanning, coordinated vulnerability disclosure, and a no-telemetry privacy guarantee."
+description: "Security posture for MS Community Plugins for Milestone XProtect: open-source, public CI builds, CodeQL scanning, coordinated vulnerability disclosure, and a no-telemetry privacy guarantee."
 head:
   - tag: title
     content: "Security & Trust - MS Community Plugins"
@@ -14,7 +14,6 @@ page lays out exactly how the project is built, scanned, and disclosed, and what
 the plugins do and do **not** do on your network.
 
 [![Build & Release](https://github.com/Cacsjep/mscp/actions/workflows/build-release.yml/badge.svg)](https://github.com/Cacsjep/mscp/actions/workflows/build-release.yml)
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/Cacsjep/mscp/badge)](https://scorecard.dev/viewer/?uri=github.com/Cacsjep/mscp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/Cacsjep/mscp/blob/main/LICENSE)
 [![Latest release](https://img.shields.io/github/v/release/Cacsjep/mscp?label=release)](https://github.com/Cacsjep/mscp/releases/latest)
 
@@ -77,9 +76,6 @@ docs, not the installed software. The plugins themselves never call home.
 
 - **CodeQL code scanning** runs on the repository to catch common vulnerability
   patterns in the source.
-- **OpenSSF Scorecard** continuously audits the project against supply-chain and
-  security best practices (branch protection, pinned/maintained dependencies,
-  CI hardening, and more). The live score is linked in the badge above.
 - **Dependabot** monitors all dependencies monthly; updates are tracked in the
   [Changelog](/mscp/support/changelog/).
 - **Third-party licenses** are documented in

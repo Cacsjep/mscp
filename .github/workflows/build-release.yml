@@ -267,9 +267,8 @@ jobs:
             *-${{ github.ref_name }}.zip
 
       # SHA-256 checksums of every release artifact, signed with cosign
-      # (keyless, using the job's OIDC token). Scorecard's Signed-Releases
-      # check looks for a signature asset on the release; checksums.txt.sig
-      # satisfies it, and users can verify their downloads against it.
+      # (keyless, using the job's OIDC token), so users can verify their
+      # downloads against checksums.txt.sig.
       - name: Generate SHA-256 checksums
         shell: pwsh
         run: |
