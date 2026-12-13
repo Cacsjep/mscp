@@ -84,6 +84,14 @@ export default {
 				{ name: 'Auto Exporter', href: '/standalone-applications/auto-exporter/', text: 'Scheduled and rule-triggered video exports (AVI, XProtect database, or timelapse MP4), with per-agent size and age limits, managed from the Management Client.' },
 			],
 		},
+		{
+			name: 'Services by Blickholm',
+			icon: 'network',
+			text: 'Paid services of Blickholm GmbH, who supports MSCP. The plugins stay free.',
+			items: [
+				{ name: 'xpremote', href: 'https://blickholm.com/products/xpremote', text: 'Gives your XProtect Mobile Server a name such as yourcompany.xpremote.com with a Let’s Encrypt certificate that renews itself.' },
+			],
+		},
 	],
 	columns: [
 		{
