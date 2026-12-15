@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [3.9.0] - 2026-12-15
 - Add RTSP Streamer: Stream a Smart Client window, an area of it or one part of a view (a camera tile, a map, a plugin) as RTSP. Pick it with a hotkey (default Ctrl+S); the plugin runs its own RTSP server (port 8554, Basic and Digest authentication, TCP and UDP) and encodes Full HD or 4K on the graphics card when there is one.
 - Improve Monitor RTMP Streamer, Remote Control, Remote Manager, Smart Bar, Timeline Jump: Settings pages in one shared look, with Status and Configuration tabs where a plugin has a status, and the save button at the bottom.
 
