@@ -28,6 +28,13 @@
     "description": "Capture desktop monitors and stream via RTMP"
   },
   {
+    "name": "SmartClientToRTSP",
+    "displayName": "RTSP Streamer",
+    "path": "Smart Client Plugins/SmartClientToRTSP",
+    "category": "SmartClient",
+    "description": "Stream a Smart Client window, area or view part as RTSP, picked with a hotkey"
+  },
+  {
     "name": "RTMPDriver",
     "displayName": "RTMP Push Driver",
     "path": "Device Drivers/Rtmp/RTMPDriver",

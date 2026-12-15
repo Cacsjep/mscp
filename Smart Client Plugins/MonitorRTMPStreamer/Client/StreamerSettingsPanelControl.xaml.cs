@@ -29,6 +29,7 @@ namespace MonitorRTMPStreamer.Client
         public StreamerSettingsPanelControl()
         {
             InitializeComponent();
+            CommunitySDK.SettingsTheme.Apply(this);
             DataContext = this;
 
             var config = StreamerConfig.Load();
@@ -188,23 +189,23 @@ namespace MonitorRTMPStreamer.Client
             if (st.IsStreaming)
             {
                 StreamStatus.Text = $"Connected to {st.RtmpUrl}";
-                StreamStatus.Foreground = Brushes.LimeGreen;
+                StreamStatus.Foreground = CommunitySDK.SettingsTheme.Success;
             }
             else if (!string.IsNullOrWhiteSpace(st.RtmpUrl))
             {
                 StreamStatus.Text = "Disconnected";
-                StreamStatus.Foreground = Brushes.Orange;
+                StreamStatus.Foreground = CommunitySDK.SettingsTheme.Danger;
             }
             else
             {
-                StreamStatus.Text = "Disabled (no URL configured)";
-                StreamStatus.Foreground = Brushes.Gray;
+                StreamStatus.Text = "Off (no RTMP address set)";
+                StreamStatus.Foreground = CommunitySDK.SettingsTheme.Muted;
             }
 
             if (st.StreamStarted.HasValue)
             {
                 var uptime = DateTime.Now - st.StreamStarted.Value;
-                UptimeStatus.Text = uptime.TotalHours >= 1
+                UptimeRun.Text = uptime.TotalHours >= 1
                     ? $"{(int)uptime.TotalHours}h {uptime.Minutes}m {uptime.Seconds}s"
                     : uptime.TotalMinutes >= 1
                         ? $"{(int)uptime.TotalMinutes}m {uptime.Seconds}s"
@@ -212,10 +213,11 @@ namespace MonitorRTMPStreamer.Client
             }
             else
             {
-                UptimeStatus.Text = "-";
+                UptimeRun.Text = "-";
             }
 
             ErrorStatus.Text = string.IsNullOrEmpty(st.LastError) ? "" : st.LastError;
+            ErrorCard.Visibility = string.IsNullOrEmpty(st.LastError) ? Visibility.Collapsed : Visibility.Visible;
 
             if (_waitingForRestart && st.RestartCompleted)
             {
@@ -224,6 +226,15 @@ namespace MonitorRTMPStreamer.Client
                 SaveButton.IsEnabled = true;
                 SaveSpinner.Visibility = Visibility.Collapsed;
             }
+        }
+
+        private void Tab_Checked(object sender, RoutedEventArgs e)
+        {
+            if (StatusView == null || ConfigView == null || ActionBar == null) return; // during InitializeComponent
+            var config = ConfigTab.IsChecked == true;
+            StatusView.Visibility = config ? Visibility.Collapsed : Visibility.Visible;
+            ConfigView.Visibility = config ? Visibility.Visible : Visibility.Collapsed;
+            ActionBar.Visibility = config ? Visibility.Visible : Visibility.Collapsed;
         }
 
         private void Apply_Click(object sender, RoutedEventArgs e)

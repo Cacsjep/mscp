@@ -4,29 +4,39 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              mc:Ignorable="d"
-             d:DesignHeight="300"
+             d:DesignHeight="400"
              d:DesignWidth="600">
-    <ScrollViewer VerticalScrollBarVisibility="Auto">
-        <StackPanel Margin="20">
-            <TextBlock Text="Playback Behavior"
-                       FontSize="16"
-                       FontWeight="SemiBold"
-                       Margin="0,0,0,10" />
-            <Border BorderBrush="#555"
-                    BorderThickness="1"
-                    CornerRadius="4"
-                    Padding="15"
-                    Margin="0,0,0,10">
-                <StackPanel>
-                    <CheckBox x:Name="JumpToCurrentCheck"
-                              Content="Jump to current date and time when entering Playback" />
-                    <TextBlock Text="When enabled, the master timeline jumps to the current wall-clock time each time the operator switches into the Playback workspace, including when the Smart Client starts directly in Playback. Tiles in independent playback are left alone."
-                               TextWrapping="Wrap"
-                               Opacity="0.55"
-                               FontSize="11"
-                               Margin="22,6,0,0" />
-                </StackPanel>
-            </Border>
+    <!-- Shared look: CommunitySDK.SettingsTheme (applied in the constructor). -->
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition />
+        </Grid.RowDefinitions>
+
+        <StackPanel Margin="24,20,24,0">
+            <TextBlock Style="{DynamicResource Sdk.PageTitle}" Text="Timeline Jump" />
+            <TextBlock Style="{DynamicResource Sdk.PageDescription}"
+                       Text="A toolbar button that moves the playback timeline back or forward by seconds, minutes, hours or days." />
         </StackPanel>
-    </ScrollViewer>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <!-- Cards fill the width up to 760, left aligned. -->
+            <Grid Margin="24,0,24,24">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" MaxWidth="760" />
+                    <ColumnDefinition Width="0" />
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                <Border Style="{DynamicResource Sdk.Card}">
+                    <StackPanel>
+                        <TextBlock Style="{DynamicResource Sdk.CardTitle}" Text="Playback" />
+                        <CheckBox x:Name="JumpToCurrentCheck" Content="Jump to the current date and time when entering Playback" />
+                        <TextBlock Style="{DynamicResource Sdk.Hint}" Margin="24,6,0,0"
+                                   Text="Each time the operator switches to the Playback workspace, also when the Smart Client starts in Playback, the main timeline jumps to the current time. Tiles in independent playback are left alone." />
+                    </StackPanel>
+                </Border>
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+    </Grid>
 </UserControl>

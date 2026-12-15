@@ -7,6 +7,7 @@ namespace TimelineJump.Client
         public TimelineJumpSettingsPanelControl()
         {
             InitializeComponent();
+            CommunitySDK.SettingsTheme.Apply(this);
             JumpToCurrentCheck.IsChecked = TimelineJumpConfig.JumpToCurrentOnPlayback;
         }
 

@@ -71,6 +71,21 @@
   </Fragment>
   <Fragment>
     <DirectoryRef Id="MSCP_PAYLOAD_DIR">
+      <Component Guid="FBD97AA1-7521-4648-BD09-E2163567381B" Id="cmpZip_SmartClientToRTSP" Bitness="always64">
+        <File Source="!(bindpath.zips)\SmartClientToRTSP-v$(var.Version).zip" Name="SmartClientToRTSP.zip" Id="zip_SmartClientToRTSP" KeyPath="yes" />
+      </Component>
+    </DirectoryRef>
+    <SetProperty Before="CA_Extract_SmartClientToRTSP" Id="CA_Extract_SmartClientToRTSP" Value="Source=[CommonAppDataFolder]Milestone\MSCPPluginPayload\SmartClientToRTSP.zip;Dest=[MIPPLUGINS]SmartClientToRTSP" Sequence="execute" />
+    <CustomAction Id="CA_Extract_SmartClientToRTSP" Return="check" DllEntry="ExtractZipToFolder" BinaryRef="InstallerCustomActions" Execute="deferred" Impersonate="no" />
+    <SetProperty Before="CA_Cleanup_SmartClientToRTSP" Id="CA_Cleanup_SmartClientToRTSP" Value="Dest=[MIPPLUGINS]SmartClientToRTSP" Sequence="execute" />
+    <CustomAction Id="CA_Cleanup_SmartClientToRTSP" Return="ignore" DllEntry="RemoveExtractedFolder" BinaryRef="InstallerCustomActions" Execute="deferred" Impersonate="no" />
+    <InstallExecuteSequence>
+      <Custom Condition="&amp;Feature_SmartClientToRTSP=3" Action="CA_Extract_SmartClientToRTSP" After="InstallFiles" />
+      <Custom Before="RemoveFiles" Condition="(&amp;Feature_SmartClientToRTSP=2) OR REMOVE=&quot;ALL&quot;" Action="CA_Cleanup_SmartClientToRTSP" />
+    </InstallExecuteSequence>
+  </Fragment>
+  <Fragment>
+    <DirectoryRef Id="MSCP_PAYLOAD_DIR">
       <Component Guid="CD278CE8-FBFE-C844-8BE7-5234E7CEB67A" Id="cmpZip_RTMPDriver" Bitness="always64">
         <File Source="!(bindpath.zips)\RTMPDriver-v$(var.Version).zip" Name="RTMPDriver.zip" Id="zip_RTMPDriver" KeyPath="yes" />
       </Component>
@@ -428,6 +443,9 @@
       <Feature Id="Feature_MonitorRTMPStreamer" Description="Capture desktop monitors and stream via RTMP" AllowAdvertise="no" Level="2" Title="Monitor RTMP Streamer" AllowAbsent="yes">
         <ComponentRef Id="cmpZip_MonitorRTMPStreamer" />
       </Feature>
+      <Feature Id="Feature_SmartClientToRTSP" Description="Stream a Smart Client window, area or view part as RTSP, picked with a hotkey" AllowAdvertise="no" Level="2" Title="Smart Client to RTSP" AllowAbsent="yes">
+        <ComponentRef Id="cmpZip_SmartClientToRTSP" />
+      </Feature>
       <Feature Id="Feature_SmartBar" Description="Workspace toolbar button for Smart Client" AllowAdvertise="no" Level="2" Title="Smart Bar" AllowAbsent="yes">
         <ComponentRef Id="cmpZip_SmartBar" />
       </Feature>
@@ -513,6 +531,7 @@
       <ComponentRef Id="cmpZip_Notepad" />
       <ComponentRef Id="cmpZip_SnapReport" />
       <ComponentRef Id="cmpZip_MonitorRTMPStreamer" />
+      <ComponentRef Id="cmpZip_SmartClientToRTSP" />
       <ComponentRef Id="cmpZip_RTMPDriver" />
       <ComponentRef Id="cmpZip_RTMPStreamer" />
       <ComponentRef Id="cmpZip_CertWatchdog" />

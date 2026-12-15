@@ -40,6 +40,7 @@ export default {
 				{ name: 'Notepad', href: '/plugins/smart-client/notepad/', text: 'Simple text editor for operator notes.' },
 				{ name: 'Remote Manager', href: '/plugins/smart-client/remote-manager/', text: 'Unified tree-based manager for hardware web interfaces, custom websites, and RDP connections with drag-and-drop organization.' },
 				{ name: 'Remote Control', href: '/plugins/smart-client/sc-remote-control/', text: 'Control Smart Client remotely via REST API with Swagger UI.' },
+				{ name: 'RTSP Streamer', href: '/plugins/smart-client/rtsp-streamer/', text: 'Stream a Smart Client window, an area of it or one part of a view as RTSP, picked with a hotkey.' },
 				{ name: 'Smart Bar', href: '/plugins/smart-client/smartbar/', text: 'A hotkey-opened command palette for quickly finding and launching cameras, views, commands, and programs with keyboard control, recent items, and undo history.' },
 				{ name: 'Snapshot Report', href: '/plugins/smart-client/snapreport/', text: 'Camera snapshot PDF report generator.' },
 				{ name: 'System Status', href: '/plugins/smart-client/system-status/', text: 'Toolbar button and flyout showing online versus total enabled cameras and the connected users with their client type.' },

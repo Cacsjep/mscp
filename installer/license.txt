@@ -41,8 +41,9 @@ contact@blickholm.com).
 THIRD-PARTY SOFTWARE
 
 This software includes FFmpeg libraries (GPL-3.0) and the x264 encoder
-(GPL-2.0+). By installing the MonitorRTMPStreamer plugin, you acknowledge
-that these components are distributed under the GNU General Public License.
+(GPL-2.0+). By installing the MonitorRTMPStreamer or SmartClientToRTSP plugin,
+you acknowledge that these components are distributed under the GNU General
+Public License.
 Full license texts and source code links are available in
 THIRD-PARTY-NOTICES.txt included with this distribution and at:
 

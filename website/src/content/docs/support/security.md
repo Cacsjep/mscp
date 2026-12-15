@@ -46,6 +46,7 @@ them is opt-in and goes only to a destination **you** configure.
 | RTSP Driver | The camera/RTSP sources you add | Outbound (LAN) | Pulls RTSP streams into XProtect. |
 | RTMP Push Driver | Listens for incoming RTMP/RTMPS | Inbound | Receives pushed streams (e.g. OBS, drones). |
 | Remote Control | Local REST API on a port you set | Inbound | Controls the Smart Client over a local API. |
+| RTSP Streamer | Own RTSP server, TCP port 8554 and a UDP range you set | Inbound | Players and recorders you give the username and password to. |
 
 **All other plugins** (Flex View, Smart Bar, Snapshot Report, Metadata Display,
 Timelapse, Auditor, PKI, System Status, and the rest) operate entirely within

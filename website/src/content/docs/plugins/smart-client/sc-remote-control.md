@@ -389,12 +389,12 @@ See [Example: live multi-gauge overlay](#example-live-multi-gauge-overlay) at th
 
 Open **Settings > Remote Control** in the Smart Client.
 
+The page has two tabs, **Status** and **Configuration**. **Save and restart server** at the bottom applies the settings and restarts the HTTP server.
+
 ### Server Status
 
-Shows whether the server is running, the listen URL, and any errors. Buttons:
-
-- **Restart Server** - Applies settings and restarts the HTTP server
-- **Open Swagger UI** - Opens the interactive API documentation in the browser
+The **Status** tab shows whether the server is running, the listen URL, and any errors.
+**Open API Playground / Docs** opens the interactive API documentation (Swagger UI) in the browser.
 
 ### Network Configuration
 

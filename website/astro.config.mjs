@@ -102,6 +102,7 @@ export default defineConfig({
 								{ label: 'Notepad', slug: 'plugins/smart-client/notepad' },
 								{ label: 'Remote Control', slug: 'plugins/smart-client/sc-remote-control' },
 								{ label: 'Remote Manager', slug: 'plugins/smart-client/remote-manager' },
+								{ label: 'RTSP Streamer', slug: 'plugins/smart-client/rtsp-streamer' },
 								{ label: 'Smart Bar', slug: 'plugins/smart-client/smartbar' },
 								{ label: 'Snapshot Report', slug: 'plugins/smart-client/snapreport' },
 								{ label: 'System Status', slug: 'plugins/smart-client/system-status' },
