@@ -11,6 +11,10 @@ A Smart Client plugin that streams what the operator sees as RTSP: a whole Smart
 or one part of it (a view, a camera tile in a large layout, a map, a plugin). The part is picked with a hotkey,
 and any RTSP player or recorder (VLC, ffmpeg, another VMS) can open the stream.
 
+<video controls width="100%">
+  <source src="../vids/rtsp_streamer_usage.mp4" type="video/mp4">
+</video>
+
 ## Quick Start
 
 1. Open **Settings > RTSP Streamer** and switch to **Configuration**
