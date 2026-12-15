@@ -1,342 +1,249 @@
 <UserControl x:Class="SmartBar.Client.SmartBarSettingsPanelControl"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:fa5="http://schemas.fontawesome.com/icons/"
-             Background="#FF1E1E1E">
+             xmlns:fa5="http://schemas.fontawesome.com/icons/">
 
     <UserControl.Resources>
         <BooleanToVisibilityConverter x:Key="BoolToVis" />
-        <Style x:Key="SectionHeader" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="#FF2196F3" />
-            <Setter Property="FontSize" Value="14" />
-            <Setter Property="FontWeight" Value="SemiBold" />
-            <Setter Property="Margin" Value="0,16,0,8" />
-        </Style>
-        <Style x:Key="LabelText" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="#FFD0D0D0" />
-            <Setter Property="FontSize" Value="13" />
-            <Setter Property="VerticalAlignment" Value="Center" />
-        </Style>
-        <Style x:Key="SmallButton" TargetType="Button">
-            <Setter Property="Background" Value="#FF2A2A2A" />
-            <Setter Property="Foreground" Value="#FFD0D0D0" />
-            <Setter Property="BorderBrush" Value="#FF444444" />
-            <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="Padding" Value="12,4" />
-            <Setter Property="Cursor" Value="Hand" />
-            <Setter Property="FontSize" Value="12" />
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Border x:Name="bd" Background="{TemplateBinding Background}"
-                                BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="3" Padding="{TemplateBinding Padding}">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="bd" Property="Background" Value="#FF363636" />
-                                <Setter TargetName="bd" Property="BorderBrush" Value="#FF555555" />
-                            </Trigger>
-                            <Trigger Property="IsPressed" Value="True">
-                                <Setter TargetName="bd" Property="Background" Value="#FF404040" />
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-        <Style x:Key="DarkTextBox" TargetType="TextBox">
-            <Setter Property="Background" Value="#FF2A2A2A" />
-            <Setter Property="Foreground" Value="#FFD0D0D0" />
-            <Setter Property="BorderBrush" Value="#FF444444" />
-            <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="Padding" Value="6,4" />
-            <Setter Property="FontSize" Value="13" />
-            <Setter Property="CaretBrush" Value="#FFD0D0D0" />
-        </Style>
     </UserControl.Resources>
 
-    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="20">
-        <StackPanel MaxWidth="600">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
 
-            <!-- General -->
-            <TextBlock Text="General" Style="{StaticResource SectionHeader}" />
-            <Border Background="#FF252525" CornerRadius="6" Padding="14,10" Margin="0,0,0,4">
-                <DockPanel>
-                    <TextBlock Text="Invoke key:" Style="{StaticResource LabelText}" />
-                    <Border x:Name="keyRecorderBorder"
-                            DockPanel.Dock="Right" HorizontalAlignment="Right"
-                            Background="#FF2A2A2A" BorderBrush="#FF444444" BorderThickness="1"
-                            CornerRadius="3" Padding="12,4" MinWidth="80" Cursor="Hand"
-                            MouseLeftButtonUp="OnKeyRecorderClick"
-                            Focusable="True" KeyDown="OnKeyRecorderKeyDown"
-                            LostFocus="OnKeyRecorderLostFocus">
-                        <TextBlock x:Name="keyRecorderText" Foreground="#FFD0D0D0" FontSize="13"
-                                   HorizontalAlignment="Center" />
-                    </Border>
-                </DockPanel>
-            </Border>
-            <TextBlock Text="Click to change, then press the desired key. Letters, digits, Esc, Enter, arrows, and Tab are reserved."
-                       Foreground="#FF666666" FontSize="11" Margin="4,0,0,0" TextWrapping="Wrap" />
-
-            <!-- History Settings -->
-            <TextBlock Text="History" Style="{StaticResource SectionHeader}" />
-            <Border Background="#FF252525" CornerRadius="6" Padding="14,10" Margin="0,0,0,4">
-                <DockPanel>
-                    <TextBlock Text="Max undo history entries:" Style="{StaticResource LabelText}" />
-                    <ComboBox x:Name="maxHistoryCombo"
-                              DockPanel.Dock="Right"
-                              HorizontalAlignment="Right"
-                              Width="80"
-                              Background="#FF2A2A2A"
-                              Foreground="#FFD0D0D0"
-                              BorderBrush="#FF444444"
-                              FontSize="13" />
-                </DockPanel>
-            </Border>
-            <TextBlock Text="Number of view and camera changes to remember for undo."
-                       Foreground="#FF666666" FontSize="11" Margin="4,0,0,0" />
-
-            <Border Background="#FF252525" CornerRadius="6" Padding="14,10" Margin="0,4,0,4">
-                <DockPanel>
-                    <TextBlock Text="Max recent items:" Style="{StaticResource LabelText}" />
-                    <ComboBox x:Name="maxRecentCombo"
-                              DockPanel.Dock="Right"
-                              HorizontalAlignment="Right"
-                              Width="80"
-                              Background="#FF2A2A2A"
-                              Foreground="#FFD0D0D0"
-                              BorderBrush="#FF444444"
-                              FontSize="13" />
-                </DockPanel>
-            </Border>
-            <TextBlock Text="Number of recently used cameras and views shown at the top."
-                       Foreground="#FF666666" FontSize="11" Margin="4,0,0,0" />
-
-            <!-- Layout -->
-            <TextBlock Text="Layout" Style="{StaticResource SectionHeader}" />
-            <Border Background="#FF252525" CornerRadius="6" Padding="14,10" Margin="0,0,0,4">
-                <CheckBox x:Name="columnLayoutCheck" Foreground="#FFD0D0D0" FontSize="13"
-                          Checked="OnColumnLayoutChanged" Unchecked="OnColumnLayoutChanged">
-                    <TextBlock Text="Column layout (categories in separate columns)" Foreground="#FFD0D0D0" />
-                </CheckBox>
-            </Border>
-            <TextBlock Text="When enabled, categories are arranged in columns."
-                       Foreground="#FF666666" FontSize="11" Margin="4,0,0,4" TextWrapping="Wrap" />
-
-            <StackPanel x:Name="dimensionsPanel">
-                <Border Background="#FF252525" CornerRadius="6" Padding="14,10" Margin="0,4,0,4">
-                    <DockPanel>
-                        <TextBlock Text="Smart Bar width (%):" Style="{StaticResource LabelText}" />
-                        <TextBox x:Name="paletteWidthBox" Style="{StaticResource DarkTextBox}"
-                                 DockPanel.Dock="Right" HorizontalAlignment="Right" Width="80" />
-                    </DockPanel>
-                </Border>
-                <Border Background="#FF252525" CornerRadius="6" Padding="14,10" Margin="0,0,0,4">
-                    <DockPanel>
-                        <TextBlock Text="Smart Bar max height (%):" Style="{StaticResource LabelText}" />
-                        <TextBox x:Name="paletteHeightBox" Style="{StaticResource DarkTextBox}"
-                                 DockPanel.Dock="Right" HorizontalAlignment="Right" Width="80" />
-                    </DockPanel>
-                </Border>
-            </StackPanel>
-
-            <!-- Categories -->
-            <TextBlock x:Name="categoriesHeader" Text="Categories" Style="{StaticResource SectionHeader}" />
-            <TextBlock x:Name="categoriesHelpText" Text="Reorder and toggle categories. Column assignment applies in column layout mode."
-                       Foreground="#FF666666" FontSize="11" Margin="4,0,0,4" TextWrapping="Wrap" />
-
-            <Grid x:Name="columnHeaderGrid" Margin="10,8,10,4">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="30" />
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="50" />
-                    <ColumnDefinition Width="55" />
-                </Grid.ColumnDefinitions>
-                <TextBlock Grid.Column="1" Text="Category" Foreground="#FF888888" FontSize="11" />
-                <TextBlock x:Name="colHeaderText" Grid.Column="2" Text="Col" Foreground="#FF888888" FontSize="11" HorizontalAlignment="Center" />
-            </Grid>
-
-            <ItemsControl x:Name="categoryList">
-                <ItemsControl.GroupStyle>
-                    <GroupStyle>
-                        <GroupStyle.HeaderTemplate>
-                            <DataTemplate>
-                                <TextBlock Text="{Binding Name, StringFormat='Column {0}'}"
-                                           Foreground="#FF2196F3" FontSize="12" FontWeight="SemiBold"
-                                           Margin="0,10,0,4" />
-                            </DataTemplate>
-                        </GroupStyle.HeaderTemplate>
-                    </GroupStyle>
-                </ItemsControl.GroupStyle>
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate>
-                        <Border Background="#FF252525" CornerRadius="6" Padding="10,6" Margin="0,0,0,3">
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="30" />
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="50" />
-                                    <ColumnDefinition Width="Auto" />
-                                </Grid.ColumnDefinitions>
-                                <CheckBox Grid.Column="0" IsChecked="{Binding Enabled}"
-                                          VerticalAlignment="Center" />
-                                <TextBlock Grid.Column="1" Text="{Binding DisplayName}"
-                                           Foreground="#FFD0D0D0" FontSize="13"
-                                           VerticalAlignment="Center" />
-                                <TextBox Grid.Column="2"
-                                         Text="{Binding Column, UpdateSourceTrigger=PropertyChanged}"
-                                         Style="{StaticResource DarkTextBox}"
-                                         Width="35" HorizontalAlignment="Center"
-                                         TextAlignment="Center" FontSize="12" Padding="4,3"
-                                         Visibility="{Binding IsChecked, ElementName=columnLayoutCheck, Converter={StaticResource BoolToVis}}" />
-                                <StackPanel Grid.Column="3" Orientation="Horizontal" Margin="6,0,0,0"
-                                            VerticalAlignment="Center">
-                                    <Button Width="22" Height="22" Style="{StaticResource SmallButton}"
-                                            Padding="0" Click="OnMoveCategoryUp" ToolTip="Move up">
-                                        <fa5:ImageAwesome Icon="Solid_ChevronUp" Foreground="#FF909090"
-                                                          Width="8" Height="8" />
-                                    </Button>
-                                    <Button Width="22" Height="22" Style="{StaticResource SmallButton}"
-                                            Padding="0" Click="OnMoveCategoryDown" Margin="2,0,0,0"
-                                            ToolTip="Move down">
-                                        <fa5:ImageAwesome Icon="Solid_ChevronDown" Foreground="#FF909090"
-                                                          Width="8" Height="8" />
-                                    </Button>
-                                </StackPanel>
-                            </Grid>
-                        </Border>
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
-
-            <!-- Programs -->
-            <TextBlock Text="Programs" Style="{StaticResource SectionHeader}" Margin="0,24,0,8" />
-            <TextBlock Text="Programs listed here appear in the Smart Bar as launchable items."
-                       Foreground="#FF666666" FontSize="11" Margin="4,0,0,4" />
-
-            <!-- Column headers (margins match Border Padding="10,8" + button widths) -->
-            <Grid Margin="10,8,10,4">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="1.5*" />
-                    <ColumnDefinition Width="28" />
-                    <ColumnDefinition Width="28" />
-                    <ColumnDefinition Width="24" />
-                </Grid.ColumnDefinitions>
-                <TextBlock Grid.Column="0" Text="Name" Foreground="#FF888888" FontSize="11" />
-                <TextBlock Grid.Column="1" Text="Executable path" Foreground="#FF888888" FontSize="11" Margin="6,0,0,0" />
-            </Grid>
-
-            <ItemsControl x:Name="programList">
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate>
-                        <Border Background="#FF252525" CornerRadius="6" Padding="10,8" Margin="0,0,0,4">
-                            <StackPanel>
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="1.5*" />
-                                    <ColumnDefinition Width="Auto" />
-                                    <ColumnDefinition Width="Auto" />
-                                    <ColumnDefinition Width="Auto" />
-                                </Grid.ColumnDefinitions>
-                                <TextBox Grid.Column="0"
-                                         Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}"
-                                         Style="{StaticResource DarkTextBox}"
-                                         Margin="0,0,6,0" />
-                                <TextBox Grid.Column="1"
-                                         Text="{Binding Path, UpdateSourceTrigger=PropertyChanged}"
-                                         Style="{StaticResource DarkTextBox}"
-                                         Margin="0,0,6,0" />
-                                <Button Grid.Column="2"
-                                        Width="24" Height="24"
-                                        Style="{StaticResource SmallButton}"
-                                        Padding="0"
-                                        Click="OnToggleArgs"
-                                        ToolTip="Edit command line arguments"
-                                        Margin="0,0,4,0">
-                                    <fa5:ImageAwesome Icon="Solid_Terminal"
-                                                      Foreground="#FF2196F3"
-                                                      Width="10" Height="10"
-                                                      HorizontalAlignment="Center"
-                                                      VerticalAlignment="Center" />
-                                </Button>
-                                <Button Grid.Column="3"
-                                        Width="24" Height="24"
-                                        Style="{StaticResource SmallButton}"
-                                        Padding="0"
-                                        Click="OnBrowseProgram"
-                                        ToolTip="Browse for executable"
-                                        Margin="0,0,4,0">
-                                    <fa5:ImageAwesome Icon="Solid_FolderOpen"
-                                                      Foreground="#FF2196F3"
-                                                      Width="10" Height="10"
-                                                      HorizontalAlignment="Center"
-                                                      VerticalAlignment="Center" />
-                                </Button>
-                                <Button Grid.Column="4"
-                                        Width="24" Height="24"
-                                        Style="{StaticResource SmallButton}"
-                                        Padding="0"
-                                        Click="OnRemoveProgram"
-                                        ToolTip="Remove program">
-                                    <fa5:ImageAwesome Icon="Solid_Times"
-                                                      Foreground="#FFE05050"
-                                                      Width="9" Height="9"
-                                                      HorizontalAlignment="Center"
-                                                      VerticalAlignment="Center" />
-                                </Button>
-                            </Grid>
-                            <Grid Visibility="{Binding ArgsVisible, Converter={StaticResource BoolToVis}}" Margin="0,6,0,0">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="Auto" />
-                                    <ColumnDefinition Width="*" />
-                                </Grid.ColumnDefinitions>
-                                <TextBlock Grid.Column="0" Text="Args:" Foreground="#FF888888" FontSize="11"
-                                           VerticalAlignment="Center" Margin="0,0,8,0" />
-                                <TextBox Grid.Column="1"
-                                         Text="{Binding Args, UpdateSourceTrigger=PropertyChanged}"
-                                         Style="{StaticResource DarkTextBox}"
-                                         FontSize="12" />
-                            </Grid>
-                            </StackPanel>
-                        </Border>
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
-
-            <Button x:Name="addButton"
-                    Click="OnAddProgram"
-                    Style="{StaticResource SmallButton}"
-                    HorizontalAlignment="Left"
-                    Margin="0,8,0,0">
-                <StackPanel Orientation="Horizontal">
-                    <fa5:ImageAwesome Icon="Solid_Plus" Foreground="#FF2196F3" Width="10" Height="10"
-                                      VerticalAlignment="Center" Margin="0,0,6,0" />
-                    <TextBlock Text="Add program" VerticalAlignment="Center" />
-                </StackPanel>
-            </Button>
-
-            <!-- Validation -->
-            <TextBlock x:Name="validationHint"
-                       Foreground="#FFE05050" FontSize="11" Margin="2,24,0,0"
-                       Visibility="Collapsed" />
-
-            <!-- Restore Defaults -->
-            <Button Click="OnRestoreDefaults"
-                    Style="{StaticResource SmallButton}"
-                    HorizontalAlignment="Left"
-                    Margin="0,24,0,0">
-                <StackPanel Orientation="Horizontal">
-                    <fa5:ImageAwesome Icon="Solid_Undo" Foreground="#FF909090" Width="10" Height="10"
-                                      VerticalAlignment="Center" Margin="0,0,6,0" />
-                    <TextBlock Text="Restore defaults" VerticalAlignment="Center" />
-                </StackPanel>
-            </Button>
-
+        <!-- Header -->
+        <StackPanel Grid.Row="0" Margin="24,20,24,0">
+            <TextBlock Text="Smart Bar" Style="{DynamicResource Sdk.PageTitle}" />
+            <TextBlock Text="A search bar that opens with a key in the Smart Client and finds cameras, views, commands, outputs, events and programs."
+                       Style="{DynamicResource Sdk.PageDescription}" />
         </StackPanel>
-    </ScrollViewer>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <!-- Cards fill the width up to 760, left aligned. -->
+            <Grid Margin="24,16,24,24">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" MaxWidth="760" />
+                    <ColumnDefinition Width="0" />
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+
+                <!-- General -->
+                <Border Style="{DynamicResource Sdk.Card}">
+                    <StackPanel>
+                        <TextBlock Text="General" Style="{DynamicResource Sdk.CardTitle}" />
+                        <TextBlock Text="Invoke key" Style="{DynamicResource Sdk.FieldLabel}" />
+                        <Border x:Name="keyRecorderBorder"
+                                HorizontalAlignment="Left" Width="160" Height="28"
+                                Background="Transparent"
+                                BorderBrush="{DynamicResource Sdk.CardBorderBrush}" BorderThickness="1"
+                                CornerRadius="4" Padding="8,0" Cursor="Hand"
+                                MouseLeftButtonUp="OnKeyRecorderClick"
+                                Focusable="True" KeyDown="OnKeyRecorderKeyDown"
+                                LostFocus="OnKeyRecorderLostFocus">
+                            <TextBlock x:Name="keyRecorderText" Style="{DynamicResource Sdk.Value}"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <TextBlock Text="Click to change, then press the key. Letters, digits, Esc, Enter, arrows and Tab are reserved."
+                                   Style="{DynamicResource Sdk.Hint}" />
+                    </StackPanel>
+                </Border>
+
+                <!-- History -->
+                <Border Style="{DynamicResource Sdk.Card}">
+                    <StackPanel>
+                        <TextBlock Text="History" Style="{DynamicResource Sdk.CardTitle}" />
+                        <WrapPanel>
+                            <StackPanel Margin="0,0,16,8">
+                                <TextBlock Text="Max undo history entries" Style="{DynamicResource Sdk.FieldLabel}" />
+                                <ComboBox x:Name="maxHistoryCombo" Width="90" HorizontalAlignment="Left" />
+                            </StackPanel>
+                            <StackPanel Margin="0,0,16,8">
+                                <TextBlock Text="Max recent items" Style="{DynamicResource Sdk.FieldLabel}" />
+                                <ComboBox x:Name="maxRecentCombo" Width="90" HorizontalAlignment="Left" />
+                            </StackPanel>
+                        </WrapPanel>
+                        <TextBlock Text="Undo history: how many view and camera changes are remembered for undo. Recent items: how many recently used cameras and views are shown at the top."
+                                   Style="{DynamicResource Sdk.Hint}" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Layout -->
+                <Border Style="{DynamicResource Sdk.Card}">
+                    <StackPanel>
+                        <TextBlock Text="Layout" Style="{DynamicResource Sdk.CardTitle}" />
+                        <CheckBox x:Name="columnLayoutCheck"
+                                  Checked="OnColumnLayoutChanged" Unchecked="OnColumnLayoutChanged"
+                                  Content="Column layout (categories in separate columns)" />
+                        <TextBlock Text="When on, categories are arranged in columns."
+                                   Style="{DynamicResource Sdk.Hint}" Margin="0,6,0,12" />
+                        <WrapPanel x:Name="dimensionsPanel">
+                            <StackPanel Margin="0,0,16,8">
+                                <TextBlock Text="Smart Bar width (%)" Style="{DynamicResource Sdk.FieldLabel}" />
+                                <TextBox x:Name="paletteWidthBox" Width="80" HorizontalAlignment="Left" />
+                            </StackPanel>
+                            <StackPanel Margin="0,0,16,8">
+                                <TextBlock Text="Smart Bar max height (%)" Style="{DynamicResource Sdk.FieldLabel}" />
+                                <TextBox x:Name="paletteHeightBox" Width="80" HorizontalAlignment="Left" />
+                            </StackPanel>
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Categories -->
+                <Border Style="{DynamicResource Sdk.Card}">
+                    <StackPanel>
+                        <TextBlock x:Name="categoriesHeader" Text="Categories" Style="{DynamicResource Sdk.CardTitle}" />
+                        <TextBlock x:Name="categoriesHelpText"
+                                   Text="Reorder and turn categories on or off. The column applies in column layout."
+                                   Style="{DynamicResource Sdk.Hint}" Margin="0,0,0,10" />
+
+                        <Grid x:Name="columnHeaderGrid">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="30" />
+                                <ColumnDefinition Width="*" MaxWidth="240" />
+                                <ColumnDefinition Width="56" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="1" Text="Category" Style="{DynamicResource Sdk.FieldLabel}" />
+                            <TextBlock x:Name="colHeaderText" Grid.Column="2" Text="Column"
+                                       Style="{DynamicResource Sdk.FieldLabel}" HorizontalAlignment="Center" />
+                        </Grid>
+
+                        <ItemsControl x:Name="categoryList">
+                            <ItemsControl.GroupStyle>
+                                <GroupStyle>
+                                    <GroupStyle.HeaderTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding Name, StringFormat='Column {0}'}"
+                                                       Style="{DynamicResource Sdk.FieldLabel}" Margin="0,10,0,6" />
+                                        </DataTemplate>
+                                    </GroupStyle.HeaderTemplate>
+                                </GroupStyle>
+                            </ItemsControl.GroupStyle>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,0,0,6">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="30" />
+                                            <ColumnDefinition Width="*" MaxWidth="240" />
+                                            <ColumnDefinition Width="56" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <CheckBox Grid.Column="0" IsChecked="{Binding Enabled}"
+                                                  VerticalAlignment="Center" />
+                                        <TextBlock Grid.Column="1" Text="{Binding DisplayName}"
+                                                   Style="{DynamicResource Sdk.Value}" VerticalAlignment="Center" />
+                                        <TextBox Grid.Column="2"
+                                                 Text="{Binding Column, UpdateSourceTrigger=PropertyChanged}"
+                                                 Width="44" HorizontalAlignment="Center" TextAlignment="Center"
+                                                 Visibility="{Binding IsChecked, ElementName=columnLayoutCheck, Converter={StaticResource BoolToVis}}" />
+                                        <StackPanel Grid.Column="3" Orientation="Horizontal" Margin="8,0,0,0"
+                                                    VerticalAlignment="Center">
+                                            <Button Width="28" Padding="0" Click="OnMoveCategoryUp" ToolTip="Move up">
+                                                <fa5:ImageAwesome Icon="Solid_ChevronUp" Foreground="{DynamicResource Sdk.MutedBrush}"
+                                                                  Width="9" Height="9" />
+                                            </Button>
+                                            <Button Width="28" Padding="0" Click="OnMoveCategoryDown" Margin="4,0,0,0"
+                                                    ToolTip="Move down">
+                                                <fa5:ImageAwesome Icon="Solid_ChevronDown" Foreground="{DynamicResource Sdk.MutedBrush}"
+                                                                  Width="9" Height="9" />
+                                            </Button>
+                                        </StackPanel>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <!-- Programs -->
+                <Border Style="{DynamicResource Sdk.Card}">
+                    <StackPanel>
+                        <TextBlock Text="Programs" Style="{DynamicResource Sdk.CardTitle}" />
+                        <TextBlock Text="Programs listed here appear in the Smart Bar and can be started from it."
+                                   Style="{DynamicResource Sdk.Hint}" Margin="0,0,0,10" />
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" MaxWidth="180" />
+                                <ColumnDefinition Width="2*" MaxWidth="340" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="Name" Style="{DynamicResource Sdk.FieldLabel}" />
+                            <TextBlock Grid.Column="1" Text="Executable path" Style="{DynamicResource Sdk.FieldLabel}" Margin="8,0,0,5" />
+                            <!-- Keeps the header columns as wide as the rows' columns. -->
+                            <Border Grid.Column="2" Width="112" />
+                        </Grid>
+
+                        <ItemsControl x:Name="programList">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Margin="0,0,0,8">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*" MaxWidth="180" />
+                                                <ColumnDefinition Width="2*" MaxWidth="340" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBox Grid.Column="0"
+                                                     Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" />
+                                            <TextBox Grid.Column="1" Margin="8,0,0,0"
+                                                     Text="{Binding Path, UpdateSourceTrigger=PropertyChanged}" />
+                                            <StackPanel Grid.Column="2" Orientation="Horizontal" Width="104" Margin="8,0,0,0">
+                                                <Button Width="28" Padding="0" Click="OnToggleArgs"
+                                                        ToolTip="Edit command line arguments">
+                                                    <fa5:ImageAwesome Icon="Solid_Terminal" Foreground="{DynamicResource Sdk.AccentBrush}"
+                                                                      Width="10" Height="10" />
+                                                </Button>
+                                                <Button Width="28" Padding="0" Click="OnBrowseProgram" Margin="4,0,0,0"
+                                                        ToolTip="Browse for executable">
+                                                    <fa5:ImageAwesome Icon="Solid_FolderOpen" Foreground="{DynamicResource Sdk.AccentBrush}"
+                                                                      Width="10" Height="10" />
+                                                </Button>
+                                                <Button Width="28" Padding="0" Click="OnRemoveProgram" Margin="4,0,0,0"
+                                                        ToolTip="Remove program">
+                                                    <fa5:ImageAwesome Icon="Solid_Times" Foreground="{DynamicResource Sdk.DangerBrush}"
+                                                                      Width="9" Height="9" />
+                                                </Button>
+                                            </StackPanel>
+                                        </Grid>
+                                        <StackPanel Margin="0,8,0,0" MaxWidth="528" HorizontalAlignment="Stretch"
+                                                    Visibility="{Binding ArgsVisible, Converter={StaticResource BoolToVis}}">
+                                            <TextBlock Text="Command line arguments" Style="{DynamicResource Sdk.FieldLabel}" />
+                                            <TextBox Text="{Binding Args, UpdateSourceTrigger=PropertyChanged}" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <Button x:Name="addButton" Click="OnAddProgram" Margin="0,4,0,0">
+                            <StackPanel Orientation="Horizontal">
+                                <fa5:ImageAwesome Icon="Solid_Plus" Foreground="{DynamicResource Sdk.AccentBrush}"
+                                                  Width="10" Height="10" VerticalAlignment="Center" Margin="0,0,6,0" />
+                                <TextBlock Text="Add program" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </Border>
+
+                <!-- Validation -->
+                <TextBlock x:Name="validationHint" Style="{DynamicResource Sdk.Error}"
+                           Margin="0,0,0,12" Visibility="Collapsed" />
+
+                <!-- Restore defaults -->
+                <Button Click="OnRestoreDefaults">
+                    <StackPanel Orientation="Horizontal">
+                        <fa5:ImageAwesome Icon="Solid_Undo" Foreground="{DynamicResource Sdk.MutedBrush}"
+                                          Width="10" Height="10" VerticalAlignment="Center" Margin="0,0,6,0" />
+                        <TextBlock Text="Restore defaults" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+    </Grid>
 </UserControl>

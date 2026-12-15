@@ -6,91 +6,140 @@
              mc:Ignorable="d"
              d:DesignHeight="700"
              d:DesignWidth="600">
-    <ScrollViewer VerticalScrollBarVisibility="Auto">
-        <StackPanel Margin="20">
+    <!-- Shared look: CommunitySDK.SettingsTheme (applied in the constructor). -->
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
 
-            <!-- ═══ STATUS ═══ -->
-            <TextBlock Text="Status" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,10" />
-            <Border BorderBrush="#555" BorderThickness="1" CornerRadius="4" Padding="15" Margin="0,0,0,20">
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="*" />
-                    </Grid.ColumnDefinitions>
-                    <Grid.RowDefinitions>
-                        <RowDefinition />
-                        <RowDefinition />
-                        <RowDefinition />
-                        <RowDefinition />
-                        <RowDefinition />
-                        <RowDefinition />
-                        <RowDefinition />
-                        <RowDefinition />
-                    </Grid.RowDefinitions>
-
-                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Capture:" FontWeight="SemiBold" Margin="0,0,15,4" />
-                    <TextBlock Grid.Row="0" Grid.Column="1" x:Name="CaptureStatus" />
-
-                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Resolution:" FontWeight="SemiBold" Margin="0,0,15,4" />
-                    <TextBlock Grid.Row="1" Grid.Column="1" x:Name="ResolutionStatus" />
-
-                    <TextBlock Grid.Row="2" Grid.Column="0" Text="Capture Mode:" FontWeight="SemiBold" Margin="0,0,15,4" />
-                    <TextBlock Grid.Row="2" Grid.Column="1" x:Name="CaptureModeStatus" />
-
-                    <TextBlock Grid.Row="3" Grid.Column="0" Text="Performance:" FontWeight="SemiBold" Margin="0,0,15,4" />
-                    <TextBlock Grid.Row="3" Grid.Column="1" x:Name="PerfStatus" />
-
-                    <TextBlock Grid.Row="4" Grid.Column="0" Text="Max FPS:" FontWeight="SemiBold" Margin="0,0,15,4" />
-                    <TextBlock Grid.Row="4" Grid.Column="1" x:Name="MaxFpsStatus" />
-
-                    <TextBlock Grid.Row="5" Grid.Column="0" Text="Stream:" FontWeight="SemiBold" Margin="0,0,15,4" />
-                    <TextBlock Grid.Row="5" Grid.Column="1" x:Name="StreamStatus" />
-
-                    <TextBlock Grid.Row="6" Grid.Column="0" Text="Uptime:" FontWeight="SemiBold" Margin="0,0,15,4" />
-                    <TextBlock Grid.Row="6" Grid.Column="1" x:Name="UptimeStatus" />
-
-                    <TextBlock Grid.Row="7" Grid.Column="0" Grid.ColumnSpan="2" x:Name="ErrorStatus"
-                               Foreground="#FF4444" TextWrapping="Wrap" Margin="0,6,0,0" />
-                </Grid>
+        <!-- Header -->
+        <StackPanel Margin="24,20,24,0">
+            <TextBlock Style="{DynamicResource Sdk.PageTitle}" Text="Monitor RTMP Streamer" />
+            <TextBlock Style="{DynamicResource Sdk.PageDescription}"
+                       Text="Captures the monitors of this PC and streams them to an RTMP server." />
+            <Border Style="{DynamicResource Sdk.SegmentBar}">
+                <StackPanel Orientation="Horizontal">
+                    <RadioButton x:Name="StatusTab" Style="{DynamicResource Sdk.Segment}" GroupName="RtmpStreamerTabs"
+                                 MinWidth="130" Content="Status" IsChecked="True" Checked="Tab_Checked" />
+                    <RadioButton x:Name="ConfigTab" Style="{DynamicResource Sdk.Segment}" GroupName="RtmpStreamerTabs"
+                                 MinWidth="130" Content="Configuration" Checked="Tab_Checked" />
+                </StackPanel>
             </Border>
-
-            <!-- ═══ MONITORS LAYOUT ═══ -->
-            <TextBlock Text="Monitors" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,5" />
-            <TextBlock Text="Click a monitor to toggle capture. If none are selected, all are captured."
-                       TextWrapping="Wrap" Margin="0,0,0,10" Opacity="0.7" />
-
-            <Border BorderBrush="#555" BorderThickness="1" CornerRadius="4" Margin="0,0,0,20" Background="#1a1a1a">
-                <Canvas x:Name="MonitorCanvas" Height="180" ClipToBounds="True" />
-            </Border>
-
-            <!-- ═══ RTMP ═══ -->
-            <TextBlock Text="RTMP Streaming" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,10" />
-
-            <TextBlock Text="RTMP URL:" Margin="0,0,0,5" />
-            <TextBox Text="{Binding RtmpUrl, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,5" />
-            <TextBlock Text="e.g. rtmp://server:1935/live/stream  (leave empty to disable)"
-                       Opacity="0.7" TextWrapping="Wrap" Margin="0,0,0,20" />
-
-            <!-- ═══ FPS ═══ -->
-            <TextBlock Text="Frame Rate" FontSize="16" FontWeight="SemiBold" Margin="0,0,0,5" />
-            <TextBlock TextWrapping="Wrap" Margin="0,0,0,8" Opacity="0.7"
-                       Text="Controls how many frames per second are captured and streamed. Higher values produce smoother video but increase CPU and network usage. Check the 'Max FPS' value in the Status panel above to see what your system can sustain." />
-            <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
-                <ComboBox x:Name="FpsCombo" Width="90" SelectedValuePath="Content" />
-                <TextBlock x:Name="FpsHint" Margin="10,0,0,0" VerticalAlignment="Center"
-                           FontStyle="Italic" Opacity="0.7" />
-            </StackPanel>
-            <TextBlock TextWrapping="Wrap" Margin="0,4,0,20" Opacity="0.55" FontSize="11"
-                       Text="Capture mode is auto-detected. DXGI (GPU) is used when available and provides very fast capture (~5-20ms) regardless of resolution or monitor count. GDI (CPU) is used as fallback (e.g. over RDP) and scales linearly with resolution (~40ms per monitor at 1080p). More monitors means a wider stitched image and higher encode time." />
-
-            <!-- Save button + spinner -->
-            <StackPanel Orientation="Horizontal">
-                <Button x:Name="SaveButton" Content="Save &amp; Restart Stream" Padding="20,8" MinHeight="32" Click="Apply_Click"
-                        Foreground="White" Background="#3399FF" BorderBrush="#2277CC" />
-                <TextBlock x:Name="SaveSpinner" Text="Restarting..." Margin="12,0,0,0"
-                           VerticalAlignment="Center" FontStyle="Italic" Opacity="0.7" Visibility="Collapsed" />
-            </StackPanel>
-
         </StackPanel>
-    </ScrollViewer>
+
+        <!-- Status -->
+        <ScrollViewer x:Name="StatusView" Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <!-- Cards fill the width up to 760, left aligned. -->
+            <Grid Margin="24,16,24,24">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" MaxWidth="760" />
+                    <ColumnDefinition Width="0" />
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                <Border Style="{DynamicResource Sdk.Card}">
+                    <StackPanel>
+                        <TextBlock Style="{DynamicResource Sdk.CardTitle}" Text="Stream" />
+                        <TextBlock x:Name="StreamStatus" Style="{DynamicResource Sdk.Value}" FontSize="16" FontWeight="SemiBold" />
+                        <TextBlock Style="{DynamicResource Sdk.Hint}">
+                            <Run Text="Uptime" /> <Run x:Name="UptimeRun" />
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{DynamicResource Sdk.Card}">
+                    <StackPanel>
+                        <TextBlock Style="{DynamicResource Sdk.CardTitle}" Text="Capture" />
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="130" />
+                                <ColumnDefinition />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <TextBlock Grid.Row="0" Style="{DynamicResource Sdk.FieldLabel}" FontSize="13" Text="Monitors" />
+                            <TextBlock Grid.Row="0" Grid.Column="1" x:Name="CaptureStatus" Style="{DynamicResource Sdk.Value}" Margin="0,0,0,8" />
+                            <TextBlock Grid.Row="1" Style="{DynamicResource Sdk.FieldLabel}" FontSize="13" Text="Resolution" />
+                            <TextBlock Grid.Row="1" Grid.Column="1" x:Name="ResolutionStatus" Style="{DynamicResource Sdk.Value}" Margin="0,0,0,8" />
+                            <TextBlock Grid.Row="2" Style="{DynamicResource Sdk.FieldLabel}" FontSize="13" Text="Capture method" />
+                            <TextBlock Grid.Row="2" Grid.Column="1" x:Name="CaptureModeStatus" Style="{DynamicResource Sdk.Value}" Margin="0,0,0,8" />
+                            <TextBlock Grid.Row="3" Style="{DynamicResource Sdk.FieldLabel}" FontSize="13" Text="Time per frame" />
+                            <TextBlock Grid.Row="3" Grid.Column="1" x:Name="PerfStatus" Style="{DynamicResource Sdk.Value}" Margin="0,0,0,8" />
+                            <TextBlock Grid.Row="4" Style="{DynamicResource Sdk.FieldLabel}" FontSize="13" Text="Max frame rate" />
+                            <TextBlock Grid.Row="4" Grid.Column="1" x:Name="MaxFpsStatus" Style="{DynamicResource Sdk.Value}" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <Border x:Name="ErrorCard" Style="{DynamicResource Sdk.Card}" BorderBrush="{DynamicResource Sdk.DangerBrush}" Visibility="Collapsed">
+                    <StackPanel>
+                        <TextBlock Style="{DynamicResource Sdk.CardTitle}" Text="Problem" />
+                        <TextBlock x:Name="ErrorStatus" Style="{DynamicResource Sdk.Error}" />
+                    </StackPanel>
+                </Border>
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+
+        <!-- Configuration -->
+        <ScrollViewer x:Name="ConfigView" Grid.Row="1" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+            <!-- Cards fill the width up to 760, left aligned. -->
+            <Grid Margin="24,16,24,24">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" MaxWidth="760" />
+                    <ColumnDefinition Width="0" />
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                <Border Style="{DynamicResource Sdk.Card}">
+                    <StackPanel>
+                        <TextBlock Style="{DynamicResource Sdk.CardTitle}" Text="Monitors" />
+                        <Border BorderBrush="{DynamicResource Sdk.CardBorderBrush}" BorderThickness="1" CornerRadius="4">
+                            <Canvas x:Name="MonitorCanvas" Height="180" ClipToBounds="True" />
+                        </Border>
+                        <TextBlock Style="{DynamicResource Sdk.Hint}"
+                                   Text="Click a monitor to capture it or not. When none is selected, all are captured." />
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{DynamicResource Sdk.Card}">
+                    <StackPanel>
+                        <TextBlock Style="{DynamicResource Sdk.CardTitle}" Text="Stream" />
+                        <WrapPanel>
+                            <StackPanel Margin="0,0,16,8">
+                                <TextBlock Style="{DynamicResource Sdk.FieldLabel}" Text="RTMP address" />
+                                <TextBox Width="420" HorizontalAlignment="Left"
+                                         Text="{Binding RtmpUrl, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+                            </StackPanel>
+                            <StackPanel Margin="0,0,16,8">
+                                <TextBlock Style="{DynamicResource Sdk.FieldLabel}" Text="Frame rate" />
+                                <ComboBox x:Name="FpsCombo" Width="100" HorizontalAlignment="Left" SelectedValuePath="Content" />
+                            </StackPanel>
+                        </WrapPanel>
+                        <TextBlock x:Name="FpsHint" Style="{DynamicResource Sdk.Hint}" Margin="0,0,0,0" />
+                        <TextBlock Style="{DynamicResource Sdk.Hint}"
+                                   Text="For example rtmp://server:1935/live/stream. Leave it empty to stop streaming. A higher frame rate is smoother but needs more CPU and network; the Status page shows what this PC can keep up." />
+                        <TextBlock Style="{DynamicResource Sdk.Hint}"
+                                   Text="The capture method is chosen by itself: DXGI (graphics card, about 5 to 20 ms whatever the size) when possible, otherwise GDI (CPU, for example over RDP, about 40 ms per Full HD monitor)." />
+                    </StackPanel>
+                </Border>
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+
+        <!-- Save -->
+        <Border x:Name="ActionBar" Grid.Row="2" Style="{DynamicResource Sdk.ActionBar}" Visibility="Collapsed">
+            <StackPanel Orientation="Horizontal">
+                <Button x:Name="SaveButton" Style="{DynamicResource Sdk.PrimaryButton}" Content="Save and restart stream"
+                        MinWidth="190" Click="Apply_Click" />
+                <TextBlock x:Name="SaveSpinner" Style="{DynamicResource Sdk.Hint}" Text="Restarting..."
+                           Margin="16,0,0,0" VerticalAlignment="Center" Visibility="Collapsed" />
+            </StackPanel>
+        </Border>
+    </Grid>
 </UserControl>

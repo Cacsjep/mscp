@@ -81,7 +81,7 @@ Then press **Back** to subtract, **Forward** to add. Example: `Value = 15`, `Uni
 
 Smart Client opens the Playback workspace at whatever time the master timeline last had, which is rarely useful when an operator switches into Playback to review what is happening **right now**. Timeline Jump can do that automatically.
 
-**Setting:** *Settings -> Timeline Jump -> Jump to current date and time when entering Playback*
+**Setting:** *Settings -> Timeline Jump -> Jump to the current date and time when entering Playback*
 
 **Default:** On.
 
@@ -97,6 +97,6 @@ The setting is stored at `%ProgramData%\Milestone\TimelineJump\config.xml` and a
 | Jump button is grayed in Live | Expected. Enable independent playback on a tile (the per-tile clock icon on the camera) and the button activates. |
 | Quick chip click does nothing visible | The camera has no recordings within 30 days of the target. Check `MIPLog.txt` under category `TimelineJump` to see what target time was sent. |
 | Flyout opens off-screen on multi-monitor | The flyout positions itself near the cursor and clamps to the working area; if it gets stuck, drag it from the title-bar area. |
-| Playback timeline does not snap to "now" on entry | Confirm *Settings -> Timeline Jump -> Jump to current date and time when entering Playback* is ticked. If it is off, switching into Playback leaves the timeline at its previous position. Tiles in independent playback are intentionally not moved. |
+| Playback timeline does not snap to "now" on entry | Confirm *Settings -> Timeline Jump -> Jump to the current date and time when entering Playback* is ticked. If it is off, switching into Playback leaves the timeline at its previous position. Tiles in independent playback are intentionally not moved. |
 
 </div>

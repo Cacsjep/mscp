@@ -24,6 +24,7 @@ namespace SmartBar.Client
         public SmartBarSettingsPanelControl()
         {
             InitializeComponent();
+            CommunitySDK.SettingsTheme.Apply(this);
 
             for (int i = 5; i <= 30; i += 5)
                 maxHistoryCombo.Items.Add(i);
@@ -275,7 +276,7 @@ namespace SmartBar.Client
         {
             _recordingKey = true;
             keyRecorderText.Text = "Press a key...";
-            keyRecorderBorder.BorderBrush = new SolidColorBrush(Color.FromRgb(0x33, 0x99, 0xFF));
+            keyRecorderBorder.SetResourceReference(Border.BorderBrushProperty, "Sdk.AccentBrush");
             keyRecorderBorder.Focus();
         }
 
@@ -336,7 +337,7 @@ namespace SmartBar.Client
             }
 
             _recordingKey = false;
-            keyRecorderBorder.BorderBrush = new SolidColorBrush(Color.FromRgb(0x44, 0x44, 0x44));
+            keyRecorderBorder.SetResourceReference(Border.BorderBrushProperty, "Sdk.CardBorderBrush");
         }
 
         private void OnKeyRecorderLostFocus(object sender, RoutedEventArgs e)
@@ -344,7 +345,7 @@ namespace SmartBar.Client
             if (!_recordingKey) return;
             _recordingKey = false;
             keyRecorderText.Text = FormatKeyCombo(_invokeModifiers, _invokeKey);
-            keyRecorderBorder.BorderBrush = new SolidColorBrush(Color.FromRgb(0x44, 0x44, 0x44));
+            keyRecorderBorder.SetResourceReference(Border.BorderBrushProperty, "Sdk.CardBorderBrush");
         }
 
         public void Save()

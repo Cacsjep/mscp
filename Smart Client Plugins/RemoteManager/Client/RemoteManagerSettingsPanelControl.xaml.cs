@@ -7,6 +7,7 @@ namespace RemoteManager.Client
         public RemoteManagerSettingsPanelControl()
         {
             InitializeComponent();
+            CommunitySDK.SettingsTheme.Apply(this);
 
             RemoteManagerConfig.Load();
             HideCredentialBarCheck.IsChecked = RemoteManagerConfig.HideCredentialBar;

@@ -6,32 +6,37 @@
              mc:Ignorable="d"
              d:DesignHeight="400"
              d:DesignWidth="600">
-    <ScrollViewer VerticalScrollBarVisibility="Auto">
-        <StackPanel Margin="20">
+    <!-- Shared look: CommunitySDK.SettingsTheme (applied in the constructor). -->
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition />
+        </Grid.RowDefinitions>
 
-            <TextBlock Text="Security"
-                       FontSize="16"
-                       FontWeight="SemiBold"
-                       Margin="0,0,0,10" />
-
-            <Border BorderBrush="#555"
-                    BorderThickness="1"
-                    CornerRadius="4"
-                    Padding="15"
-                    Margin="0,0,0,20">
-                <StackPanel>
-                    <CheckBox x:Name="HideCredentialBarCheck"
-                              Content="Hide credentials toolbar"
-                              FontSize="13"
-                              Margin="0,0,0,6" />
-                    <TextBlock Text="When enabled, the toolbar that shows hardware usernames and passwords (with Copy and Show buttons) is hidden inside the Remote Manager workspace. Recommended for installations where operators must not see or copy device credentials."
-                               TextWrapping="Wrap"
-                               Opacity="0.75"
-                               FontSize="12"
-                               Margin="24,0,0,0" />
-                </StackPanel>
-            </Border>
-
+        <StackPanel Margin="24,20,24,0">
+            <TextBlock Style="{DynamicResource Sdk.PageTitle}" Text="Remote Manager" />
+            <TextBlock Style="{DynamicResource Sdk.PageDescription}"
+                       Text="A workspace for device web pages, other websites and RDP connections, filtered by tags." />
         </StackPanel>
-    </ScrollViewer>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <!-- Cards fill the width up to 760, left aligned. -->
+            <Grid Margin="24,0,24,24">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" MaxWidth="760" />
+                    <ColumnDefinition Width="0" />
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                <Border Style="{DynamicResource Sdk.Card}">
+                    <StackPanel>
+                        <TextBlock Style="{DynamicResource Sdk.CardTitle}" Text="Security" />
+                        <CheckBox x:Name="HideCredentialBarCheck" Content="Hide the credentials toolbar" />
+                        <TextBlock Style="{DynamicResource Sdk.Hint}" Margin="24,6,0,0"
+                                   Text="Hides the toolbar that shows device usernames and passwords (with Copy and Show) in the Remote Manager workspace. Use it where operators must not see or copy device credentials." />
+                    </StackPanel>
+                </Border>
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+    </Grid>
 </UserControl>

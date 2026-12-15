@@ -16,11 +16,11 @@ It's useful if you want to record what operators do.
 
 ## Quick Start
 
-1. Open the Monitor RTMP Streamer panel
+1. Open **Settings > Monitor RTMP Streamer** and switch to **Configuration**
 2. Select which monitors to capture (click to toggle; if none are selected, all are captured)
 3. Enter the RTMP destination URL (e.g. `rtmp://server:1935/live/stream`)
 4. Choose a frame rate (1–10 FPS)
-5. Click **Save & Restart Stream**
+5. Click **Save and restart stream**
 
 Leave the RTMP URL empty to disable streaming entirely - no capture or encoding will run.
 
@@ -55,15 +55,16 @@ If DXGI loses access (e.g. display configuration change, UAC prompt), it automat
 
 ## Status Panel
 
-The status panel updates every 500ms and shows:
+The **Status** tab updates every 500ms and shows:
 
-- **Capture** - number of active monitors
+- **Stream** - connection status and RTMP URL, and the **Uptime** of the current stream
+- **Monitors** - number of active monitors
 - **Resolution** - stitched output resolution (e.g. 7280 x 1440 for three monitors)
-- **Capture Mode** - DXGI (GPU) or GDI (CPU)
-- **Performance** - capture time + encode time = total cycle time per frame
-- **Max FPS** - estimated maximum sustainable FPS based on measured cycle time
-- **Stream** - connection status and RTMP URL
-- **Uptime** - how long the current stream has been running
+- **Capture method** - DXGI (GPU) or GDI (CPU)
+- **Time per frame** - capture time + encode time = total cycle time per frame
+- **Max frame rate** - estimated maximum sustainable FPS based on measured cycle time
+
+Problems are shown in their own card below.
 
 ## Troubleshooting
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased]
+- Add RTSP Streamer: Stream a Smart Client window, an area of it or one part of a view (a camera tile, a map, a plugin) as RTSP. Pick it with a hotkey (default Ctrl+S); the plugin runs its own RTSP server (port 8554, Basic and Digest authentication, TCP and UDP) and encodes Full HD or 4K on the graphics card when there is one.
+- Improve Monitor RTMP Streamer, Remote Control, Remote Manager, Smart Bar, Timeline Jump: Settings pages in one shared look, with Status and Configuration tabs where a plugin has a status, and the save button at the bottom.
+
 ## [3.8.1] - 2026-12-12
 - Fix Barcode Reader, RTMP Streamer: Updated System.Text.Encodings.Web to 4.7.2 and System.IdentityModel.Tokens.Jwt / Microsoft.IdentityModel.JsonWebTokens to 6.34.0. The versions the Milestone SDK brings in have known vulnerabilities (GHSA-ghhp-997w-qr28, GHSA-59j7-ghrg-fj52).
 - Fix Snapshot Report: Updated System.Security.Cryptography.Pkcs to 8.0.2 (GHSA-846f-f764-76mx).

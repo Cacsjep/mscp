@@ -9,7 +9,6 @@ using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Media;
 using System.Windows.Threading;
 using SCRemoteControl.Server;
 
@@ -17,10 +16,6 @@ namespace SCRemoteControl.Client
 {
     public partial class SCRemoteControlSettingsPanelControl : UserControl
     {
-        private static readonly SolidColorBrush BrushGreen = Freeze(new SolidColorBrush(Color.FromRgb(0, 255, 0)));
-        private static readonly SolidColorBrush BrushGray = Freeze(new SolidColorBrush(Color.FromRgb(128, 128, 128)));
-        private static readonly SolidColorBrush BrushRed = Freeze(new SolidColorBrush(Color.FromRgb(255, 68, 68)));
-
         private readonly ObservableCollection<TokenEntry> _tokens = new ObservableCollection<TokenEntry>();
         private DispatcherTimer _statusTimer;
         private bool _showingValidationError;
@@ -28,6 +23,7 @@ namespace SCRemoteControl.Client
         public SCRemoteControlSettingsPanelControl()
         {
             InitializeComponent();
+            CommunitySDK.SettingsTheme.Apply(this);
 
             SCRemoteControlConfig.Load();
 
@@ -49,6 +45,16 @@ namespace SCRemoteControl.Client
             _statusTimer.Tick += StatusTimer_Tick;
             _statusTimer.Start();
             RefreshStatus();
+
+            StatusTab.IsChecked = true;
+        }
+
+        private void Tab_Checked(object sender, RoutedEventArgs e)
+        {
+            if (StatusView == null || ConfigView == null) return;
+            var status = sender == StatusTab;
+            StatusView.Visibility = status ? Visibility.Visible : Visibility.Collapsed;
+            ConfigView.Visibility = status ? Visibility.Collapsed : Visibility.Visible;
         }
 
         private void StatusTimer_Tick(object sender, EventArgs e) => RefreshStatus();
@@ -101,7 +107,7 @@ namespace SCRemoteControl.Client
             if (server.IsListening)
             {
                 ServerStatus.Text = "Listening";
-                ServerStatus.Foreground = BrushGreen;
+                ServerStatus.Foreground = CommunitySDK.SettingsTheme.Success;
                 ServerUrl.Text = GetBrowsableUrl() ?? server.ListenUrl;
                 ErrorStatus.Text = string.Empty;
                 ErrorStatus.Visibility = Visibility.Collapsed;
@@ -110,7 +116,7 @@ namespace SCRemoteControl.Client
             else
             {
                 ServerStatus.Text = "Stopped";
-                ServerStatus.Foreground = BrushGray;
+                ServerStatus.Foreground = CommunitySDK.SettingsTheme.Muted;
                 ServerUrl.Text = "-";
                 OpenSwaggerButton.IsEnabled = false;
 
@@ -119,7 +125,7 @@ namespace SCRemoteControl.Client
                     ErrorStatus.Text = $"Error: {server.ErrorMessage}";
                     ErrorStatus.Visibility = Visibility.Visible;
                     ServerStatus.Text = "Error";
-                    ServerStatus.Foreground = BrushRed;
+                    ServerStatus.Foreground = CommunitySDK.SettingsTheme.Danger;
                 }
                 else
                 {
@@ -139,12 +145,18 @@ namespace SCRemoteControl.Client
                 ErrorStatus.Text = error;
                 ErrorStatus.Visibility = Visibility.Visible;
                 ServerStatus.Text = "Validation Error";
-                ServerStatus.Foreground = BrushRed;
+                ServerStatus.Foreground = CommunitySDK.SettingsTheme.Danger;
+                // The status card may be hidden behind the Configuration tab: show the problem next to the button too.
+                RestartSpinner.Text = error;
+                RestartSpinner.Foreground = CommunitySDK.SettingsTheme.Danger;
+                RestartSpinner.Visibility = Visibility.Visible;
                 return;
             }
 
             Save();
             RestartButton.IsEnabled = false;
+            RestartSpinner.Text = "Restarting...";
+            RestartSpinner.ClearValue(TextBlock.ForegroundProperty);
             RestartSpinner.Visibility = Visibility.Visible;
 
             Task.Run(() =>
@@ -283,8 +295,6 @@ namespace SCRemoteControl.Client
                 _statusTimer = null;
             }
         }
-
-        private static SolidColorBrush Freeze(SolidColorBrush brush) { brush.Freeze(); return brush; }
     }
 
     class InterfaceItem
