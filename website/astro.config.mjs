@@ -72,6 +72,7 @@ export default defineConfig({
 			sidebar: [
 				{ label: 'Home', link: '/' },
 				{ label: 'Download', slug: 'getting-started/installation' },
+				{ label: 'Silent Install', slug: 'getting-started/silent-install' },
 				{
 					label: 'Plugins',
 					items: [

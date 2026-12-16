@@ -1,0 +1,48 @@
+---
+// Feature IDs of the MSI for the silent-install page, read from plugins.json at build time. installer/generate-wix.ps1
+// builds the installer's features from the same file (Feature_<name>, A-Z a-z 0-9 _ . kept), so this list always
+// matches the MSI of the same release.
+import plugins from '../../../plugins.json';
+
+const featureId = (name: string) => 'Feature_' + name.replace(/[^A-Za-z0-9_.]/g, '_');
+
+const groups = [
+	{ category: 'SmartClient', title: 'Smart Client Plugins', parent: 'SmartClientPlugins' },
+	{ category: 'AdminPlugin', title: 'Admin Plugins', parent: 'AdminPlugins' },
+	{ category: 'DeviceDriver', title: 'Device Drivers', parent: 'DeviceDrivers' },
+].map((g) => ({
+	...g,
+	items: plugins
+		.filter((p) => p.category === g.category)
+		.map((p) => ({ id: featureId(p.name), title: p.displayName, description: p.description }))
+		.sort((a, b) => a.title.localeCompare(b.title)),
+}));
+
+const all = (category: string) =>
+	groups.find((g) => g.category === category)!.items.map((i) => i.id).join(',');
+---
+
+{groups.map((g) => (
+	<>
+		<h3 id={'features-' + g.category.toLowerCase()}>{g.title}</h3>
+		<table>
+			<thead>
+				<tr><th>Feature ID</th><th>Plugin</th><th>What it does</th></tr>
+			</thead>
+			<tbody>
+				{g.items.map((i) => (
+					<tr><td><code>{i.id}</code></td><td>{i.title}</td><td>{i.description}</td></tr>
+				))}
+			</tbody>
+		</table>
+		<p>Every {g.title.toLowerCase()} at once:</p>
+		<pre class="feature-all"><code>ADDLOCAL={all(g.category)}</code></pre>
+	</>
+))}
+
+<style>
+	.feature-all {
+		white-space: pre-wrap;
+		word-break: break-all;
+	}
+</style>
