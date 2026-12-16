@@ -47,6 +47,8 @@ The installer is not code-signed, so Windows SmartScreen may show a **"Windows p
 2. Run as **Administrator**
 3. Select the plugins and drivers you want to install, **since V3.4.16 you need to enable what you want to install.**
 
+To install without dialogs (scripts, Intune, SCCM, PDQ), pick plugins from the command line and list what the MSI offers, see [Silent Install](/getting-started/silent-install/).
+
 :::note
 The installer handles stopping/starting the required Milestone services automatically. It only stops the Recording Server when device drivers are being installed or removed, and only stops the Event Server when admin plugins are being installed or removed. Smart Client-only or driver-only installs leave the other service untouched.
 :::

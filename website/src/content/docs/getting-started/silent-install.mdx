@@ -1,0 +1,150 @@
+---
+title: "Silent Install"
+description: "Install, change, upgrade and remove the MSC Community Plugins MSI without the setup dialogs: msiexec options, feature IDs for picking plugins, custom folders, and how to list what the MSI offers and what is installed."
+---
+import InstallerFeatures from '../../../components/InstallerFeatures.astro';
+
+<div class="show-title">
+
+The installer is a standard Windows Installer package (`MSCPlugins-vX.X.X.msi`), so it can be installed without any dialogs using `msiexec`. This is useful for deploying to many workstations, scripting, or tools like Intune, SCCM or PDQ.
+
+:::caution[A plain /qn installs nothing]
+All plugins are off by default, the same as in the setup dialogs. A silent install without `ADDLOCAL` finishes successfully but installs no plugins. Always say which plugins you want with `ADDLOCAL`.
+:::
+
+## Quick start
+
+Run these from a command prompt or PowerShell window that is **run as Administrator**. Without elevation a silent install fails, because there is no dialog to ask for permission.
+
+```bat
+:: Everything (on a server with IIS this includes the local download page)
+msiexec /i MSCPlugins-v3.9.0.msi /qn ADDLOCAL=ALL
+
+:: Only some plugins
+msiexec /i MSCPlugins-v3.9.0.msi /qn ADDLOCAL=Feature_SmartBar,Feature_FlexView,Feature_TimelineJump
+
+:: Uninstall everything
+msiexec /x MSCPlugins-v3.9.0.msi /qn
+```
+
+Replace `MSCPlugins-v3.9.0.msi` with the name of the file you downloaded.
+
+## Options
+
+| Option | What it does |
+|---|---|
+| `/qn` | No user interface at all. |
+| `/qb` | Only a small progress bar, no questions. Handy to watch a silent install. |
+| `/qb!` | Progress bar without a Cancel button. |
+| `ADDLOCAL=...` | Comma-separated list of [feature IDs](#feature-ids) to install. `ALL` installs every feature. |
+| `REMOVE=...` | Comma-separated list of feature IDs to uninstall from an existing installation. |
+| `MIPPLUGINS="..."` | Folder for Smart Client and admin plugins. Default `C:\Program Files\Milestone\MIPPlugins\`. |
+| `MIPDRIVERS="..."` | Folder for device drivers. Default `C:\Program Files\Milestone\MIPDrivers\`. |
+| `MSCP_PUBLIC="..."` | Folder served by the [local download page](/getting-started/local-download-page/). Default `C:\inetpub\wwwroot\mscp\`. Only used with `IISHosting`. |
+| `/l*v "C:\path\install.log"` | Write a detailed log to a place of your choice. |
+
+No separate option is needed to accept the license; running the silent install counts as accepting it. The installer never restarts the computer.
+
+### Custom folders (OEM editions)
+
+On OEM or rebranded XProtect editions the plugin folders can be somewhere else. Point the installer at them:
+
+```bat
+msiexec /i MSCPlugins-v3.9.0.msi /qn ADDLOCAL=ALL MIPPLUGINS="D:\OEM\MIPPlugins\" MIPDRIVERS="D:\OEM\MIPDrivers\"
+```
+
+End the folder with a backslash. The installer stops services and programs by Milestone's names only, so close any OEM-branded Smart Client or Management Client yourself first.
+
+## Feature IDs
+
+Use these IDs with `ADDLOCAL` and `REMOVE`. They are the same in every release; new plugins add new IDs.
+
+:::note[List each plugin by name]
+The group IDs `SmartClientPlugins`, `AdminPlugins` and `DeviceDrivers` are only headings in the setup tree. `ADDLOCAL=SmartClientPlugins` does **not** install the plugins under it. List the plugins one by one, or copy the "every plugin at once" line below each table.
+:::
+
+<InstallerFeatures />
+
+### Local download page
+
+| Feature ID | What it does |
+|---|---|
+| `IISHosting` | Publishes the MSI and plugin ZIPs at `http://<this-server>/mscp/`. Only available on machines with IIS; elsewhere it is skipped, even with `ADDLOCAL=ALL`. See [Local Download Page](/getting-started/local-download-page/). |
+
+## List the options
+
+The tables above match the current release. To read the feature IDs straight out of any MSI file, run this in PowerShell (no admin rights needed):
+
+```powershell
+$msi = (Resolve-Path '.\MSCPlugins-v3.9.0.msi').Path
+$wi  = New-Object -ComObject WindowsInstaller.Installer
+$view = $wi.OpenDatabase($msi, 0).OpenView('SELECT `Feature`, `Feature_Parent`, `Title` FROM `Feature`')
+$view.Execute()
+$(while ($r = $view.Fetch()) {
+  [pscustomobject]@{ Feature = $r.StringData(1); Group = $r.StringData(2); Title = $r.StringData(3) }
+}) | Sort-Object Group, Feature | Format-Table -AutoSize
+```
+
+## See what is installed
+
+To see which features are installed on a machine right now:
+
+```powershell
+$wi   = New-Object -ComObject WindowsInstaller.Installer
+$code = @($wi.RelatedProducts('{A1B2C3D4-E5F6-7890-ABCD-EF1234567890}'))[0]
+if (-not $code) { 'MSC Community Plugins is not installed' } else {
+  $(foreach ($f in $wi.Features($code)) {
+    [pscustomobject]@{ Feature = $f; Installed = ($wi.FeatureState($code, $f) -eq 3) }
+  }) | Sort-Object Feature | Format-Table -AutoSize
+}
+```
+
+## Change an existing installation
+
+Run the **same version** of the MSI again with `ADDLOCAL` and `REMOVE`. Features you do not name stay as they are.
+
+```bat
+:: Add the Weather plugin, remove Notepad
+msiexec /i MSCPlugins-v3.9.0.msi /qn ADDLOCAL=Feature_Weather REMOVE=Feature_Notepad
+```
+
+## Upgrade
+
+Run the newer MSI silently **without** `ADDLOCAL`. The previous version is removed and the same plugins are installed again:
+
+```bat
+msiexec /i MSCPlugins-v3.10.0.msi /qn
+```
+
+If you add `ADDLOCAL` during an upgrade, only the features you list are installed; anything you leave out is dropped. Plugins that are new in this release are never added by an upgrade on their own; name them in `ADDLOCAL` together with everything you already have.
+
+## Services and running programs
+
+The silent install does the same as the setup dialogs:
+
+- Closes the Smart Client, Management Client and Driver Framework if they are running.
+- Stops and starts the **Recording Server** only when device drivers are installed or removed.
+- Stops and starts the **Event Server** only when admin plugins are installed or removed.
+
+Users on the machine lose their open Smart Client session, so plan the install for a quiet moment.
+
+## Logs and exit codes
+
+Every install writes a detailed log to `%TEMP%\MSCPlugins-install.log` (for a silent install run by a deployment tool as SYSTEM this is usually `C:\Windows\Temp\`). Use `/l*v` to put it somewhere else.
+
+| Exit code | Meaning |
+|---|---|
+| `0` | Success. |
+| `3010` | Success, a restart is recommended (the installer does not restart by itself). |
+| `1602` | Cancelled. |
+| `1603` | Failed, for example when an older version is run over a newer one. Look in the log for `Return value 3` to find the step that failed. |
+| `1618` | Another installation is already running. Try again later. |
+
+To get the exit code in a script, wait for msiexec to finish:
+
+```powershell
+$p = Start-Process msiexec.exe -ArgumentList '/i "MSCPlugins-v3.9.0.msi" /qn ADDLOCAL=ALL' -Wait -PassThru
+$p.ExitCode
+```
+
+</div>
