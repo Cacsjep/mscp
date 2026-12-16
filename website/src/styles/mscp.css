@@ -222,3 +222,12 @@ a.md-button {
 	white-space: nowrap;
 	border: 0;
 }
+
+/* Current page in the sidebar, light theme: community.css gives top-level links the panel background in the light
+   theme with a more specific selector than its current-page rule, which left white text on a light strip. Keep the
+   current page in the primary colour, as in the dark theme. (Fix belongs in ax-library's design folder too.) */
+:root[data-theme='light'] .sidebar-content ul.top-level > li > a[aria-current='page'],
+:root[data-theme='light'] .sidebar-content ul.top-level > li > a[aria-current='page']:hover {
+	background: var(--fill);
+	color: var(--on-fill) !important;
+}

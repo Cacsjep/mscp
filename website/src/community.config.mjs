@@ -5,8 +5,9 @@ export default {
 	name: 'MS Community Plugins',
 	repo: 'Cacsjep/mscp',
 	links: [
+		{ label: 'Docs', href: '/docs/', match: ['/docs/', '/getting-started/silent-install/', '/getting-started/local-download-page/'] },
 		{ label: 'Plugins', href: '/plugins/', match: ['/plugins/', '/standalone-applications/'] },
-		{ label: 'Download', href: '/getting-started/installation/', match: ['/getting-started/'] },
+		{ label: 'Download', href: '/getting-started/installation/', match: ['/getting-started/installation/'] },
 		{ label: 'Changelog', href: '/support/changelog/', match: ['/support/changelog/'] },
 		{ label: 'Support', href: '/support/reporting-bugs/', match: ['/support/reporting-bugs/', '/support/security/', '/support/third-party-notices/'] },
 	],
@@ -90,6 +91,7 @@ export default {
 		{
 			title: 'Project',
 			links: [
+				{ label: 'Docs', href: '/docs/' },
 				{ label: 'Plugins', href: '/plugins/' },
 				{ label: 'Download', href: '/getting-started/installation/' },
 				{ label: 'Changelog', href: '/support/changelog/' },
