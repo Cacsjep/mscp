@@ -71,6 +71,7 @@ export default defineConfig({
 			// The navigation of the MkDocs site, in the same order.
 			sidebar: [
 				{ label: 'Home', link: '/' },
+				{ label: 'Docs overview', slug: 'docs' },
 				{ label: 'Download', slug: 'getting-started/installation' },
 				{ label: 'Silent Install', slug: 'getting-started/silent-install' },
 				{
